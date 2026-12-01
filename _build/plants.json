@@ -1,0 +1,1039 @@
+{
+ "alagensis": {
+  "base": "Alagensis",
+  "bloom": "Slow to bud, and the buds can hide near the soil line. Once they appear they open in about 4 days.",
+  "bloomMonths": [
+   2,
+   3,
+   4
+  ],
+  "bloomMonthsNH": [
+   8,
+   9,
+   10
+  ],
+  "bloomNote": "",
+  "care": "An extremely fast grower, up to 10-15 cm of new vine a day, so it needs plenty of space and a restart from cuttings about every 2 years. Warm days around 27ºC with nights near 14ºC suit it.",
+  "createdAt": "2026-11-30T14:29:56.822Z",
+  "hum": [
+   70,
+   90
+  ],
+  "leaves": "",
+  "light": "Bloomed under a very bright grow light, 14 hours a day.",
+  "lightLevel": "Bright",
+  "name": "Alagensis",
+  "origin": "Philippines",
+  "scent": "Vanilla scent.",
+  "soil": "Mostly soft tree fern fiber",
+  "source": "https://vermonthoyas.com/hoya-species/hoya-alagensis-new-clone/",
+  "sourceLabel": "Vermont Hoyas page",
+  "status": "Alive",
+  "temp": [
+   14,
+   27
+  ],
+  "updatedAt": "2026-11-30T14:29:56.822Z",
+  "water": "Plain tap water worked better than reverse osmosis water, which turned the leaves yellow. Give it a weak fertilizer solution about every 5 days."
+ },
+ "bella": {
+  "base": "Bella",
+  "bloom": "White porcelain stars with a rose-pink corona, about 9 per umbel. Flowers last about 8 days, make no nectar, and the plant drops its peduncles after flowering.",
+  "bloomMonths": [
+   1,
+   2,
+   11,
+   12
+  ],
+  "bloomMonthsNH": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "bloomNote": "",
+  "care": "Best grown hanging. If moisture is inconsistent the leaves can pit, yellow and drop. It is prone to root rot; if it happens, restart it from cuttings.",
+  "createdAt": "2026-11-30T14:30:20.134Z",
+  "hum": null,
+  "leaves": "Small lance-shaped leaves about 2-3 cm long, light green, waxy and slightly succulent.",
+  "light": "Bright indirect light.",
+  "lightLevel": "Bright indirect",
+  "name": "Bella",
+  "origin": "Myanmar",
+  "scent": "Sweet honey scent; others describe it as fresh.",
+  "soil": "",
+  "source": "https://vermonthoyas.com/hoya-species/hoya-bella/",
+  "sourceLabel": "Vermont Hoyas page",
+  "status": "Alive",
+  "temp": [
+   10,
+   25
+  ],
+  "updatedAt": "2026-11-30T14:30:20.134Z",
+  "water": "Likes more water than most Hoyas, especially while blooming: keep it evenly moist, but never soggy. A self-watering pot works well."
+ },
+ "campanulata": {
+  "base": "Campanulata",
+  "bloom": "Shiny, cup-shaped ivory flowers, 2-3 cm across, with a plum-centered corona and 10-20 per umbel. They last about a week.",
+  "bloomMonths": [
+   1,
+   11,
+   12
+  ],
+  "bloomMonthsNH": [
+   5,
+   6,
+   7
+  ],
+  "bloomNote": "The year after arriving as a cutting",
+  "care": "Likes it really warm and humid. Easy to root despite its thin leaves. Formerly sold as H. cystiantha.",
+  "createdAt": "2026-11-30T14:30:57.148Z",
+  "hum": [
+   70,
+   90
+  ],
+  "leaves": "Thin, delicate dark green leaves with a few spots, about 9-12 cm long and 4-5 cm wide.",
+  "light": "Bright, warm conditions; it flowers better with more sun.",
+  "lightLevel": "Bright",
+  "name": "Campanulata",
+  "origin": "Indonesia and Malaysia",
+  "scent": "Faint, pleasant lemon-like scent, noticeable up close; also described as lemongrass.",
+  "soil": "Like linearis, moist but well drained. Chunkier mix to keep aerated but lots of akadama to retain moisture",
+  "source": "https://vermonthoyas.com/hoyas-c-d/hoya-campanulata/",
+  "sourceLabel": "Vermont Hoyas page",
+  "status": "Alive",
+  "temp": [
+   21,
+   35
+  ],
+  "updatedAt": "2026-11-30T14:30:57.148Z",
+  "water": "Keep it lightly moist."
+ },
+ "carnosa": {
+  "base": "Carnosa",
+  "bloom": "Clusters of 20-30 pinkish-white flowers with a red-ringed corona, rich in nectar and lasting about a week. It blooms heavily when trellised or in a basket.",
+  "bloomMonths": [
+   1,
+   2,
+   10,
+   11,
+   12
+  ],
+  "bloomMonthsNH": [
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "bloomNote": "",
+  "care": "A vigorous twining climber that can stay in the same pot for years. Watch for flat mites.",
+  "createdAt": "2026-11-30T14:31:13.397Z",
+  "hum": [
+   40,
+   60
+  ],
+  "leaves": "Thick, fleshy, glossy leaves about 6-11 cm long, usually with silver flecks. New leaves can come in red before turning green.",
+  "light": "A north window keeps it green with larger leaves, but it needs a brighter spot to flower.",
+  "lightLevel": "Shade",
+  "name": "Carnosa",
+  "origin": "Southeast China, Japan, Laos and Taiwan",
+  "scent": "Sweet, chocolate-like scent, strong enough to fill a room at night.",
+  "soil": "",
+  "source": "https://vermonthoyas.com/hoyas-c-d/hoya-carnosa/",
+  "sourceLabel": "Vermont Hoyas page",
+  "status": "Alive",
+  "temp": [
+   10,
+   25
+  ],
+  "updatedAt": "2026-11-30T14:31:13.397Z",
+  "water": "Tolerates neglect; overwatering is the main risk. Treat it almost like a succulent in winter."
+ },
+ "caudata": {
+  "base": "",
+  "bloom": "Hanging, flat umbels of 8-10 hairy flowers about 2 cm across, white to beige or pale yellow with a red corona and long white hairs. They close up for most of the day and last about 3-5 days, and it reblooms from the same peduncle.",
+  "bloomMonths": [
+   9,
+   10,
+   11
+  ],
+  "bloomMonthsNH": [
+   3,
+   4,
+   5
+  ],
+  "bloomNote": "",
+  "care": "Needs lots of warmth and humidity and can be fussy. A steady but not fast grower that makes a fine specimen; it could suit a terrarium.",
+  "createdAt": "2026-11-30T19:10:00.000Z",
+  "hum": [
+   60,
+   80
+  ],
+  "hybrid": null,
+  "leaves": "Stiff, waxy leaves about 9-18 cm long and 4-8 cm wide, olive to dark green heavily mottled with silver-gray and often red underneath; some have wavy edges. New leaves are soft.",
+  "light": "Bright, filtered light. Full sun turns the leaves red. The Vermont grower flowered it under grow lights in a humid tent.",
+  "lightLevel": "Bright indirect",
+  "name": "Caudata",
+  "origin": "Southern Thailand, Peninsular Malaysia, Singapore, Sumatra and Borneo, scrambling over moist rocks in lowland forest",
+  "scent": "Little or no scent, and little nectar.",
+  "soil": "Light, chunky, fast-draining mix",
+  "source": "https://vermonthoyas.com/hoyas-c-d/hoya-caudata",
+  "sourceLabel": "Vermont Hoyas page",
+  "status": "Alive",
+  "temp": [
+   18,
+   29
+  ],
+  "updatedAt": "2026-11-30T19:30:00.000Z",
+  "water": "Keep it lightly moist most of the time, but don't overwater."
+ },
+ "cv-ruthie": {
+  "base": "Cv Ruthie",
+  "bloom": "Very large waxy flowers, about 5 cm across, in yellow and pinkish-orange tones, up to 8 per umbel, lasting up to 10 days. Easy to bloom for its group.",
+  "bloomMonths": [],
+  "bloomMonthsNH": [],
+  "bloomNote": "",
+  "care": "Very cold-sensitive; best kept warm or in a greenhouse. Fast-growing in warm months, it gets large and long-vined and needs space. Not for beginners.",
+  "createdAt": "2026-11-30T17:47:09.619Z",
+  "hum": null,
+  "hybrid": {
+   "by": "Ed Gilding",
+   "parents": [
+    {
+     "color": "#F5FF92",
+     "name": "H. eriostemma",
+     "origin": "Widely believed to be one of Michael Miyashiro's cultivars, a prolific Hoya hybridizer from Hawaii"
+    },
+    {
+     "color": "#FF5900",
+     "name": "H. sussuela",
+     "origin": "Southeast Asia to northern Australia"
+    }
+   ]
+  },
+  "leaves": "Shiny, smooth leaves.",
+  "light": "Very bright filtered light or bright shade, and it tolerates full sun. It blooms best with more light.",
+  "lightLevel": "Sun",
+  "name": "Cv Ruthie",
+  "origin": "Hybrid of Hoya 'MM' x H. sussuela (by Ed Gilding)",
+  "scent": "Strong, pleasant spicy scent.",
+  "soil": "",
+  "source": "https://gardinonursery.com/?p=2946",
+  "sourceLabel": "Other source: Gardino Nursery",
+  "status": "Alive",
+  "temp": [
+   21,
+   35
+  ],
+  "updatedAt": "2026-11-30T20:50:12.610Z",
+  "water": "Likes more water than the average succulent Hoya, but never soggy. Water less in winter."
+ },
+ "decipulae": {
+  "base": "Decipulae",
+  "bloom": "White flowers that start as a closed, cage-like ball (the name means 'to trap'), up to 10 per umbel, on peduncles at every leaf node. Open flowers last about 8 days; the caged form lasts up to 20.",
+  "bloomMonths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "bloomMonthsNH": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "bloomNote": "About 3 months after moving into a warm, humid tent",
+  "care": "An epiphytic shrub that improves with age. Prune it to make it branch.",
+  "createdAt": "2026-11-30T14:32:25.475Z",
+  "hum": [
+   60,
+   80
+  ],
+  "leaves": "Thin leaves on a shrubby epiphyte.",
+  "light": "Bright, warm conditions.",
+  "lightLevel": "Bright",
+  "name": "Decipulae",
+  "origin": "West Lampung, Sumatra (Indonesia), on bamboo in hill forest around 780 m",
+  "scent": "",
+  "soil": "",
+  "source": "https://vermonthoyas.com/hoyas-c-d/hoya-decipulae/",
+  "sourceLabel": "Vermont Hoyas page",
+  "status": "Alive",
+  "temp": [
+   16,
+   35
+  ],
+  "updatedAt": "2026-11-30T14:32:25.475Z",
+  "water": "Its thin leaves need a fair amount of water. Don't let the mix dry out, or new leaves turn pale."
+ },
+ "dolichosparte": {
+  "base": "",
+  "bloom": "Convex umbels of 15-40 flowers about 1.3-1.8 cm across, white to pale lemon or greenish yellow (sometimes pinkish), often dotted with violet, with a white corona and a bright red center.",
+  "bloomMonths": [
+   12,
+   1,
+   2
+  ],
+  "bloomMonthsNH": [
+   6,
+   7,
+   8
+  ],
+  "bloomNote": "",
+  "care": "A warm lowland species that needs high humidity and declines quickly in cold, dry air. When happy it has vigorous growth spurts. Not a heavy feeder.",
+  "createdAt": "2026-11-30T19:10:01.000Z",
+  "hum": [
+   60,
+   80
+  ],
+  "hybrid": null,
+  "leaves": "Stiff, glossy dark green oval leaves up to about 15 cm long and 10 cm wide, with 3-5 main veins, spaced widely along long, thin stems. They turn tan in strong sun.",
+  "light": "Bright, indirect light; in low light it gets weak and leggy.",
+  "lightLevel": "Bright indirect",
+  "name": "Dolichosparte",
+  "origin": "Sulawesi (Indonesia), on large trees near Toli-Toli in the lowlands",
+  "scent": "Fragrant.",
+  "soil": "Airy, fast-draining bark mix, or semi-hydro in leca",
+  "source": "https://vermonthoyas.com/hoyas-c-d/hoya-dolichosparte",
+  "sourceLabel": "Vermont Hoyas page",
+  "status": "Alive",
+  "temp": [
+   20,
+   30
+  ],
+  "updatedAt": "2026-11-30T19:10:01.000Z",
+  "water": "Let it dry a little between waterings. It rots easily in a regular hoya mix; the Vermont grower only flowered it in semi-hydro."
+ },
+ "elliptica": {
+  "base": "Elliptica",
+  "bloom": "White flowers with a large, glossy red-centered corona, 5-30 in ball-shaped umbels that often point up. They last 5-7 days, with plenty of clear nectar.",
+  "bloomMonths": [
+   1,
+   2,
+   3
+  ],
+  "bloomMonthsNH": [
+   7,
+   8,
+   9
+  ],
+  "bloomNote": "",
+  "care": "Considered difficult, but very beautiful.",
+  "createdAt": "2026-11-30T14:32:10.519Z",
+  "hum": null,
+  "leaves": "Rounded green leaves with a white vein network that looks like a turtle shell, sometimes with silver flecks. Marks easily if sprayed.",
+  "light": "Bright, filtered light. It recovered and bloomed under grow lights.",
+  "lightLevel": "Bright indirect",
+  "name": "Elliptica",
+  "origin": "Borneo, Malaysia, Sumatra and Thailand",
+  "scent": "Sweet, fruity scent, though one grower noticed none.",
+  "soil": "",
+  "source": "https://vermonthoyas.com/e-k/hoya-elliptica/",
+  "sourceLabel": "Vermont Hoyas page",
+  "status": "Alive",
+  "temp": null,
+  "updatedAt": "2026-11-30T14:32:10.519Z",
+  "water": ""
+ },
+ "erythrina": {
+  "base": "Erythrina",
+  "bloom": "Small fuzzy butter-yellow flowers, up to 3 peduncles at once, dripping lots of nectar. Almost always in flower once mature; each flower lasts about 4 days.",
+  "bloomMonths": [
+   1,
+   2,
+   12
+  ],
+  "bloomMonthsNH": [
+   6,
+   7,
+   8
+  ],
+  "bloomNote": "",
+  "care": "Slow and easy, grown as much for its flecked leaves as its flowers. Easy in a warm, humid tent. Rinse off the nectar to prevent sooty mold.",
+  "createdAt": "2026-11-30T14:32:51.081Z",
+  "hum": [
+   60,
+   80
+  ],
+  "leaves": "Long, oblong leaves, about 11-17 cm, with raised veins and pale side veins. Turns red in strong light.",
+  "light": "Bright indirect light; sun turns the leaf flecks pink.",
+  "lightLevel": "Bright",
+  "name": "Erythrina",
+  "origin": "Malaysia and Vietnam",
+  "scent": "No scent.",
+  "soil": "",
+  "source": "https://vermonthoyas.com/e-k/hoya-erythrina-nara/",
+  "sourceLabel": "Vermont Hoyas page\n(Site page is H. erythrina 'Nara')",
+  "status": "Alive",
+  "temp": [
+   16,
+   35
+  ],
+  "updatedAt": "2026-11-30T14:32:51.081Z",
+  "water": "Net pots make it easier to judge when to water."
+ },
+ "fitchii": {
+  "base": "Fitchii",
+  "bloom": "Flowers last only 1-2 days, and their color varies with conditions from yellow and orange to pearly pink. They attract butterflies.",
+  "bloomMonths": [
+   1,
+   2,
+   3,
+   11,
+   12
+  ],
+  "bloomMonthsNH": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "bloomNote": "About 16 months from cutting",
+  "care": "Not difficult and highly recommended, though slow. It grows well in a humid tent.",
+  "createdAt": "2026-11-30T14:33:26.163Z",
+  "hum": [
+   60,
+   80
+  ],
+  "leaves": "Small to medium green leaves with a striking network of white veins, coloring up in strong light.",
+  "light": "Grow lights (LED and T-5). Bright indirect light reddens the leaves.",
+  "lightLevel": "Bright indirect",
+  "name": "Fitchii",
+  "origin": "Philippines",
+  "scent": "",
+  "soil": "Very chunky: large bark, charcoal and perlite with a little peat soil",
+  "source": "https://vermonthoyas.com/e-k/hoya-fitchii/",
+  "sourceLabel": "Vermont Hoyas page",
+  "status": "Dead",
+  "temp": [
+   16,
+   35
+  ],
+  "updatedAt": "2026-11-30T14:33:26.163Z",
+  "water": "Likes a good drink every 7-10 days."
+ },
+ "ischnopus": {
+  "base": "Ischnopus",
+  "bloom": "Fuzzy yellow flowers, up to 30 per umbel.",
+  "bloomMonths": [
+   1,
+   2,
+   3,
+   11,
+   12
+  ],
+  "bloomMonthsNH": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "bloomNote": "Seems to need cool weather to set buds",
+  "care": "An easy grower that dislikes warm conditions.",
+  "createdAt": "2026-11-30T14:34:00.539Z",
+  "hum": null,
+  "leaves": "Thin, lance-shaped green leaves, quite variable in shape and edge, that can sun-stress to orange-red.",
+  "light": "Won't bloom under grow lights; it bloomed after time outdoors.",
+  "lightLevel": "Bright indirect",
+  "name": "Ischnopus",
+  "origin": "New Guinea and Sulawesi",
+  "scent": "Mild, sweet scent.",
+  "soil": "",
+  "source": "https://vermonthoyas.com/hoyas-i-k/hoya-ischnopus/",
+  "sourceLabel": "Vermont Hoyas page",
+  "status": "Alive",
+  "temp": [
+   16,
+   35
+  ],
+  "updatedAt": "2026-11-30T14:34:00.539Z",
+  "water": ""
+ },
+ "kanyakumariana": {
+  "base": "Kanyakumariana",
+  "bloom": "White flowers, profuse under grow lights. They last 5-6 days and the nectar doesn't drip.",
+  "bloomMonths": [
+   9,
+   10,
+   11
+  ],
+  "bloomMonthsNH": [
+   3,
+   4,
+   5
+  ],
+  "bloomNote": "",
+  "care": "Small and non-twining, and slow unless warm and humid. Hang it or use a trellis.",
+  "createdAt": "2026-11-30T14:34:12.530Z",
+  "hum": [
+   60,
+   80
+  ],
+  "leaves": "Small, rounded obovate leaves about 2 cm long, thick, hard and leathery, dark green with wavy edges.",
+  "light": "Perfect under grow lights.",
+  "lightLevel": "Bright indirect",
+  "name": "Kanyakumariana",
+  "origin": "India",
+  "scent": "Light, sweet scent, stronger with many umbels open.",
+  "soil": "",
+  "source": "https://vermonthoyas.com/hoyas-i-k/hoya-kanyakumariana/",
+  "sourceLabel": "Vermont Hoyas page",
+  "status": "Alive",
+  "temp": [
+   16,
+   35
+  ],
+  "updatedAt": "2026-11-30T14:34:12.530Z",
+  "water": "Water thoroughly and let it dry out; it dislikes constant dampness."
+ },
+ "memoria": {
+  "base": "Memoria",
+  "bloom": "Very free-flowering, 15-25 per umbel, each flower lasting up to a week.",
+  "bloomMonths": [
+   11,
+   12
+  ],
+  "bloomMonthsNH": [
+   5,
+   6
+  ],
+  "bloomNote": "",
+  "care": "A strong, very easy hanging plant that does fine in average humidity. Sold for years as H. gracilis.",
+  "createdAt": "2026-11-30T14:34:40.744Z",
+  "hum": [
+   40,
+   60
+  ],
+  "leaves": "Narrow elliptical leaves about 5 cm long, thick and semi-succulent with silver speckles. New growth is red.",
+  "light": "Blooms almost nonstop under grow lights.",
+  "lightLevel": "Bright indirect",
+  "name": "Memoria",
+  "origin": "Indonesia",
+  "scent": "Caramel scent.",
+  "soil": "",
+  "source": "https://vermonthoyas.com/hoya-l-m/hoya-memoria/",
+  "sourceLabel": "Vermont Hoyas page",
+  "status": "Alive",
+  "temp": [
+   16,
+   35
+  ],
+  "updatedAt": "2026-11-30T14:34:40.744Z",
+  "water": ""
+ },
+ "mindorensis-pink": {
+  "base": "Mindorensis Pink",
+  "bloom": "Small hairy flowers, challenging to bloom. The standard form is red; pink and yellow forms exist.",
+  "bloomMonths": [
+   1,
+   2,
+   11,
+   12
+  ],
+  "bloomMonthsNH": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "bloomNote": "",
+  "care": "Warm and humid, with a night drop of about 5-6 degrees.",
+  "createdAt": "2026-11-30T14:34:58.405Z",
+  "hum": [
+   60,
+   80
+  ],
+  "leaves": "Fairly large leaves with a prominent midvein, glossy green and reddening in direct sun.",
+  "light": "Bright, but little direct sun.",
+  "lightLevel": "Bright indirect",
+  "name": "Mindorensis Pink",
+  "origin": "Borneo and Philippines",
+  "scent": "",
+  "soil": "",
+  "source": "https://vermonthoyas.com/hoya-l-m/hoya-mindorensis/",
+  "sourceLabel": "Vermont Hoyas page",
+  "status": "Alive",
+  "temp": [
+   21,
+   35
+  ],
+  "updatedAt": "2026-11-30T14:34:58.405Z",
+  "water": "Keep it evenly moist, but it is very prone to overwatering, so err on the dry side."
+ },
+ "mindorensis-purple": {
+  "base": "Mindorensis Purple",
+  "bloom": "Small hairy flowers, challenging to bloom. The standard form is red; pink and yellow forms exist.",
+  "bloomMonths": [
+   1,
+   2,
+   11,
+   12
+  ],
+  "bloomMonthsNH": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "bloomNote": "",
+  "care": "Warm and humid, with a night drop of about 5-6 degrees.",
+  "createdAt": "2026-11-30T14:35:05.242Z",
+  "hum": [
+   60,
+   80
+  ],
+  "leaves": "Fairly large leaves with a prominent midvein, glossy green and reddening in direct sun.",
+  "light": "Bright, but little direct sun.",
+  "lightLevel": "Bright indirect",
+  "name": "Mindorensis Purple",
+  "origin": "Borneo and Philippines",
+  "scent": "",
+  "soil": "",
+  "source": "https://vermonthoyas.com/hoya-l-m/hoya-mindorensis/",
+  "sourceLabel": "Vermont Hoyas page",
+  "status": "Alive",
+  "temp": [
+   21,
+   35
+  ],
+  "updatedAt": "2026-11-30T14:35:05.242Z",
+  "water": "Keep it evenly moist, but it is very prone to overwatering, so err on the dry side."
+ },
+ "mindorensis-yellow": {
+  "base": "Mindorensis Yellow",
+  "bloom": "Small hairy flowers, challenging to bloom. The standard form is red; pink and yellow forms exist.",
+  "bloomMonths": [
+   1,
+   2,
+   11,
+   12
+  ],
+  "bloomMonthsNH": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "bloomNote": "",
+  "care": "Warm and humid, with a night drop of about 5-6 degrees.",
+  "createdAt": "2026-11-30T14:35:11.511Z",
+  "hum": [
+   60,
+   80
+  ],
+  "leaves": "Glossy green leaves up to about 12 cm with a prominent midvein, often tinged red in direct sun.",
+  "light": "Bright, but little direct sun.",
+  "lightLevel": "Bright indirect",
+  "name": "Mindorensis Yellow",
+  "origin": "Philippines",
+  "scent": "",
+  "soil": "",
+  "source": "https://vermonthoyas.com/hoya-l-m/hoya-mindorensis/",
+  "sourceLabel": "Vermont Hoyas page",
+  "status": "Alive",
+  "temp": [
+   21,
+   35
+  ],
+  "updatedAt": "2026-11-30T14:35:11.511Z",
+  "water": "Keep it evenly moist, but it is very prone to overwatering, so err on the dry side."
+ },
+ "multiflora-javanica-thai": {
+  "base": "Multiflora Javanica Thai",
+  "bloom": "Profuse, up to 40 per umbel, dripping lots of nectar. Each flower lasts up to 12 days, and it usually drops the peduncle after.",
+  "bloomMonths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "bloomMonthsNH": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "bloomNote": "",
+  "care": "Vigorous; it becomes a shrub unless restarted now and then. Pinch the top so it branches.",
+  "createdAt": "2026-11-30T14:35:28.794Z",
+  "hum": [
+   50,
+   70
+  ],
+  "leaves": "Thin, dark green leaves about 8-14 cm long with visible veins and some flecks.",
+  "light": "Filtered light.",
+  "lightLevel": "Bright indirect",
+  "name": "Multiflora Javanica Thai",
+  "origin": "Borneo, Cambodia, Jawa, Laos, Malaysia, Myanmar, New Guinea, Philippines, Sulawesi, Sumatra, Thailand and Vietnam",
+  "scent": "Light lemon scent, strongest late at night and early in the morning.",
+  "soil": "",
+  "source": "https://vermonthoyas.com/hoya-l-m/hoya-multiflora/",
+  "sourceLabel": "Vermont Hoyas page\n(Site page is H. multiflora in general)",
+  "status": "Alive",
+  "temp": [
+   16,
+   35
+  ],
+  "updatedAt": "2026-11-30T14:35:28.794Z",
+  "water": "Needs plenty, but don't keep it wet, especially when cold."
+ },
+ "odorata": {
+  "base": "Odorata",
+  "bloom": "White flowers that come easily, triggered by the shorter days of fall, each lasting about 5 days.",
+  "bloomMonths": [
+   10,
+   11,
+   12
+  ],
+  "bloomMonthsNH": [
+   4,
+   5,
+   6
+  ],
+  "bloomNote": "",
+  "care": "A very tough, easy, small non-twining shrub. Also known as H. cembra.",
+  "createdAt": "2026-11-30T14:35:41.812Z",
+  "hum": null,
+  "leaves": "Smaller leaves on a compact, non-twining shrub.",
+  "light": "",
+  "lightLevel": "Bright indirect",
+  "name": "Odorata",
+  "origin": "Philippines",
+  "scent": "Intense, sweet citrus scent.",
+  "soil": "",
+  "source": "https://vermonthoyas.com/hoyas-n-o/hoya-odorata/",
+  "sourceLabel": "Vermont Hoyas page",
+  "status": "Alive",
+  "temp": [
+   16,
+   35
+  ],
+  "updatedAt": "2026-11-30T14:35:41.812Z",
+  "water": "Keep it moist in warm months and drier when it cools."
+ },
+ "patricia": {
+  "base": "Patricia",
+  "bloom": "Forms peduncles readily with no bud drop. Flowers last a few days longer than H. darwinii's.",
+  "bloomMonths": [
+   1,
+   10,
+   11,
+   12
+  ],
+  "bloomMonthsNH": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "bloomNote": "",
+  "care": "Warm and humid. The leaves tolerate fertilizer and neem sprays.",
+  "createdAt": "2026-11-30T14:35:54.475Z",
+  "hum": [
+   60,
+   80
+  ],
+  "hybrid": {
+   "by": "Antone Jones",
+   "glass": {
+    "bend": 130,
+    "depth": 45,
+    "frost": 40,
+    "splay": 50,
+    "split": 0.1,
+    "tint": 0.5
+   },
+   "parents": [
+    {
+     "color": "#D67282",
+     "name": "H. darwinii",
+     "origin": "Philippines"
+    },
+    {
+     "color": "#FAF4C2",
+     "name": "H. elliptica",
+     "origin": ""
+    }
+   ]
+  },
+  "leaves": "Firm, glossy elliptic leaves about 6-10 cm long, medium green with paler veins, reddening in bright light. Tolerates sprays well.",
+  "light": "Grow lights.",
+  "lightLevel": "Bright indirect",
+  "name": "Patricia",
+  "origin": "Hybrid of H. darwinii x H. elliptica (by Antone Jones)",
+  "scent": "Sweet scent.",
+  "soil": "Net pots inside a cache pot",
+  "source": "https://vermonthoyas.com/hoya-cultivars/hoya-patricia/",
+  "sourceLabel": "Vermont Hoyas page",
+  "status": "Alive",
+  "temp": [
+   21,
+   35
+  ],
+  "updatedAt": "2026-11-30T18:27:37.839Z",
+  "water": "Water once the mix is nearly dry."
+ },
+ "phuwuaensis": {
+  "base": "",
+  "bloom": "Hanging clusters of up to 25 flowers about 1.1 cm across, creamy to yellowish white with long hairs along the lobe edges and a purple-red corona. They open at night and close the next morning, each lasting at least two days, and it reblooms on the same peduncle.",
+  "bloomMonths": [
+   12,
+   1,
+   2
+  ],
+  "bloomMonthsNH": [
+   6,
+   7,
+   8
+  ],
+  "bloomNote": "Can flower year-round",
+  "care": "Roots easily and is far easier than its close relatives H. caudata and H. flagellata, so it's a good step toward fussier species. Likes it warm and humid.",
+  "createdAt": "2026-11-30T19:10:02.000Z",
+  "hum": [
+   60,
+   80
+  ],
+  "hybrid": null,
+  "leaves": "Thick elliptic leaves up to about 11 cm long and 3.7 cm wide, dark green with silver-white blotches and slightly wavy edges, paler underneath, with sparse short hairs.",
+  "light": "Bright, indirect light; it tolerates less but gets leggy. The Vermont grower flowered it under grow lights.",
+  "lightLevel": "Bright indirect",
+  "name": "Phuwuaensis",
+  "origin": "Phu Wua Wildlife Sanctuary, Bueng Kan (northeastern Thailand), climbing in sunny spots of mixed deciduous forest at about 200 m; also found in Vietnam",
+  "scent": "",
+  "soil": "Airy, well-draining mix (bark, perlite, sphagnum)",
+  "source": "https://vermonthoyas.com/hoyas-n-z/hoya-sp-phu-wua/",
+  "sourceLabel": "Vermont Hoyas page",
+  "status": "Alive",
+  "temp": [
+   18,
+   28
+  ],
+  "updatedAt": "2026-11-30T19:10:02.000Z",
+  "water": "Sensitive to overwatering: soak it, then let the mix dry. Water less in fall and winter."
+ },
+ "platycaulis": {
+  "base": "Platycaulis",
+  "bloom": "",
+  "bloomMonths": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "bloomMonthsNH": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "bloomNote": "",
+  "care": "Flat new stems that round out with age. Very hard to propagate.",
+  "createdAt": "2026-11-30T14:36:17.151Z",
+  "hum": null,
+  "leaves": "Long, thin and narrow light green leaves with no flecks, on stems that can grow flattened.",
+  "light": "Partial shade.",
+  "lightLevel": "Shade",
+  "name": "Platycaulis",
+  "origin": "Philippines",
+  "scent": "",
+  "soil": "",
+  "source": "https://vermonthoyas.com/hoyas-n-z/hoya-platycaulis/",
+  "sourceLabel": "Vermont Hoyas page",
+  "status": "Alive",
+  "temp": null,
+  "updatedAt": "2026-11-30T14:36:17.151Z",
+  "water": "Keep it moist."
+ },
+ "retusa": {
+  "base": "Retusa",
+  "bloom": "Flowers last 10-14 days. It needs a day/night temperature drop and rebloomed when nights reached 10-15ºC.",
+  "bloomMonths": [
+   8,
+   9,
+   10
+  ],
+  "bloomMonthsNH": [
+   2,
+   3,
+   4
+  ],
+  "bloomNote": "",
+  "care": "Keep conditions steady: moving it made buds drop.",
+  "createdAt": "2026-11-30T14:36:40.885Z",
+  "hum": null,
+  "leaves": "Flat, very narrow grass-like leaves about 4-6 cm long with a notched tip, growing in clusters.",
+  "light": "Bright but cool. Bloomed under grow lights.",
+  "lightLevel": "Bright",
+  "name": "Retusa",
+  "origin": "East Himalaya and India",
+  "scent": "Light, lemon-like scent.",
+  "soil": "",
+  "source": "https://vermonthoyas.com/hoyas-n-z/hoya-retusa/",
+  "sourceLabel": "Vermont Hoyas page",
+  "status": "Alive",
+  "temp": [
+   10,
+   15
+  ],
+  "updatedAt": "2026-11-30T14:36:40.885Z",
+  "water": "Keep it evenly damp but not soaked."
+ },
+ "sarawak": {
+  "base": "Sarawak",
+  "bloom": "Cream to pink flowers and a heavy nectar producer.",
+  "bloomMonths": [
+   1,
+   10,
+   11,
+   12
+  ],
+  "bloomMonthsNH": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "bloomNote": "",
+  "care": "Prefers it warm and humid. Give it climbing support; easy care.",
+  "createdAt": "2026-11-30T14:36:57.637Z",
+  "hum": [
+   60,
+   80
+  ],
+  "leaves": "Very large oval leaves with prominent veins and splashes.",
+  "light": "Bright, indirect light.",
+  "lightLevel": "Bright indirect",
+  "name": "Sarawak",
+  "origin": "Sarawak, Borneo (H. latifolia group)",
+  "scent": "Fragrant.",
+  "soil": "Airy, well-draining mix. Strong roots, needs repotting more often",
+  "source": "https://www.ormbunker.se/en/products/hoya-sp-sarawak-cream",
+  "sourceLabel": "Other source: Ormbunker / Secret Garden",
+  "status": "Alive",
+  "temp": [
+   18,
+   26
+  ],
+  "updatedAt": "2026-11-30T14:36:57.637Z",
+  "water": "Let the mix dry slightly between waterings."
+ },
+ "soligamiana": {
+  "base": "Soligamiana",
+  "bloom": "Can flower even as a rooting cutting, in a color unlike the usual buff tones.",
+  "bloomMonths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "bloomMonthsNH": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "bloomNote": "",
+  "care": "Vigorous in semi-hydro.",
+  "createdAt": "2026-11-30T14:37:16.764Z",
+  "hum": null,
+  "leaves": "Long, narrow, slightly succulent dark green leaves with pale veins and fine points. Blushes rosy in more light.",
+  "light": "",
+  "lightLevel": null,
+  "name": "Soligamiana",
+  "origin": "Philippines",
+  "scent": "",
+  "soil": "Semi-hydro",
+  "source": "https://vermonthoyas.com/hoyas-s-z/hoya-soligamiana/",
+  "sourceLabel": "Vermont Hoyas page",
+  "status": "Alive",
+  "temp": null,
+  "updatedAt": "2026-11-30T14:37:16.764Z",
+  "water": "Semi-hydro worked very well."
+ },
+ "verticillata": {
+  "base": "Verticillata",
+  "bloom": "Yellowish to white flowers with a red or pink center, lasting about 5 days. It can bloom early, sometimes even as a cutting.",
+  "bloomMonths": [
+   10,
+   11,
+   12
+  ],
+  "bloomMonthsNH": [
+   4,
+   5,
+   6
+  ],
+  "bloomNote": "Weak bloomer, about 2 years to first flowers",
+  "care": "Formerly sold as H. acuta.",
+  "createdAt": "2026-11-30T14:37:45.836Z",
+  "hum": null,
+  "leaves": "Thick, hard ovate leaves about 6-11 cm long, light green with paler veins and some silver flecks. Very variable between clones.",
+  "light": "",
+  "lightLevel": "Bright indirect",
+  "name": "Verticillata",
+  "origin": "Bangladesh, East Himalaya, Laos, Nepal, Thailand and Vietnam",
+  "scent": "Spicy scent.",
+  "soil": "",
+  "source": "https://vermonthoyas.com/hoyas-s-z/hoya-verticillata-var-citrina/",
+  "sourceLabel": "Vermont Hoyas page\n(Site page is H. verticillata var. citrina)",
+  "status": "Alive",
+  "temp": [
+   16,
+   35
+  ],
+  "updatedAt": "2026-11-30T14:37:45.836Z",
+  "water": ""
+ }
+}

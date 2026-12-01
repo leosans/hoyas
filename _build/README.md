@@ -2,28 +2,29 @@
 
 GitHub Pages skips this folder (its name starts with `_`), so nothing here is published.
 
-The site is built from the **Hoya Collection** artifact, without the flower builder. The artifact itself shows pictures rather than live 3D: bundled ones in `renders/` for plants without a saved design, and ones uploaded to the artifact's own storage for plants with one. The published site can't reach that storage, so every picture is drawn here and published in `renders/`.
+The site is built from the **Hoya Collection** artifact. The artifact keeps three things in its own database that the published site can't reach: saved flower designs (`flowers`), hoyas added or edited in the builder (`plants`), and the hybrids' glass pictures (`hybrids`). Its pictures live in the artifact's own storage. So everything is written into the page or drawn here and published in `renders/`.
 
-1. Copy the artifact's `index.html` to `_build/artifact-index.html`, and its `fonts/` to the repo root. Skip `photos/` (builder only) and the artifact's own `renders/` (drawn again in step 4).
-2. Export the saved designs from the artifact's database (collection `flowers`) as a JSON list to `_build/flowers.json`. An `images` field, if present, is ignored.
-3. Trace the SF Symbols into SVG. The artifact writes its icons as SF Symbol characters, which only show where SF Pro is installed. The tracer is the artifact's own `tools/trace_icons.py.txt`, saved here as `trace_icons.py`. Stage `/Library/Fonts/SF-Pro.ttf` from Leo's Mac (never commit it), copy the page to a scratch file, then:
+1. Copy the artifact's `index.html` to `_build/artifact-index.html`, and its `fonts/` to the repo root. Skip `photos/` unless the builder stays (see step 7) and the artifact's plant pictures in `renders/` (drawn again in step 5). Keep its `renders/hybrid-glass-*.webp` maps in a scratch folder: step 5 needs them to draw the hybrids.
+2. Export the saved designs (collection `flowers`) as a JSON list of each document's `data` to `_build/flowers.json`. An `images` field, if present, is ignored.
+3. Export the hoya records (collection `plants`) as `{id: data}` to `_build/plants.json`. They add hoyas (with no `base`) and change the info of shipped ones.
+4. Trace the SF Symbols into SVG. The artifact writes its icons as SF Symbol characters, which only show where SF Pro is installed. The tracer is the artifact's own `tools/trace_icons.py.txt`, saved here as `trace_icons.py`. Stage `/Library/Fonts/SF-Pro.ttf` from Leo's Mac (never commit it), copy the page to a scratch file, then:
    `python3 _build/trace_icons.py <traced.html> <SF-Pro.ttf>`
-   It rewrites the page in place: it fills `ICON_DATA` and turns the static icons in the markup into inline SVG. Use `<traced.html>` in place of `_build/artifact-index.html` in the steps below.
-4. Draw every plant's pictures with the artifact's own `drawPictures()`, from the saved designs:
-   `python3 _build/bake_renders.py _build/artifact-index.html _build/flowers.json <scratch>`
-   This takes about 15 minutes for 84 plants. Each plant gets five WebP files: `front` (720 px, the umbel tile), `three` (1400 px, behind the name), `flower` (520 px, the Bloom tile), `leaf` (760 px, the Leaves tile) and `thumb` (216 px, the home cards).
-   `renders-raw.sha256` lists the last bake. If `sha256sum -c` passes in the scratch folder and the list of plants is the same, the pictures haven't changed.
-5. Bake the name shadows (one small blurred mask per plant, plus a shared grain tile):
-   `python3 _build/bake_shadows.py <scratch> <scratch>`, then run `pngquant --speed 1 --strip --force --ext .png <scratch>/*-shade.png`.
-   Replace `renders/` with the scratch folder's contents.
-6. Build the page:
-   `python3 _build/build.py <traced.html> _build/flowers.json index.html renders [--keep-builder]`
-   With `--keep-builder` the flower builder stays (with its 3D renderer), and the artifact's `photos/` must be in the repo root for its photo reference. With no database on the live site it can't save; the builder says so itself. Without it, the builder is cut and `photos/` can be removed.
+   It rewrites the page in place. Use `<traced.html>` in place of `_build/artifact-index.html` below.
+5. Draw every hoya's pictures with the artifact's own `drawPictures()`, and each hybrid's two glass pictures with its `drawHybrid()`:
+   `python3 _build/bake_renders.py <traced.html> _build/flowers.json <scratch> --plants _build/plants.json --glass <glass maps>`
+   Each hoya gets five WebP files: `front` (720 px), `three` (1400 px, behind the name), `flower` (520 px), `leaf` (760 px) and `thumb` (216 px). A shipped hoya's files keep its shipped name (so renaming it changes nothing here); an added one is named by its key. Hybrids get `hybrid-<key>-pin.webp` and `-full.webp`. This takes 35 to 45 minutes for 87 hoyas on two cores.
+   `renders-raw.sha256` lists the last bake.
+6. Bake the name shadows (one small blurred mask per hoya, plus a shared grain tile):
+   `python3 _build/bake_shadows.py renders <scratch2>`, then `pngquant --speed 1 --strip --force --ext .png <scratch2>/*-shade.png`, and copy the changed `-shade.png` into `renders/`.
+7. Build the page:
+   `python3 _build/build.py <traced.html> _build/flowers.json index.html renders --plants _build/plants.json [--keep-builder]`
+   With `--keep-builder` the flower builder stays, with its 3D renderer, and the artifact's `photos/` must be in the repo root for its photo reference. It can't save on the live site; the builder says so itself. Without it, the builder can't be reached (no route, no menu item; `#build` links open the hoya's page) and `photos/` can be removed.
 
-`build.py` does the following:
-- reads every picture from `renders/`, with a version made from the pictures themselves, so browsers never keep a stale copy;
-- removes the builder, the design system page (`#design` opens the home page), the 3D renderer, the fallback drawing and the database;
+`build.py`:
+- reads every picture from `renders/`, never from the artifact's storage and never drawn live, with a version made from the pictures themselves;
+- removes the design system page (`#design` opens the home page). The documentation page (`#docs`) stays, and with it the design system's tile styles it reuses;
+- keeps only the pages still published in the header's Tools menu, and removes the menu when none is left;
 - replaces the slow `#nu-shadow` filter with the baked shadows;
-- writes the designs and the soil drawing into the page, and works out each plant's colors only once.
+- writes the designs, the hoya records and the soil drawing into the page, and works out each hoya's colors only once.
 
 It stops with an error if the artifact's code no longer matches one of its cuts.

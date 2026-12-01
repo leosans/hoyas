@@ -1,6 +1,10 @@
 """Turn the Hoya Collection artifact's index.html into the lighter published page.
 
   python3 build.py <artifact index.html> <saved designs .json> <out index.html> <renders dir> [--keep-builder]
+                   [--plants plants.json]
+
+--plants writes the hoyas added or edited in the artifact (its "plants" collection, as {id: data}) into the page, and
+hybrids' glass pictures are read from renders/hybrid-<key>-pin/full.webp (drawn by bake_renders.py --glass).
 
 With --keep-builder the flower builder (#build, #build-<plant>) stays, with its 3D renderer and reference photos
 (copy the artifact's photos/ to the repo root). With no database on the live site it can't save; the artifact
@@ -10,7 +14,8 @@ The artifact already shows pictures rather than live 3D. For the published site 
 - reads every picture from renders/ (drawn by bake_renders.py from the saved designs), never from the artifact's
   own storage (/_blob/...), which GitHub Pages can't reach; the address carries a version made from the pictures
   themselves, so a browser's stored copy is never mistaken for a changed picture;
-- removes the flower builder, the 3D renderer, the flat fallback drawing, the reference-photo list and the database;
+- without --keep-builder: makes the flower builder unreachable (route and links) and removes the 3D renderer, the
+  flat fallback drawing and the reference-photo list;
 - draws the shadow behind the name from a baked shade per plant plus a shared grain (bake_shadows.py), in place of
   the expensive #nu-shadow SVG filter;
 - writes the saved designs and the soil drawing into the page, and works out each plant's design (and accent) once.
@@ -18,8 +23,12 @@ Every cut checks its markers, so a changed artifact fails loudly instead of buil
 """
 import re, glob, hashlib, json, os, sys
 
-src, designs, dst, renders = sys.argv[1:5]
-KEEP_BUILDER = "--keep-builder" in sys.argv[5:]
+argv = sys.argv[1:]
+KEEP_BUILDER = "--keep-builder" in argv
+if KEEP_BUILDER: argv.remove("--keep-builder")
+plants_json = None
+if "--plants" in argv: i = argv.index("--plants"); plants_json = argv[i + 1]; del argv[i:i + 2]
+src, designs, dst, renders = argv[0:4]
 h = open(src, encoding="utf-8").read()
 
 def cut(start, end, repl="", keep_end=True):
@@ -48,11 +57,8 @@ V = fp.hexdigest()[:8]
 if not KEEP_BUILDER:
     cut("const F3D = (() => {", "\n})();\n", "\n", keep_end=False)   # to the first IIFE close at column 0
     cut("/* Even spacing over the dome", "/* umbels are shown as 3D stills.")
-    # the segmented-control thumb (stretchThumb, slideSeg, moveSegThumb) sits in the builder's code but the home page uses it
-    seg_i = h.find("/* a segmented control's thumb stretches"); seg_j = h.find("function renderBuilder(p){", seg_i)
-    assert 0 <= seg_i < seg_j, "segmented-control code not found"
-    seg_code = h[seg_i:seg_j]
-    cut("/* ---------- flower builder (#build, #build-<plant>) ---------- */", "/* routing */", seg_code)
+    # the builder's own code stays: the rest of the page now shares much of it (the toast, the hoya menu, steppers, the
+    # segmented-control thumb...). It just can't be reached: its route and links go (step 4)
     drop_line("const PHOTOS = ")
     # placeholders that the renderer used to fill in are never made now
     cut("let hydrateRun = 0;\nfunction hydrateUmbels(){", "  requestAnimationFrame(step);\n}\n", "function hydrateUmbels(){}\n", keep_end=False)
@@ -61,7 +67,11 @@ if not KEEP_BUILDER:
         '  el.remove();')
 
 # 2. every picture from renders/, versioned by the pictures themselves
-drop_line('if(id) return "/_blob/" + id; }')   # picSrc's branch for pictures in the artifact's storage
+# picSrc: every picture from renders/, by the hoya's shipped name (a renamed hoya keeps its files) or, for a hoya added in
+# the artifact, its key. Never the artifact's storage (/_blob/...) and never drawn live
+PIC_ID = '(typeof baseName === "function" && !p._base ? p._key : slug(typeof baseName === "function" ? baseName(p) : p.name))'
+h, n = re.subn(r"function picSrc\(p, kind(?:, live)?\)\{\n.*?\n\}\n", lambda _: "function picSrc(p, kind){\n  return \"renders/\" + " + PIC_ID + " + \"-\" + kind + \".webp?v=\" + RENDERS_V;\n}\n", h, count=1, flags=re.S)
+assert n == 1, "picSrc not found"
 # the artifact's own version numbers change from time to time, so match any
 def resub(pat, new):
     global h
@@ -69,10 +79,15 @@ def resub(pat, new):
 resub(r"RENDERS_V = \d+,", f'RENDERS_V = "{V}",')
 resub(r'\("renders/" \+ id \+ "-" \+ k \+ "\.webp\?v=\d+"\)', f'("renders/" + id + "-" + k + ".webp?v={V}")')
 
+# 2b. the early picture preload (in the head) follows renamed hoyas' old addresses too, as the page's own route does
+m = re.search(r"const RENAMED = (\{[^}]*\});", h)
+if m:
+    sub('    var id = location.hash.slice(1); if(!id', '    var id = location.hash.slice(1); id = (' + m.group(1) + ')[id] || id; if(!id')
+
 # 3. the shadow behind the name: the shared grain masked by the plant's baked shade, at the filter's 10%, over the
 #    filter's region (150%, centered); it fades in with the umbel. The SVG filter goes.
 sub('if(view === "three") return picImg(p, "three", "nu-sh nu-mul", "", true) + picImg(p, "three", "nu-sh nu-ovl", "", true) + picImg(p, "three", "art art3d", label);',
-    'if(view === "three"){ const sh = k => `<i class="nu-sh ${k}" aria-hidden="true"><b style="--m:url(renders/${slug(p.name)}-shade.png?v=' + V + ')"></b></i>`;\n'
+    'if(view === "three"){ const sh = k => `<i class="nu-sh ${k}" aria-hidden="true"><b style="--m:url(renders/${' + PIC_ID + '}-shade.png?v=' + V + ')"></b></i>`;\n'
     '    return sh("nu-mul") + sh("nu-ovl") + picImg(p, "three", "art art3d", label); }')
 sub("filter:url(#nu-shadow); -webkit-filter:url(#nu-shadow); ", "")
 if KEEP_BUILDER:   # the builder's live hero still draws its shadows as canvases, with the filter; nothing else uses it
@@ -87,44 +102,67 @@ if not KEEP_BUILDER:
     cut("<!-- the umbel shadow behind the hoya name", "</filter></svg>\n", keep_end=False)
     assert "#nu-shadow" not in h
 
-# 3b. no design system page: its styles, header button, code and route go; #design opens the home page
-cut("/* ===== design system page (#design) ===== */", "</style>")
+# 3b. no design system page: its header link, code and route go; #design opens the home page. Its styles go too,
+#     unless the documentation page (which reuses its tiles) is there
+HAS_DOCS = 'id === "docs"' in h
+if HAS_DOCS: assert "/* ===== documentation page" in h
+else: cut("/* ===== design system page (#design) ===== */", "</style>")
 drop_line('id="design-link"')
 if 'body[data-page="build"] :is(#design-link, #lang, #builder-link)' in h:   # older header: buttons hidden on the builder page
     if KEEP_BUILDER: sub('body[data-page="build"] :is(#design-link, #lang, #builder-link)', 'body[data-page="build"] :is(#lang, #builder-link)')
     else: drop_line('body[data-page="build"] :is(#design-link, #lang, #builder-link)')
-if 'id="tools"' in h:   # the header's Explore menu (design system, flower builder)
-    if KEEP_BUILDER:   # only the flower builder is left in it
-        sub('aria-label="Design system and flower builder" title="Design system and flower builder"', 'aria-label="Flower builder" title="Flower builder"')
-    else:              # nothing is left in it, so it goes
-        cut('      <div class="pop pop-tools" id="tools">', '          </div></div></div>\n      </div>\n', keep_end=False)
-cut("/* ---------- design system (#design)", "function route(instant){")
-sub('    if(id === "design"){ B.plant = null; view.innerHTML = renderDesign(); bindDesign(); document.title = "Design system · Hoya Collection"; }\n    else if(id === "build"',
-    '    if(id === "build"')
-sub('id === "design" ? "design" : (id', '(id')
+cut("/* ---------- design system (#design)", "/* ---------- documentation (#docs)" if HAS_DOCS else "function route(instant){")
+sub('    if(id === "design"){ B.plant = null; view.innerHTML = renderDesign(); bindDesign(); document.title = "Design system · Hoya Collection"; }\n    else if(',
+    '    if(')
+sub('id === "design" ? "design" : ', '')
 for gone in ("renderDesign", "bindDesign", "dsValues", 'href="#design"', "design-link"):
     assert gone not in h, f"design system still referenced: {gone}"
 
 # 4. routing: no builder page; old builder links open the plant (or the home page)
 if not KEEP_BUILDER:
-    sub('    if(id === "build" || id.startsWith("build-")){ const bp = builderPlant(id); view.innerHTML = renderBuilder(bp); bindBuilder(bp); document.title = "Flower builder · " + bp.name; }\n    else if(p){ B.plant = null; ',
-        '    if(p){ ')
-    sub('    else { B.plant = null; ', '    else { ')
+    BUILD_ROUTE = 'if(id === "build" || id.startsWith("build-")){ const bp = builderPlant(id); view.innerHTML = renderBuilder(bp); bindBuilder(bp); document.title = "Flower builder · " + bp.name; }\n    else '
+    if "    else " + BUILD_ROUTE in h: sub("    else " + BUILD_ROUTE, "    else ")   # after another page's line
+    else: sub("    " + BUILD_ROUTE, "    ")                                           # the first line of the route
     sub('  const id = location.hash.slice(1), p = DATA.find(x => slug(x.name) === id);',
         '  if(/^#build/.test(location.hash)){ history.replaceState(null, "", "#" + location.hash.slice(1).replace(/^build-?/, "")); }\n'
         '  const id = location.hash.slice(1), p = DATA.find(x => slug(x.name) === id);')
     drop_line('document.getElementById("builder-link")')
-    if 'id="builder-link"' in h: drop_line('id="builder-link"')   # gone already when the Explore menu was cut
+    drop_line('id="builder-link"')
+
+# 4b. the header's Tools menu: only the pages still published stay in it, and it goes when none is left
+if 'id="tools"' in h:
+    left = [n for n, on in (("flower builder", KEEP_BUILDER), ("documentation", 'id="docs-link"' in h)) if on]
+    if left:
+        label = " and ".join(left); label = label[0].upper() + label[1:]
+        h, n = re.subn(r'aria-label="[^"]*" title="[^"]*"(?=><svg class="sf" data-icon="tools")', lambda _: f'aria-label="{label}" title="{label}"', h)
+        assert n == 1, "Tools menu button not found"
+    else:
+        cut('      <div class="pop pop-tools" id="tools">', '          </div></div></div>\n      </div>\n', keep_end=False)
 
 # 5. saved designs written into the page (without the artifact's picture ids), and each plant worked out once
 ov = {d["plant"]: {k: v for k, v in d.items() if k != "images"} for d in json.load(open(designs, encoding="utf-8"))}
 sub("let OVERRIDES = {};", "let OVERRIDES = " + json.dumps(ov, separators=(",", ":"), ensure_ascii=False) + ";")
-sub("function specOf(p){ const sp = savedSpec(p); if(!sp.accentManual) sp.accent = autoAccent(sp, COLORS[p.name]); return sp; }",
-    "const SPEC_MEMO = new Map();\n"
-    "function specOf(p){ let sp = SPEC_MEMO.get(p.name); if(!sp){ sp = savedSpec(p); if(!sp.accentManual) sp.accent = autoAccent(sp, COLORS[p.name]); SPEC_MEMO.set(p.name, sp); } return Object.assign({}, sp); }")
+h, n = re.subn(r"function specOf\(p\)\{ const sp = savedSpec\(p\); if\(!sp\.accentManual\) sp\.accent = (autoAccent\(sp, COLORS\[[^\]]+\]\)); return sp; \}",
+    lambda m: "const SPEC_MEMO = new Map();\n"
+              "function specOf(p){ let sp = SPEC_MEMO.get(p.name); if(!sp){ sp = savedSpec(p); if(!sp.accentManual) sp.accent = " + m.group(1)
+              + "; SPEC_MEMO.set(p.name, sp); } return Object.assign({}, sp); }", h)
+assert n == 1, "specOf not found"
 
-for gone in (("return \"/_blob/\"",) if KEEP_BUILDER else ("F3D.stillOf", "renderBuilder", "bindBuilder", "drawSpec(", "B.plant", "builder-link", "return \"/_blob/\"")):
+# 5b. hoyas added or edited in the artifact, written into the page (the live site has no database to read them from),
+#     and each hybrid's two glass pictures from renders/
+if plants_json:
+    docs = json.load(open(plants_json, encoding="utf-8"))
+    sub('let PLANT_DOCS = {};\ntry{ PLANT_DOCS = JSON.parse(localStorage.getItem("hoya-plants") || "{}") || {}; }catch(e){}',
+        "let PLANT_DOCS = " + json.dumps(docs, separators=(",", ":"), ensure_ascii=False) + ";")
+if "function hybridPicOf(p, mode){" in h:
+    sub('  return h && h.key === hybridPicKey(p) && h[mode] ? "/_blob/" + h[mode] : null;',
+        '  return p && p.hybrid ? "renders/hybrid-" + p._key + "-" + mode + ".webp?v=' + V + '" : null;')
+    for key in re.findall(r"hybrid-([a-z0-9-]+)-pin\.webp", " ".join(os.listdir(renders))):
+        assert os.path.exists(os.path.join(renders, f"hybrid-{key}-full.webp")), f"hybrid {key}: full picture missing"
+
+for gone in (("return \"/_blob/\"",) if KEEP_BUILDER else ("renderBuilder(bp)", "builder-link", "return \"/_blob/\"")):
     assert gone not in h.replace("F3D.stillOf(sp, name", ""), f"still referenced: {gone}"
+assert '"/_blob/" + h[mode]' not in h
 open(dst, "w", encoding="utf-8").write(h)
 
 # 6. the soil drawing: the same for every plant (a fixed seed) but slow to place grain by grain, so it is drawn once
