@@ -5575,7 +5575,7 @@
   "veinWidth": 1
  },
  {
-  "accent": "#F8C78D",
+  "accent": "#FFB24B",
   "accentManual": true,
   "aim": -0.61,
   "backFuzz": 0.5,
@@ -5769,7 +5769,7 @@
   "tubeDepth": -0.76,
   "tubeRound": -1,
   "tubeWidth": 0.44,
-  "updatedAt": "2026-12-01T19:31:06.265Z",
+  "updatedAt": "2026-12-01T20:26:13.534Z",
   "veinAlternate": 0.5,
   "veinAngle": 65,
   "veinAngleTop": 45,
@@ -7063,7 +7063,7 @@
   "fuzz": 1,
   "fuzzAngle": -0.21,
   "fuzzColor": "#F9FCFD",
-  "fuzzDensity": 0.56,
+  "fuzzDensity": 1.06,
   "fuzzEnd": 0.67,
   "fuzzLength": 4.23,
   "fuzzWhere": 0,
@@ -7071,8 +7071,8 @@
   "gynoShape": -0.35,
   "gynoStop0": 0,
   "gynoStop1": 1,
-  "heroTilt": -8,
-  "heroTurn": 44,
+  "heroTilt": -34,
+  "heroTurn": -38,
   "heroX": 0,
   "heroY": -0.23,
   "leafApex": 0.46,
@@ -7207,7 +7207,7 @@
   "tubeDepth": -0.55,
   "tubeRound": 0,
   "tubeWidth": 0,
-  "updatedAt": "2026-11-30T21:53:00.171Z",
+  "updatedAt": "2026-12-01T20:51:29.439Z",
   "veinAlternate": 0.5,
   "veinAngle": 62,
   "veinAngleTop": 48,
@@ -7244,7 +7244,9 @@
   "veinStyle": 0,
   "veinTer": 0.7,
   "veinWander": 0.3,
-  "veinWidth": 1
+  "veinWidth": 1,
+  "leafHabit": "",
+  "leafUmbelSize": 1
  },
  {
   "accent": "#DDE6B6",

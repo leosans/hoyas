@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">   <!-- the browser's blank screen while the page downloads follows the system setting -->
+<meta name="theme-color" id="theme-color" content="#F0F0F0">   <!-- the phone browser's toolbar: kept to the page background by the theme script below -->
 <title>Hoya Collection</title>
 <link rel="preload" href="fonts/clash-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -90,14 +92,8 @@
   /* ===== end of tokens ===== */
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#000000; --tile:#121212; --ink:#FFFFFF; --muted:#8F8F8F; --line:#2B2B2B; --signal:#FF6630; --sunk:#1C1C1C; --husk:#5E5852;
-    --tb:#FFFFFF; --tm:18%; --ring-ctl:rgb(255 255 255 / .07); --ring-ctl-hover:rgb(255 255 255 / .2);
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
+
+:root[data-mode="dark"]{
   --bg:#000000; --tile:#121212; --ink:#FFFFFF; --muted:#8F8F8F; --line:#2B2B2B; --signal:#FF6630; --sunk:#1C1C1C; --husk:#5E5852;
   --tb:#FFFFFF; --tm:18%; --ring-ctl:rgb(255 255 255 / .07); --ring-ctl-hover:rgb(255 255 255 / .2);
   color-scheme:dark;
@@ -164,8 +160,8 @@ body[data-page="home"] .brand{opacity:0; pointer-events:none}
 @media (hover:hover) and (pointer:fine){ .pop:not(.open) .pop-card:hover{--ring-now:var(--ring-ctl-hover)} }
 .pop.open .pop-card{transform:translateY(4px); border-radius:21px;   /* open, it keeps the button's glass fill, blur, outline and color; only its shape and place change */
   box-shadow:0 0 0 1px var(--ring-ctl), 0 2px 4px rgb(0 0 0 / .06), 0 12px 28px -6px rgb(0 0 0 / .16)}   /* the outline, plus a soft lift */
-:root[data-theme="dark"] .pop.open .pop-card{box-shadow:0 0 0 1px var(--ring-ctl), 0 2px 4px rgb(0 0 0 / .3), 0 12px 28px -6px rgb(0 0 0 / .6)}
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .pop.open .pop-card{box-shadow:0 0 0 1px var(--ring-ctl), 0 2px 4px rgb(0 0 0 / .3), 0 12px 28px -6px rgb(0 0 0 / .6)} }
+:root[data-mode="dark"] .pop.open .pop-card{box-shadow:0 0 0 1px var(--ring-ctl), 0 2px 4px rgb(0 0 0 / .3), 0 12px 28px -6px rgb(0 0 0 / .6)}
+
 .pop-in{position:absolute; top:0; right:0; width:var(--pop-w, 176px); padding:0 0 6px}   /* laid out at its open size from the start, so growing never reflows it */
 .pop-top{display:flex; align-items:center; justify-content:space-between; height:var(--h-control-sm)}
 .pop-t{padding-left:16px; font:var(--fs-xs) var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); opacity:0; transition:opacity var(--dur-quick) var(--ease)}
@@ -192,10 +188,10 @@ body[data-page="home"] .brand{opacity:0; pointer-events:none}
 .pop-tools{--pop-w:190px}
 :is(.pop-g, .pop-list > button, .pop-list > a):focus-visible{outline:2px solid var(--signal); outline-offset:-2px}
 @media (prefers-reduced-motion: reduce){ .pop-card{transition-property:background-color, box-shadow, color, transform} .pop-list{transform:none} }
-:root[data-theme="dark"] :is(.btn, .seg, select, .b-name, .search){box-shadow:0 0 0 1px var(--ring-now, var(--ring-ctl))}
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) :is(.btn, .seg, select, .b-name, .search){box-shadow:0 0 0 1px var(--ring-now, var(--ring-ctl))} }
-:root[data-theme="dark"] .b-pane{border-color:rgb(255 255 255 / .1)}   /* the previews' outline: black at 10% in light mode, white at 10% in dark */
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .b-pane{border-color:rgb(255 255 255 / .1)} }
+:root[data-mode="dark"] :is(.btn, .seg, select, .b-name, .search){box-shadow:0 0 0 1px var(--ring-now, var(--ring-ctl))}
+
+:root[data-mode="dark"] .b-pane{border-color:rgb(255 255 255 / .1)}   /* the previews' outline: black at 10% in light mode, white at 10% in dark */
+
 /* segmented controls, dropdowns and the search field share the button's faint ring */
 .seg, .b-name, .search{box-shadow:0 0 0 1px var(--ring-now, var(--ring-ctl))}
 /* hover (mouse only): the control stays its size and its outline darkens; press still shrinks it */
@@ -254,13 +250,13 @@ span.sf{vertical-align:baseline; font-family:"SF Pro","SF Pro Text",system-ui,-a
 /* a 1px inside outline: black at 5% blended color burn in light mode, white at 10% blended soft light in dark mode */
 .hero::after{content:""; position:absolute; inset:0; border-radius:inherit; corner-shape:inherit; pointer-events:none;
   box-shadow:inset 0 0 0 1px rgb(var(--hero-line, 0 0 0) / var(--hero-line-a, .05)); mix-blend-mode:color-burn}
-:root[data-theme="dark"] .hero::after{--hero-line:255 255 255; --hero-line-a:.1; mix-blend-mode:soft-light}
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .hero::after{--hero-line:255 255 255; --hero-line-a:.1; mix-blend-mode:soft-light} }
+:root[data-mode="dark"] .hero::after{--hero-line:255 255 255; --hero-line-a:.1; mix-blend-mode:soft-light}
+
 .hero-foot{display:flex; justify-content:space-between; align-items:flex-end; gap:var(--space-3xl); flex-wrap:wrap}
 .hero-foot p{margin:0}
 .hero p{margin:18px 0 0; color:color-mix(in oklch, var(--muted) 55%, var(--ink)); max-width:46ch; transition:color var(--dur-color) var(--ease)}
-:root[data-theme="dark"] .hero p{color:color-mix(in oklch, var(--muted) 45%, #FFFFFF)}   /* darker (lighter in dark mode) than other secondary text, so it holds up over the gradient */
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .hero p{color:color-mix(in oklch, var(--muted) 45%, #FFFFFF)} }
+:root[data-mode="dark"] .hero p{color:color-mix(in oklch, var(--muted) 45%, #FFFFFF)}   /* darker (lighter in dark mode) than other secondary text, so it holds up over the gradient */
+
 
 
 
@@ -300,6 +296,8 @@ textarea.txt{resize:vertical; min-height:88px}
 .hyb-sw{flex-direction:row; align-items:center; justify-content:space-between; gap:var(--space-lg)}
 .hyb-sw + .hyb-hint{margin-top:calc(var(--space-sm) - var(--space-3xl))}
 .hyb-par > .txt + .txt{margin-top:calc(var(--space-xs) - var(--space-sm))}
+.hyb-par > .txt + .select{margin-top:calc(var(--space-xs) - var(--space-sm))}
+.hyb-page{display:flex; width:100%} .hyb-page select{width:100%}   /* the parent's page, under its name and origin, as wide as they are */
 .hyb-colw{margin-top:var(--space-xs)}
 .hyb-col[aria-expanded="true"]{background:var(--tile); box-shadow:inset 0 0 0 2px var(--ink)}
 /* the OKLCH sliders fold open under their color row (rows 0fr to 1fr, so the height eases) */
@@ -442,16 +440,12 @@ textarea.txt{resize:vertical; min-height:88px}
 .scent-ribbon .sr-glow{mix-blend-mode:multiply}
 .scent-ribbon .sr-spec{mix-blend-mode:color-burn; opacity:.5}
 .scent-ribbon .sr-core{mix-blend-mode:soft-light; opacity:1}
-:root[data-theme="dark"] .scent-ribbon .sr-glow{mix-blend-mode:screen}
-:root[data-theme="dark"] .scent-ribbon .sr-spec{mix-blend-mode:color-dodge}
-:root[data-theme="dark"] .scent-ribbon .sr-core{mix-blend-mode:plus-lighter}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .scent-ribbon .sr-glow{mix-blend-mode:screen}
-  :root:not([data-theme="light"]) .scent-ribbon .sr-spec{mix-blend-mode:color-dodge}
-  :root:not([data-theme="light"]) .scent-ribbon .sr-core{mix-blend-mode:plus-lighter}
-}
-:root[data-theme="dark"] .scent-ribbon{mix-blend-mode:screen}
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .scent-ribbon{mix-blend-mode:screen} }
+:root[data-mode="dark"] .scent-ribbon .sr-glow{mix-blend-mode:screen}
+:root[data-mode="dark"] .scent-ribbon .sr-spec{mix-blend-mode:color-dodge}
+:root[data-mode="dark"] .scent-ribbon .sr-core{mix-blend-mode:plus-lighter}
+
+:root[data-mode="dark"] .scent-ribbon{mix-blend-mode:screen}
+
 .scent-face > .word{margin-top:auto}
 /* the open scent card: the same ribbon, larger, edge to edge across the top */
 /* the ribbon box matches the closed card exactly (its height is the closed card's, set on open), so the ribbon starts where it was */
@@ -462,8 +456,8 @@ textarea.txt{resize:vertical; min-height:88px}
 .sr-img{position:absolute; left:0; top:16%; width:100%; height:50%; transform-origin:50% 50%}   /* the ribbon's picture, in the SVG's own box (.scent-ribbon) and scaled as it was */
 .sr-img canvas{position:absolute; left:-20%; top:-150%; width:140%; height:400%; mix-blend-mode:multiply}
 .sr-img .sr-d{display:none; mix-blend-mode:screen}
-:root[data-theme="dark"] .sr-img .sr-l{display:none} :root[data-theme="dark"] .sr-img .sr-d{display:block}
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .sr-img .sr-l{display:none} :root:not([data-theme="light"]) .sr-img .sr-d{display:block} }   /* the blur spreads past the ribbon's own box instead of being cut off at its top and bottom */
+:root[data-mode="dark"] .sr-img .sr-l{display:none} :root[data-mode="dark"] .sr-img .sr-d{display:block}
+   /* the blur spreads past the ribbon's own box instead of being cut off at its top and bottom */
 .oc-back > .oc-list, .oc-back > .sub{position:relative; z-index:1}   /* the text sits over the ribbon */
 .stats .tile > .label + *, .stats .tile > .stat-ico + *, .stats .tile > .stat-unit + *{margin-top:auto}   /* icon at the top, the reading at the bottom */
 .stats .num{font-size:clamp(28px,26cqi,64px); white-space:nowrap}
@@ -520,8 +514,8 @@ textarea.txt{resize:vertical; min-height:88px}
 .meter.temp b{background-image:var(--temp-grad); background-repeat:no-repeat}
 /* humidity: always water blue, whatever the flower color */
 .meter.hum{--hum:#3395FF}
-:root[data-theme="dark"] .meter.hum{--hum:#007AFF}
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .meter.hum{--hum:#007AFF} }
+:root[data-mode="dark"] .meter.hum{--hum:#007AFF}
+
 .meter.hum b{background:var(--hum); transition:background-color var(--dur-color) var(--ease)}
 /* the rest of the humidity track takes a faint tint of the same blue, as the temperature track does with its colors */
 .meter.hum::before{content:""; position:absolute; inset:0; background:var(--hum); opacity:.22; transition:background-color var(--dur-color) var(--ease)}
@@ -533,7 +527,7 @@ textarea.txt{resize:vertical; min-height:88px}
 .stat-ico{margin:0 0 10px; line-height:0}
 .stats .tile:has(.stat-unit) .stat-ico .fi, .light-tile .stat-ico .fi{font-size:var(--fs-lg); line-height:15px}   /* temperature and humidity: the icon as tall as the unit line beside it */
 /* origin: a card that flips over, lifts and opens out to the full list of places */
-.stats .origin-tile{--oc-ease:cubic-bezier(.77, 0, .175, 1); --oc-close:cubic-bezier(.35, 0, 0, 1); --oc-in:var(--dur-flip); --oc-out:var(--dur-fade); padding:0; background:none; overflow:visible; perspective:1400px; z-index:1}
+.stats .origin-tile{--oc-ease:var(--ease-in-out); --oc-close:cubic-bezier(.35, 0, 0, 1); --oc-in:var(--dur-flip); --oc-out:var(--dur-fade); padding:0; background:none; overflow:visible; perspective:1400px; z-index:1}
 .stats .origin-tile.open{z-index:30}
 .oc{position:absolute; left:0; right:0; top:0; height:var(--oc-h, 100%); border-radius:var(--r); transform-style:preserve-3d;
   transition:transform var(--oc-out) var(--oc-close), height var(--oc-out) var(--oc-close)}   /* closing: it rushes through the middle, leaving a long, soft settle into place */
@@ -549,13 +543,13 @@ textarea.txt{resize:vertical; min-height:88px}
 .oc-front > .stat-ico + *{margin-top:auto}
 .oc-front .word{margin-top:auto}
 .oc-back{transform:rotateY(180deg)}   /* in dark mode the back is a step lighter than the tiles (below) */
-:root[data-theme="dark"] .oc-back{background:color-mix(in oklch, var(--tile) 84%, #FFFFFF 16%)}
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .oc-back{background:color-mix(in oklch, var(--tile) 84%, #FFFFFF 16%)} }
+:root[data-mode="dark"] .oc-back{background:color-mix(in oklch, var(--tile) 84%, #FFFFFF 16%)}
+
 
 /* the places on the back settle in after the card: from about 60% of the flip, one after another 30ms apart (capped);
    closing, they fade at once */
 .oc-list li, .oc-back .sub, .oc-back .globe-full, .oc-back .hyb-full, .oc-back .sr-back, .oc-back .oc-title{opacity:0; transform:translateY(6px); transition:opacity var(--dur-tick) var(--ease), transform var(--dur-tick) var(--ease)}
-.origin-tile.open .oc-list li, .origin-tile.open .oc-back .sub, .origin-tile.open .oc-back .globe-full, .origin-tile.open .oc-back .hyb-full, .origin-tile.open .oc-back .sr-back, .origin-tile.open .oc-back .oc-title{opacity:1; transform:none; transition:opacity var(--dur-move) cubic-bezier(.23, 1, .32, 1), transform var(--dur-move) cubic-bezier(.23, 1, .32, 1);
+.origin-tile.open .oc-list li, .origin-tile.open .oc-back .sub, .origin-tile.open .oc-back .globe-full, .origin-tile.open .oc-back .hyb-full, .origin-tile.open .oc-back .sr-back, .origin-tile.open .oc-back .oc-title{opacity:1; transform:none; transition:opacity var(--dur-move) var(--ease-out), transform var(--dur-move) var(--ease-out);
   transition-delay:calc(var(--dur-move) + min(var(--i, 0), 10) * 30ms)}
 /* the open scent card: its title, notes and text come in like the origin card's (above); the ribbon is already in place */
 /* clipped to the card's rounded shape: Safari lets the moving, blurred ribbon (its own layer) paint past overflow:hidden */
@@ -596,12 +590,23 @@ textarea.txt{resize:vertical; min-height:88px}
 .oc-back .hyb-full{display:block; width:100%; height:auto; aspect-ratio:188 / 134; margin:6px 0 18px; flex:none}
 .hyb-img{object-fit:contain; scale:1.16}   /* the picture has a margin round the visual: scaled up, the visual sits where the drawing would (HYB_PIC.k) */
 .hyb .hyb-back{fill:var(--tile); transition:fill var(--dur-color) var(--ease)}   /* the card behind the glass, so the glass has something to bend */
-:root[data-theme="dark"] .oc-back .hyb-back{fill:color-mix(in oklch, var(--tile) 84%, #FFFFFF 16%)}   /* the back face's own color */
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .oc-back .hyb-back{fill:color-mix(in oklch, var(--tile) 84%, #FFFFFF 16%)} }
-.hyb-list li{display:flex; align-items:flex-start; gap:var(--space-sm)}
-.hyb-list li b{font-weight:600; display:block}
-.hyb-list li small{display:block; color:var(--muted); font-size:var(--fs-sm); line-height:1.4; margin-top:2px; transition:color var(--dur-color) var(--ease)}
-.hyb-dot{flex:none; width:10px; height:10px; border-radius:50%; margin-top:.42em}
+:root[data-mode="dark"] .oc-back .hyb-back{fill:color-mix(in oklch, var(--tile) 84%, #FFFFFF 16%)}   /* the back face's own color */
+
+/* each parent in its own small card, tinted with its flower's color (the same color as its flower in the visual above):
+   the name in a deep shade of that color, its origin quieter; corners concentric with the open card's. A parent with its
+   own page here is a link to it as a whole card, marked by a small go-to icon in its top right corner */
+.hyb-list li{display:block; padding:0}
+.hyb-card{position:relative; display:block; padding:var(--space-md) var(--space-lg); border-radius:max(calc(var(--r) - 18px), 10px); color:inherit; text-decoration:none;
+  background:color-mix(in oklch, var(--fc) 22%, transparent); transition:background-color var(--dur-hover) var(--ease), transform var(--dur-press) var(--ease-out)}
+a.hyb-card{padding-right:calc(var(--space-lg) + 18px)}   /* room for the icon */
+@media (hover:hover) and (pointer:fine){ a.hyb-card:hover{background:color-mix(in oklch, var(--fc) 34%, transparent)} }
+a.hyb-card:active{background:color-mix(in oklch, var(--fc) 40%, transparent)}
+a.hyb-card:focus-visible{outline:2px solid var(--signal); outline-offset:2px}
+.hyb-ic{position:absolute; top:var(--space-md); right:var(--space-md); --icon-lh:1em; font-size:var(--fs-sm); line-height:1; font-style:normal;
+  color:color-mix(in oklch, var(--fc) var(--tm), var(--tb)); opacity:.7; transition:color var(--dur-color) var(--ease), opacity var(--dur-hover) var(--ease)}
+@media (hover:hover) and (pointer:fine){ a.hyb-card:hover .hyb-ic{opacity:1} }
+.hyb-list li b{font-weight:600; display:block; color:color-mix(in oklch, var(--fc) var(--tm), var(--tb)); transition:color var(--dur-color) var(--ease)}
+.hyb-list li small{display:block; color:color-mix(in oklch, var(--fc) 30%, var(--muted)); font-size:var(--fs-sm); line-height:1.4; margin-top:2px; transition:color var(--dur-color) var(--ease)}
 .globe-face > .word{margin-top:auto}
 .globe-face > :not(.globe):not(.oc-btn){position:relative; z-index:1}
 .globe-face > .oc-btn{z-index:2}
@@ -613,16 +618,16 @@ textarea.txt{resize:vertical; min-height:88px}
 .oc-back .globe-hold > .globe-ov{position:absolute; top:0; left:0; width:100%; height:auto; aspect-ratio:1; margin:0; transform:none; pointer-events:none}
 .oc-back .globe-full{display:block; width:100%; height:auto; aspect-ratio:1; margin:0 0 14px; flex:none}   /* as wide as the card; the close button sits in the corner beside its curve */
 .globe .g-sea{fill:color-mix(in oklch, var(--ink) 3%, transparent)}
-:root[data-theme="dark"] .globe .g-sea{fill:color-mix(in oklch, var(--ink) 10%, transparent)}   /* dark mode: the globe a step lighter than the card, so its shading reads */
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .globe .g-sea{fill:color-mix(in oklch, var(--ink) 10%, transparent)} }
+:root[data-mode="dark"] .globe .g-sea{fill:color-mix(in oklch, var(--ink) 10%, transparent)}   /* dark mode: the globe a step lighter than the card, so its shading reads */
+
 .globe .g-shade{opacity:.18} .globe .g-hilite{opacity:0} .globe .g-edge{opacity:.14}
-:root[data-theme="dark"] .globe .g-edge{opacity:.4}
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .globe .g-edge{opacity:.4} }
-:root[data-theme="dark"] .globe .g-shade{opacity:.65} :root[data-theme="dark"] .globe .g-hilite{opacity:.14}
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .globe .g-shade{opacity:.65} :root:not([data-theme="light"]) .globe .g-hilite{opacity:.14} }
+:root[data-mode="dark"] .globe .g-edge{opacity:.4}
+
+:root[data-mode="dark"] .globe .g-shade{opacity:.65} :root[data-mode="dark"] .globe .g-hilite{opacity:.14}
+
 .globe .g-land{fill:var(--muted); opacity:.24}   /* plain gray: only the places take the flower color */
-:root[data-theme="dark"] .globe .g-land{opacity:.42}
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .globe .g-land{opacity:.42} }
+:root[data-mode="dark"] .globe .g-land{opacity:.42}
+
 .globe.muted .g-land{opacity:.2}
 .globe{--g-hl:var(--acc-meter); --g-hl:oklch(from var(--acc-meter) calc(l + .06) calc(c * 1.25) h)}   /* the places: the flower color a little brighter and more saturated */
 .globe .g-lit{fill:var(--g-hl)}
@@ -630,8 +635,8 @@ textarea.txt{resize:vertical; min-height:88px}
 /* the pin floats a little above its place, so the lit land stays clear */
 /* its color, from the Figma design (light and dark), flat */
 :root{--pin:#FF5858}
-:root[data-theme="dark"]{--pin:#E44141}
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){--pin:#E44141} }
+:root[data-mode="dark"]{--pin:#E44141}
+
 .g-pin{fill:var(--pin); transition:fill var(--dur-color) var(--ease)}   /* a flat red, a step darker in dark mode */
 
 .stat-unit{position:absolute; top:18px; right:18px; font:600 var(--fs-lg)/1 var(--mono); color:var(--muted); transition:color var(--dur-color) var(--ease)}
@@ -681,8 +686,8 @@ img.bloom-canvas{object-fit:contain}
    12 columns, and get shorter so the controls keep room */
 .stage-title{position:absolute; top:18px; left:20px; margin:0; z-index:1; pointer-events:none; color:rgb(0 0 0 / .5)}   /* each preview's name, top left: black at 50% (white in dark mode) */
 .stage-move{position:absolute; top:16px; right:18px; z-index:1; font-size:var(--fs-lg); line-height:1; color:rgb(0 0 0 / .5); pointer-events:none; transition:color var(--dur-color) var(--ease)}   /* move.3d: drag to turn */
-:root[data-theme="dark"] .stage-title, :root[data-theme="dark"] .stage-move{color:rgb(255 255 255 / .5)}
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .stage-title, :root:not([data-theme="light"]) .stage-move{color:rgb(255 255 255 / .5)} }
+:root[data-mode="dark"] .stage-title, :root[data-mode="dark"] .stage-move{color:rgb(255 255 255 / .5)}
+
 .v3d-bar{position:absolute; bottom:14px; left:14px; right:14px; display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); pointer-events:none}
 .v3d-bar > *{pointer-events:auto}
 .v3d-views button[aria-pressed="true"]{color:var(--ink)}
@@ -723,8 +728,8 @@ img.bloom-canvas{object-fit:contain}
   transform-origin:top left; opacity:0; transform:translateY(-4px) scale(.95); pointer-events:none;
   transition:opacity var(--dur-exit) var(--ease-in), transform var(--dur-exit) var(--ease-in), background-color var(--dur-color) var(--ease)}
 .b-menu.on{opacity:1; transform:none; pointer-events:auto; transition:opacity var(--dur-enter) var(--ease-out), transform var(--dur-enter) var(--ease-out), background-color var(--dur-color) var(--ease)}
-:root[data-theme="dark"] .b-menu{box-shadow:0 0 0 1px rgb(255 255 255 / .1), 0 2px 4px rgb(0 0 0 / .3), 0 12px 28px -6px rgb(0 0 0 / .6)}
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .b-menu{box-shadow:0 0 0 1px rgb(255 255 255 / .1), 0 2px 4px rgb(0 0 0 / .3), 0 12px 28px -6px rgb(0 0 0 / .6)} }
+:root[data-mode="dark"] .b-menu{box-shadow:0 0 0 1px rgb(255 255 255 / .1), 0 2px 4px rgb(0 0 0 / .3), 0 12px 28px -6px rgb(0 0 0 / .6)}
+
 .b-msearch{flex:none; position:absolute; top:10px; left:10px; right:10px; z-index:1;   /* floats over the list, which scrolls up behind it */
   background:var(--glass-bg); -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur); box-shadow:0 0 0 1px var(--ring-ctl)}
 .b-list{list-style:none; margin:-10px; padding:62px 10px 10px; scroll-padding:62px 0 10px; max-height:calc(min(52vh, 420px) + 72px); box-sizing:border-box; overflow-y:auto; overscroll-behavior:contain}   /* the scrolling area fills the whole menu, edge to edge (clipped by its corners), and starts under the floating search field; the rows inside keep the 10px inset */
@@ -876,11 +881,10 @@ input[type=range]{width:100%; margin:8px 0 0; accent-color:var(--ink); height:22
 /* switch, in the iOS 26 style: a 52 by 24 track, gray off and green on, with a white capsule knob (28 by 18) 3px in from
    every edge. Pressed, the knob grows a little */
 .switch{--sw-off:var(--glass-bg); --sw-on:#34C759;   /* off: the default button's fill (without its blur) */
- 
   position:relative; flex:none; width:52px; height:24px; padding:0; border:0; border-radius:var(--r-pill); cursor:pointer; background:var(--sw-off); box-shadow:0 0 0 1px var(--ring-ctl);   /* the default button's faint outline */
   -webkit-tap-highlight-color:transparent; transition:background-color var(--dur-move) var(--ease-in-out), box-shadow var(--dur-color) var(--ease)}
-:root[data-theme="dark"] .switch{--sw-on:#30D158}
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .switch{--sw-on:#30D158} }
+:root[data-mode="dark"] .switch{--sw-on:#30D158}
+
 .switch::after{content:""; position:absolute; inset:-10px 0}   /* a 44px tap area */
 .switch[aria-checked="true"]{background:var(--sw-on)}
 .switch-k{position:absolute; top:3px; left:3px; width:28px; height:18px; border-radius:var(--r-pill); background:#fff;
@@ -1183,7 +1187,7 @@ input.pk-range:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
    during the swap they're drawn flat, which looks the same, and fade with the rest of the page */
 .theme-swap .tile-link, .theme-swap .sr-back .scent-ribbon{will-change:auto}
 .theme-swap .tile-link{-webkit-backface-visibility:visible; backface-visibility:visible}
-::view-transition-old(root), ::view-transition-new(root){animation-duration:var(--dur-color); animation-timing-function:cubic-bezier(.22, .61, .36, 1)}
+::view-transition-old(root), ::view-transition-new(root){animation-duration:var(--dur-color); animation-timing-function:var(--ease)}
 /* ===== design system page (#design) ===== */
 .ds-head h1{font:700 clamp(40px, 6vw, 72px)/1.05 var(--display); margin:var(--space-sm) 0 0; letter-spacing:-.02em; text-wrap:balance}
 .ds-intro{margin:var(--space-sm) 0 0; max-width:68ch; color:var(--muted); line-height:1.5; text-wrap:pretty; transition:color var(--dur-color) var(--ease)}
@@ -1194,8 +1198,8 @@ input.pk-range:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
 .ds-swatches{display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:var(--space-3xl) var(--space-lg)}
 .ds-swatch{display:flex; flex-direction:column; gap:var(--space-2xs)}
 .ds-swatch i{display:block; height:72px; border-radius:calc(var(--r) * .6); box-shadow:var(--ring); margin-bottom:var(--space-xs); transition:background-color var(--dur-color) var(--ease)}
-:root[data-theme="dark"] .ds-swatch i{box-shadow:inset 0 0 0 1px rgb(255 255 255 / .1)}
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .ds-swatch i{box-shadow:inset 0 0 0 1px rgb(255 255 255 / .1)} }
+:root[data-mode="dark"] .ds-swatch i{box-shadow:inset 0 0 0 1px rgb(255 255 255 / .1)}
+
 .ds-swatch b{font-weight:600; font-size:var(--fs-base)}
 .ds-fonts{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--space-lg)}
 .ds-fonts > div{display:flex; flex-direction:column; gap:var(--space-2xs); padding:var(--space-2xl); background:var(--sunk); border-radius:calc(var(--r) * .6); transition:background-color var(--dur-color) var(--ease)}
@@ -1280,6 +1284,21 @@ input.pk-range:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
 @media (prefers-reduced-motion:reduce){ .ds-run i{transition:none} }
 </style>
 <script>
+/* the theme: data-theme keeps the choice made with the theme button (light or dark; none means follow the system),
+   data-mode is the mode actually shown, light or dark. Every dark rule in the styles is written once, against
+   data-mode; it is set here, before anything is drawn, and kept in step with the button and the system setting */
+(function(){
+  var R = document.documentElement, mq = matchMedia("(prefers-color-scheme: dark)");
+  try{ var t = localStorage.getItem("hoya-theme"); if(t) R.setAttribute("data-theme", t); }catch(e){}
+  var tc = document.getElementById("theme-color");
+  var sync = function(){ var t = R.getAttribute("data-theme"), m = t === "dark" || t === "light" ? t : (mq.matches ? "dark" : "light"); if(R.getAttribute("data-mode") !== m) R.setAttribute("data-mode", m);
+    /* the phone browser's toolbar takes the page background of the mode shown (--bg) */
+    if(tc){ var bg = getComputedStyle(R).getPropertyValue("--bg").trim(); if(bg && tc.getAttribute("content") !== bg) tc.setAttribute("content", bg); } };
+  /* data-mode is also set directly by the theme button (so a page crossfade captures it at once): the toolbar follows that too */
+  new MutationObserver(function(){ if(tc){ var bg = getComputedStyle(R).getPropertyValue("--bg").trim(); if(bg) tc.setAttribute("content", bg); } }).observe(R, {attributes: true, attributeFilter: ["data-mode"]});
+  sync(); if(mq.addEventListener) mq.addEventListener("change", sync);
+  new MutationObserver(sync).observe(R, {attributes: true, attributeFilter: ["data-theme"]});
+})();
 /* starts a hoya page's pictures downloading the moment the page opens, before the site's code has loaded.
    It skips pictures already kept in this browser, and follows saved designs (whose picture addresses are noted
    in localStorage when they arrive). The hero umbel goes first */
@@ -1359,6 +1378,12 @@ input.pk-range:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
 
 </script>
 <script>
+/* the person has asked for less motion: everything still changes, without movement (fades stay) */
+function reducedMotion(){ return matchMedia("(prefers-reduced-motion: reduce)").matches; }
+/* the easing curves for scripted animations, read from the same tokens as the styles (--ease, --ease-out, --ease-in,
+   --ease-in-out, --ease-soft), so a curve is only ever written in one place */
+const EASES = new Map();
+function EASE(k){ if(!EASES.has(k)) EASES.set(k, getComputedStyle(document.documentElement).getPropertyValue(k ? "--ease-" + k : "--ease").trim() || "ease"); return EASES.get(k); }
 const DATA = [
  {
   "name": "Affinis",
@@ -5877,6 +5902,25 @@ const F3D = (() => {
      as on the umbel, droops gently and fades out, as the peduncle does, so the rest of the plant isn't needed */
   /* how long the umbel's pedicels are, in the flower's own units: the average run from the rachis to each flower, laid
      out as the umbel lays them (its count, dome, spacing, Pedicel length and flower size), a little longer for the bend */
+  /* small 3D helpers shared by the scenes: normalize, cross product, turn a vector round an axis */
+  const nrm3 = v => { const l = Math.hypot(...v) || 1; return v.map(x => x/l); };
+  const crs3 = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+  const rotAbout = (v, ax, an) => { const c = Math.cos(an), s0 = Math.sin(an), d = v[0]*ax[0] + v[1]*ax[1] + v[2]*ax[2], x = crs3(ax, v); return [0,1,2].map(i => v[i]*c + x[i]*s0 + ax[i]*d*(1 - c)); };
+  /* the matrix that scales a scene by k about its middle (mid), so it fills the view */
+  const fitMat = (mid, k) => [k,0,0,0, 0,k,0,0, 0,0,k,0, -mid[0]*k,-mid[1]*k,-mid[2]*k,1];
+  /* a peduncle growing from p: it leaves along dirAt(a0) and bends towards dirAt(tilt), most of the turn right at its
+     base, over length Lp in NP steps */
+  const pedPath = (p, dirAt, tilt, Lp, NP) => { const a0 = Math.min(tilt, 12*Math.PI/180), pts = [p.slice()];
+    for(let j=1;j<=NP;j++){ const f = (j - .5)/NP, e = 1 - Math.pow(1 - f, 3.5), d = dirAt(a0 + (tilt - a0)*e), q = pts[j-1]; pts.push(q.map((v, i) => v + d[i]*Lp/NP)); }
+    return pts; };
+  /* an umbel (from umbelScene) placed at the end of its peduncle: its axis turned onto the peduncle's direction, spun on
+     it by spin (radians), scaled by k; returns its placement matrix */
+  const umbelMat = (U, end, dir, k, spin) => {
+    const A = nrm3(U.axis), Eu = nrm3(crs3(A, Math.abs(A[1]) < .9 ? [0,1,0] : [1,0,0])), Ev = crs3(A, Eu);
+    const F1 = rotAbout(nrm3(crs3(dir, Math.abs(dir[1]) < .9 ? [0,1,0] : [1,0,0])), dir, spin), F2 = crs3(dir, F1);
+    const R = [0,1,2].map(r => [0,1,2].map(c => F1[r]*Eu[c] + F2[r]*Ev[c] + dir[r]*A[c]));   /* R = F · Eᵀ */
+    const t = [0,1,2].map(r => end[r] - k*(R[r][0]*U.base[0] + R[r][1]*U.base[1] + R[r][2]*U.base[2]));
+    return [k*R[0][0],k*R[1][0],k*R[2][0],0, k*R[0][1],k*R[1][1],k*R[2][1],0, k*R[0][2],k*R[1][2],k*R[2][2],0, t[0],t[1],t[2],1]; };
   function umbelPedLength(sp){
     const n = Math.max(1, Math.round(sp.count)), cap = (8 + 82 * (sp.dome == null ? 1 : sp.dome)) * Math.PI / 180, cosCap = Math.cos(cap);
     const D = n === 1 ? 0 : sp.spacing * .98 * Math.sqrt(n / (2 * (1 - cosCap))), size = sp.size || 1;
@@ -6346,7 +6390,7 @@ const F3D = (() => {
       flowers.forEach(f => { for(let a=0;a<3;a++){ bl[a] = Math.min(bl[a], f.p[a] - size); bh[a] = Math.max(bh[a], f.p[a] + size); } });
       for(let a=0;a<3;a++){ bl[a] = Math.min(bl[a], base[a]); bh[a] = Math.max(bh[a], base[a]); mid[a] = (bl[a] + bh[a])/2; }
       k = 1.05 / Math.max(.3, Math.max(bh[0]-bl[0], bh[1]-bl[1], bh[2]-bl[2]) / 2); }
-    const fit = [k,0,0,0, 0,k,0,0, 0,0,k,0, -mid[0]*k,-mid[1]*k,-mid[2]*k,1];
+    const fit = fitMat(mid, k);
     return {
       flower: mesh,
       mats: flowers.map(f => mul(fit, f.M)),
@@ -6380,13 +6424,15 @@ const F3D = (() => {
     const st = {yaw: v0[0], pitch: v0[1], ty: v0[0], tp: v0[1], roll: v0[2] || 0, tr: v0[2] || 0, wire: false, parts: [], raf: 0};
     /* a part is one mesh drawn once for each of its matrices */
     /* a leaf texture on the GPU, with its smaller versions for leaves drawn small */
+    /* the settings every picture the renderer uses shares: smooth, with smaller versions, clamped at its edges */
+    const texParams = () => { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); };
     function upload(cv){
       const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv);
       gl.generateMipmap(gl.TEXTURE_2D);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      texParams();
       return tx;
     }
     function makePart(m, mats, lines, shells, fzk){
@@ -6420,8 +6466,7 @@ const F3D = (() => {
           if(st.bg){ gl.deleteFramebuffer(st.bg.fb); gl.deleteTexture(st.bg.tx); gl.deleteRenderbuffer(st.bg.rb); }
           const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
           gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, s, s, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          texParams();
           const rb = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, rb); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, s, s);
           const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
           gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tx, 0); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, rb);
@@ -6431,8 +6476,7 @@ const F3D = (() => {
              empty picture on some drivers */
           gl.deleteTexture(st.bg.tx); const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
           gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, s, s, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          texParams();
           gl.bindFramebuffer(gl.FRAMEBUFFER, st.bg.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tx, 0); st.bg.tx = tx;
         }
         gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE0);   /* never read the picture while drawing into it */
@@ -7269,23 +7313,15 @@ const F3D = (() => {
       if(sp.leafUmbelOn && typeof umbelScene === "function"){
         const un = Math.max(0, Math.min(nN - 1, Math.round(sp.leafUmbelNode || 1) - 1)), y0 = NY[un], o = cl(y0), tv = tg(y0);
         const tilt = (sp.leafUmbelTilt == null ? 60 : sp.leafUmbelTilt)*Math.PI/180, turnU = (sp.leafUmbelTurn || 0)*Math.PI/180, spin = (sp.leafUmbelRot || 0)*Math.PI/180;
-        const nrm3 = v => { const l = Math.hypot(...v) || 1; return v.map(x => x/l); }, crs3 = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
-        const rotAbout = (v, ax, an) => { const c = Math.cos(an), s0 = Math.sin(an), d = v[0]*ax[0] + v[1]*ax[1] + v[2]*ax[2], x = crs3(ax, v); return [0,1,2].map(i => v[i]*c + x[i]*s0 + ax[i]*d*(1 - c)); };
         const side = nrm3(crs3(tv, Math.abs(tv[2]) < .9 ? [0,0,1] : [1,0,0]));
         /* most of Umbel tilt happens right at the base: it leaves the node close along the stem and turns sharply there,
            then bends less and less along the way until, at the umbel, it points along Umbel tilt; the umbel faces out
            along that end */
-        const a0 = Math.min(tilt, 12*Math.PI/180), dirAt = an => nrm3(rotAbout(rotAbout(tv, side, an), tv, turnU)), dir = dirAt(tilt);
+        const dirAt = an => nrm3(rotAbout(rotAbout(tv, side, an), tv, turnU)), dir = dirAt(tilt);
         const U = umbelScene(sp, sp.leafUmbelSeed || "node", false), k = .1*O.L / Math.max(.3, sp.size || 1) * (sp.size || 1) * (sp.leafUmbelSize == null ? 1 : sp.leafUmbelSize);   /* Umbel size scales it against the leaves */
-        const Lp = O.L*.55*(sp.pedLength == null ? 1 : sp.pedLength), NP = 24, pPts2 = [o.slice()];
-        for(let j=1;j<=NP;j++){ const f = (j - .5)/NP, e = 1 - Math.pow(1 - f, 3.5), d = dirAt(a0 + (tilt - a0)*e), q = pPts2[j-1]; pPts2.push(q.map((v, i) => v + d[i]*Lp/NP)); }
-        const b0 = pPts2[NP];
-        /* the umbel's frame (its axis and a side) turned onto the peduncle's direction and spun */
-        const A = nrm3(U.axis), Eu = nrm3(crs3(A, Math.abs(A[1]) < .9 ? [0,1,0] : [1,0,0])), Ev = crs3(A, Eu);
-        const F1 = rotAbout(nrm3(crs3(dir, Math.abs(dir[1]) < .9 ? [0,1,0] : [1,0,0])), dir, spin), F2 = crs3(dir, F1);
-        const R = [0,1,2].map(r => [0,1,2].map(c => F1[r]*Eu[c] + F2[r]*Ev[c] + dir[r]*A[c]));   /* R = F · Eᵀ */
-        const t = [0,1,2].map(r => b0[r] - k*(R[r][0]*U.base[0] + R[r][1]*U.base[1] + R[r][2]*U.base[2]));
-        const Mu = [k*R[0][0],k*R[1][0],k*R[2][0],0, k*R[0][1],k*R[1][1],k*R[2][1],0, k*R[0][2],k*R[1][2],k*R[2][2],0, t[0],t[1],t[2],1];
+        const NP = 24, pPts2 = pedPath(o, dirAt, tilt, O.L*.55*(sp.pedLength == null ? 1 : sp.pedLength), NP);
+        /* the umbel at its end, facing out along it and spun by Umbel rotation */
+        const Mu = umbelMat(U, pPts2[NP], dir, k, spin);
         const fm = U.raw.map(M => mul(Mu, M));
         fm.forEach(M => grow(U.flower.P, M)); grow(U.ped.P, Mu);
         /* the peduncle itself, from the node to the umbel: like the petioles, it starts in the stem's color where it
@@ -7299,7 +7335,7 @@ const F3D = (() => {
       }
     }
     const mid = lo.map((v,a) => (v + hi[a])/2), ext = Math.max(hi[0]-lo[0], hi[1]-lo[1], hi[2]-lo[2]) / 2, k = (pair ? .95 : 1.1) * (zoom || 1) / Math.max(.2, ext);
-    const fit = [k,0,0,0, 0,k,0,0, 0,0,k,0, -mid[0]*k,-mid[1]*k,-mid[2]*k,1];
+    const fit = fitMat(mid, k);
     /* every leaf on the stem gets its own markings: splash, mottle and variegation fall differently on each, as on a
        real plant, while the shape and veins stay the same */
     const patterned = (sp.leafSplashAmt || 0) > 0 || (sp.leafMottle || 0) > 0 || (sp.leafVarMarginAmt || 0) > 0 || (sp.leafVarCenterAmt || 0) > 0 || (sp.leafEdgeAmt || 0) > 0;
@@ -7514,17 +7550,14 @@ const F3D = (() => {
     /* an umbel at a node: its peduncle leaves the node under the leaf and comes out from behind its edge */
     let umb = null;
     if(o.umbel != null && typeof umbelScene === "function"){
-      const nrm3 = v => { const l = Math.hypot(...v) || 1; return v.map(x => x/l); }, crs3 = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
-      const rotAbout = (v, ax, an) => { const c = Math.cos(an), s0 = Math.sin(an), d = v[0]*ax[0] + v[1]*ax[1] + v[2]*ax[2], x = crs3(ax, v); return [0,1,2].map(i => v[i]*c + x[i]*s0 + ax[i]*d*(1 - c)); };
       const ui = Math.min(n - 1, o.umbel), nd = nodes[ui], side = o.umbelSide || 1, NP = 24, pts = [], rad = [];
       let dir;
       if(mode !== "wall" && nodeF[ui]){
         /* on the post it grows from the node itself: it leaves along the stem and tips out by Umbel tilt (0 along the
            stem towards its tip, 90 straight out from the post, 180 back down), most of the turn right at its base; Umbel turn then swings it round the stem */
         const F = nodeF[ui], tilt = (o.umbelTilt == null ? 60 : o.umbelTilt)*Math.PI/180, side3 = nrm3(crs3(F.N, F.T));
-        const turnU = (o.umbelTurn || 0)*Math.PI/180, dirAt = an => nrm3(rotAbout(rotAbout(F.T, side3, -an), F.T, turnU)), a0 = Math.min(tilt, 12*Math.PI/180), Lp = R*1.3*(sp.pedLength == null ? 1 : sp.pedLength);
-        pts.push(F.p.slice()); rad.push(sr*.9);
-        for(let j=1;j<=NP;j++){ const f = (j - .5)/NP, e = 1 - Math.pow(1 - f, 3.5), d = dirAt(a0 + (tilt - a0)*e), q = pts[j-1]; pts.push(q.map((v, c) => v + d[c]*Lp/NP)); rad.push(sr*.9); }
+        const turnU = (o.umbelTurn || 0)*Math.PI/180, dirAt = an => nrm3(rotAbout(rotAbout(F.T, side3, -an), F.T, turnU));
+        pedPath(F.p, dirAt, tilt, R*1.3*(sp.pedLength == null ? 1 : sp.pedLength), NP).forEach(q => { pts.push(q); rad.push(sr*.9); });
         dir = dirAt(tilt);
       } else {
         const a0 = place(nd, side*R*.1, ay, -R*.2), a1 = place(nd, side*R*1.05, -R*.35, R*.05), a2 = place(nd, side*R*1.6, -R*.25, R*.45);
@@ -7533,19 +7566,14 @@ const F3D = (() => {
       }
       const a2 = pts[NP];
       const U = umbelScene(sp, "shingle", false), k = .1*2*(sp.size || 1)/Math.max(.3, sp.size || 1)*(o.umbelSize || 1.3);
-      const A = nrm3(U.axis), Eu = nrm3(crs3(A, Math.abs(A[1]) < .9 ? [0,1,0] : [1,0,0])), Ev = crs3(A, Eu);
-      /* spun on its peduncle by Umbel rotation */
-      const F1 = rotAbout(nrm3(crs3(dir, Math.abs(dir[1]) < .9 ? [0,1,0] : [1,0,0])), dir, (o.umbelSpin || 0)*Math.PI/180), F2 = crs3(dir, F1);
-      const Rm = [0,1,2].map(r => [0,1,2].map(c => F1[r]*Eu[c] + F2[r]*Ev[c] + dir[r]*A[c]));
-      const tt = [0,1,2].map(r => a2[r] - k*(Rm[r][0]*U.base[0] + Rm[r][1]*U.base[1] + Rm[r][2]*U.base[2]));
-      const Mu = [k*Rm[0][0],k*Rm[1][0],k*Rm[2][0],0, k*Rm[0][1],k*Rm[1][1],k*Rm[2][1],0, k*Rm[0][2],k*Rm[1][2],k*Rm[2][2],0, tt[0],tt[1],tt[2],1];
+      const Mu = umbelMat(U, a2, dir, k, (o.umbelSpin || 0)*Math.PI/180);   /* spun on its peduncle by Umbel rotation */
       const pc = hexRGB(sp.leafPetiole || "#5E7A45"), pk = hexRGB(sp.pedicel || "#6A8E2E");
       const ped = leafTube(pts, rad, pts.map((_, j) => { const f = j/NP, e = f*f*(3 - 2*f); return pc.map((v, c) => v + (pk[c] - v)*e); }), null, sp);
       pts.forEach(grow); const fm = U.raw.map(M => mul(Mu, M)); fm.forEach(M => { const q = [M[12], M[13], M[14]]; grow(q); });
       umb = {flower: U.flower, fm, ped: U.ped, Mu, peduncle: ped};
     }
     const mid = lo.map((v,a) => (v + hi[a])/2), ext = Math.max(hi[0]-lo[0], hi[1]-lo[1], hi[2]-lo[2])/2, k = (o.zoom || 1)/Math.max(.2, ext);
-    const fit = [k,0,0,0, 0,k,0,0, 0,0,k,0, -mid[0]*k,-mid[1]*k,-mid[2]*k,1];
+    const fit = fitMat(mid, k);
     return {leaves, stem, trunk, board, pets, fit, umb: umb ? {flower: umb.flower, mats: umb.fm.map(M => mul(fit, M)), ped: umb.ped, pedM: mul(fit, umb.Mu), peduncle: umb.peduncle} : null};
   }
 
@@ -7974,9 +8002,15 @@ function originShort(o){ return o ? o.split(/[,(]| and /)[0].trim() : "Origin no
 const HYB_PATH = "M107.679 0.688003C108.417 -0.229849 109.75 -0.229207 110.488 0.689166C113.909 4.94787 122.939 17.2842 130.378 37.1106C139.76 62.1141 136.889 66.6082 137.49 72.8777C137.609 74.1085 138.788 74.9641 139.995 74.6962C146.145 73.331 149.523 69.2119 176.206 70.4084C197.364 71.3572 211.885 76.1333 216.992 78.0707C218.093 78.4884 218.506 79.7564 217.861 80.7421C214.875 85.3071 205.954 97.6878 189.367 110.913C168.443 127.598 163.331 126.217 157.551 128.728C156.417 129.221 155.966 130.61 156.594 131.676C159.793 137.105 164.745 139.021 171.859 164.788C177.499 185.219 177.441 200.495 177.176 205.946C177.118 207.123 176.04 207.906 174.904 207.598C169.641 206.169 155.109 201.511 137.404 189.821C115.068 175.076 114.8 169.785 110.628 165.067C109.809 164.141 108.352 164.143 107.533 165.069C103.36 169.789 103.069 175.094 80.759 189.822C63.0703 201.5 48.5251 206.167 43.2584 207.599C42.1221 207.908 41.0436 207.124 40.9858 205.948C40.7184 200.501 40.6583 185.241 46.3039 164.79C53.4257 138.992 58.3755 137.099 61.5738 131.673C62.2016 130.608 61.7503 129.222 60.6163 128.73C54.8386 126.219 49.6848 127.566 28.8 110.913C12.2399 97.7089 3.29948 85.3099 0.30696 80.7411C-0.338415 79.7558 0.0730866 78.4875 1.1741 78.069C6.27299 76.1311 20.7671 71.3588 41.9611 70.4084C68.6984 69.2095 72.0293 73.3324 78.1761 74.6969C79.3824 74.9647 80.5592 74.1097 80.6773 72.8796C81.2788 66.6118 78.3867 62.1687 87.7893 37.1106C95.2423 17.2478 104.26 4.93845 107.679 0.688003Z";
 /* the collection's own hoya for a parent's name ("H. elliptica", "Hoya elliptica" or "Elliptica" all find Elliptica) */
 function parentHoya(name){ const k = keyOf(String(name || "").replace(/^(hoya|h\.)\s+/i, "").replace(/['‘’]/g, "")); return k ? DATA.find(x => keyOf(x.name) === k) || null : null; }
+/* the collection's own page for a parent: picked by hand in Details (page: a hoya's key, or "none"), else found by name */
+function parentPage(x){ const pg = x && x.page; if(pg === "none") return null; if(pg) return DATA.find(q => q._key === pg) || null; return parentHoya(x && x.name); }
+/* the choices for a parent's page in Details: Auto (by name), No Page, or any hoya in the collection but this one */
+function parentPageOptions(x){ const m = parentHoya(x && x.name), cur = (x && x.page) || "";
+  return `<option value=""${cur ? "" : " selected"}>Page: Auto${m && m !== B.plant ? ", " + esc(m.name) : ", None Found"}</option><option value="none"${cur === "none" ? " selected" : ""}>No Page</option>`
+    + DATA.filter(q => q !== B.plant).map(q => `<option value="${esc(q._key)}"${cur === q._key ? " selected" : ""}>${esc(q.name)}</option>`).join(""); }
 function hybridParents(p){
   const h = p && p.hybrid; if(!h || !Array.isArray(h.parents)) return null;
-  const ps = h.parents.filter(x => x && String(x.name || "").trim()).map(x => { const own = parentHoya(x.name);
+  const ps = h.parents.filter(x => x && String(x.name || "").trim()).map(x => { const own = parentPage(x);
     return {name: String(x.name).trim(), origin: String(x.origin || "").trim() || (own && own !== p ? (own.origin || "").trim() : ""), own: own !== p ? own : null}; });
   return ps.length ? ps : null;
 }
@@ -8622,7 +8656,7 @@ function renderPlant(p){
       if(hp) return `<div class="tile origin-tile has-more hyb-tile" data-hyb="${esc(p._key)}"><div class="oc">
         <div class="oc-face oc-front globe-face">${hybridVisual(p, "pin")}<span class="vh">Origin</span><button type="button" class="oc-btn" aria-expanded="false" aria-label="Show the hoyas it was crossed from"><i>${sf("plus")}</i></button><div class="word">Hybrid</div></div>
         <div class="oc-face oc-back" aria-hidden="true"><button type="button" class="oc-btn" aria-label="Show only that it's a hybrid" tabindex="-1"><i>${sf("plus")}</i></button>
-          ${hybridVisual(p, "full")}<h3 class="label oc-title">Hybrid of</h3><ul class="oc-list hyb-list">${hp.map((x, i) => `<li style="--i:${i + 1}"><span class="hyb-dot" style="background:${hybridColor(p, i)}" aria-hidden="true"></span><span><b>${esc(x.name)}</b>${x.origin ? `<small>${esc(x.origin)}</small>` : ""}</span></li>`).join("")}</ul>${p.hybrid.by ? `<p class="sub" style="--i:${hp.length + 1}">Crossed by ${esc(p.hybrid.by)}</p>` : ""}</div>
+          ${hybridVisual(p, "full")}<h3 class="label oc-title">Hybrid of</h3><ul class="oc-list hyb-list">${hp.map((x, i) => `<li style="--i:${i + 1}; --fc:${hybridColor(p, i)}">${(inner => x.own ? `<a class="hyb-card" href="#${slug(x.own.name)}" title="Go to Hoya ${esc(x.own.name)}">${inner}<i class="hyb-ic" aria-hidden="true">${sf("goto")}</i></a>` : `<div class="hyb-card">${inner}</div>`)(`<span><b>${esc(x.name)}</b>${x.origin ? `<small>${esc(x.origin)}</small>` : ""}</span>`)}</li>`).join("")}</ul>${p.hybrid.by ? `<p class="sub" style="--i:${hp.length + 1}">Crossed by ${esc(p.hybrid.by)}</p>` : ""}</div>
       </div></div>`;
       const o = (p.origin || "").trim(), sh = originShort(p.origin), op = originPlaces(o), more = true /* the plus shows even for a single place */, geo = geoOf(o);
       if(!o) return `<div class="tile globe-face">${globeSVG([], "pin")}<span class="vh">Origin</span><div class="word none">No origin data</div></div>`;
@@ -8652,11 +8686,7 @@ function renderPlant(p){
 
 /* theme */
 const root = document.documentElement;
-function resolvedTheme(){
-  const set = root.getAttribute("data-theme");
-  if(set === "dark" || set === "light") return set;
-  return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
+function resolvedTheme(){ return root.getAttribute("data-mode") === "dark" ? "dark" : "light"; }   /* set in the page's head (data-mode) */
 /* ---------- language: English (as written) or Brazilian Portuguese ----------
    The site is written in English throughout; in Portuguese every piece of text on the page is swapped for its
    translation as it appears, from one dictionary (I18N_PT, English to Portuguese) plus a few patterns for text built
@@ -9917,7 +9947,9 @@ const I18N_PT = {
  "Umbel size": "Tamanho da umbela",
  "How big the umbel is against the leaves: 1 is the natural size, lower is smaller, higher is bigger": "Tamanho da umbela em relação às folhas: 1 é o tamanho natural, abaixo é menor, acima é maior",
  "Color form": "Forma de cor",
- "The color it's known by after the species, as in “Pink” for Coronaria Pink. It shows on its own line under the name.": "A cor pela qual é conhecida depois da espécie, como “Pink” em Coronaria Pink. Aparece em uma linha própria abaixo do nome."
+ "The color it's known by after the species, as in “Pink” for Coronaria Pink. It shows on its own line under the name.": "A cor pela qual é conhecida depois da espécie, como “Pink” em Coronaria Pink. Aparece em uma linha própria abaixo do nome.",
+ "No Page": "Sem Página",
+ "A parent that's in the collection takes its origin from there when its origin is left empty, and its flower color while the color is on Auto, and its card on the hoya page gets a button that goes to it. The page is found by the parent's name (Auto); pick it by hand when the names differ, or choose No Page.": "Um parental que está na coleção usa a origem de lá quando a origem fica vazia, e a cor da flor enquanto a cor está em Auto, e o seu cartão na página da hoya ganha um botão que leva até ela. A página é encontrada pelo nome do parental (Auto); escolha manualmente quando os nomes forem diferentes, ou escolha Sem Página."
 };
 let LANG = "en"; try{ if(localStorage.getItem("hoya-lang") === "pt") LANG = "pt"; }catch(e){}
 const TR_CTX = {theme: {Dark: "Escuro", Light: "Claro"}};
@@ -10038,19 +10070,19 @@ function bindPop(w){
    same 300ms as a button easing from its old width to its new one, so nothing in the header snaps or spills */
 function headerLang(l){
   const bar = document.querySelector(".bar"); if(!bar){ setLang(l); return; }
-  const els = [...bar.querySelectorAll(".bar > .btn, .bar-actions > .btn")], reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const els = [...bar.querySelectorAll(".bar > .btn, .bar-actions > .btn")], reduce = reducedMotion();
   const words = els.flatMap(b => [...b.querySelectorAll(":scope > span:not(.sf)")]);
   if(reduce || !els[0].animate){ setLang(l); return; }
-  words.forEach(x => x.animate([{opacity: 1}, {opacity: 0}], {duration: 300, easing: "cubic-bezier(.54, .09, .2, 1)", fill: "forwards"}));   /* the soft ease (--ease-soft) */
+  words.forEach(x => x.animate([{opacity: 1}, {opacity: 0}], {duration: 300, easing: EASE("soft"), fill: "forwards"}));   /* the soft ease (--ease-soft) */
   setTimeout(() => {
     const w0 = els.map(b => b.getBoundingClientRect().width);
     setLang(l);
     const grew = els.map((b, i) => { const w1 = b.getBoundingClientRect().width; if(Math.abs(w1 - w0[i]) < .5) return false;
-      b.animate([{width: w0[i] + "px"}, {width: w1 + "px"}], {duration: 300, easing: "cubic-bezier(.77, 0, .175, 1)"}); return w1 > w0[i]; });
+      b.animate([{width: w0[i] + "px"}, {width: w1 + "px"}], {duration: 300, easing: EASE("in-out")}); return w1 > w0[i]; });
     /* each button's new words fade in once it is wide enough for them: right away if it narrowed or kept its width,
        after it has finished growing if it got wider, so they never spill past its ends */
     words.forEach(x => { const i = els.findIndex(b => b.contains(x)); x.getAnimations().forEach(a => a.cancel());
-      x.animate([{opacity: 0}, {opacity: 1}], {duration: 300, delay: grew[i] ? 300 : 0, easing: "cubic-bezier(.54, .09, .2, 1)", fill: "backwards"}); });
+      x.animate([{opacity: 0}, {opacity: 1}], {duration: 300, delay: grew[i] ? 300 : 0, easing: EASE("soft"), fill: "backwards"}); });
   }, 300);
 }
 (() => {
@@ -10079,7 +10111,6 @@ function syncThemeLabel(){
   /* the theme button shows the mode it switches to: the moon in light mode, the sun in dark mode */
   document.getElementById("theme").setAttribute("aria-checked", r === "dark");
 }
-try { const t = localStorage.getItem("hoya-theme"); if(t) root.setAttribute("data-theme", t); } catch(e){}
 /* switching theme: where the browser can (Chrome, Safari 18 and later) the whole page crossfades from one theme to the
    other as a single picture, on the compositor, instead of every element easing its colors (and every filtered picture
    being redrawn) for each frame; elsewhere the colors ease as before */
@@ -10088,21 +10119,20 @@ try { const t = localStorage.getItem("hoya-theme"); if(t) root.setAttribute("dat
 function themeIconSwap(){
   const btn = document.getElementById("theme"), dark = btn.getAttribute("aria-checked") === "true";
   const inn = btn.querySelector(dark ? ".tsw-sun" : ".tsw-moon"), out = btn.querySelector(dark ? ".tsw-moon" : ".tsw-sun");
-  if(!inn || !inn.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const o = {duration: 200, easing: "cubic-bezier(.23, 1, .32, 1)"}, a = {opacity: 0, transform: "scale(.25)", filter: "blur(4px)"}, b = {opacity: 1, transform: "none", filter: "blur(0)"};
+  if(!inn || !inn.animate || reducedMotion()) return;
+  const o = {duration: 200, easing: EASE("out")}, a = {opacity: 0, transform: "scale(.25)", filter: "blur(4px)"}, b = {opacity: 1, transform: "none", filter: "blur(0)"};
   inn.animate([a, b], o); out.animate([b, a], o);
 }
 document.getElementById("theme").addEventListener("click", () => {
   const nextTheme = resolvedTheme() === "dark" ? "light" : "dark";
-  const apply = () => { root.setAttribute("data-theme", nextTheme); try { localStorage.setItem("hoya-theme", nextTheme); } catch(e){} syncThemeLabel(); };
-  if(!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches){ apply(); return; }   /* without the page crossfade, the icons' own CSS transitions play */
+  const apply = () => { root.setAttribute("data-theme", nextTheme); root.setAttribute("data-mode", nextTheme); try { localStorage.setItem("hoya-theme", nextTheme); } catch(e){} syncThemeLabel(); };
+  if(!document.startViewTransition || reducedMotion()){ apply(); return; }   /* without the page crossfade, the icons' own CSS transitions play */
   root.classList.add("theme-swap");   /* no per-element color easing while the crossfade runs */
   const vt = document.startViewTransition(apply);
   vt.ready.then(themeIconSwap, () => {});   /* the icon swap plays once the page crossfade is running, so it is never skipped */
   vt.finished.finally(() => root.classList.remove("theme-swap"));
 });
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemeLabel);
-new MutationObserver(syncThemeLabel).observe(root, {attributes:true, attributeFilter:["data-theme"]});
+new MutationObserver(syncThemeLabel).observe(root, {attributes:true, attributeFilter:["data-mode"]});
 
 /* ---------- flower builder (#build, #build-<plant>) ---------- */
 let DB = null, CAN_SAVE = null, DB_READY = false;
@@ -10287,7 +10317,7 @@ function groupRows(ks){
 }
 /* unfolds or folds a switch's controls: their height eases between 0 and what they need, and they fade */
 function whenOpen(k, on){
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce = reducedMotion();
   document.querySelectorAll(`.ctl-when[data-when="${k}"]`).forEach(el => {
     const h0 = el.getBoundingClientRect().height;
     el.classList.toggle("on", on); on ? el.removeAttribute("inert") : el.setAttribute("inert", "");
@@ -10295,7 +10325,7 @@ function whenOpen(k, on){
     el.getAnimations().forEach(a => a.cancel());
     const h1 = on ? el.scrollHeight : 0;
     el.animate([{height: h0 + "px", opacity: on ? 0 : 1}, {height: h1 + "px", opacity: on ? 1 : 0}],
-      {duration: reduce ? 1 : on ? 300 : 240, easing: on ? "cubic-bezier(.77, 0, .175, 1)" : "cubic-bezier(.55, 0, 1, .45)"});
+      {duration: reduce ? 1 : on ? 300 : 240, easing: on ? EASE("in-out") : EASE("in")});
   });
   /* a color that folds away while it is being edited hands the picker to the first color in its group */
   if(!on && B.pick && COLOR_WHEN[B.pick.k] === k){ const g = document.querySelector(`[data-pick="${B.pick.k}"]`)?.closest(".b-group"), first = g && g.querySelector("[data-pick]");
@@ -10365,7 +10395,7 @@ function morphSubs(level, first){
   if(!seg){ subs.insertAdjacentHTML("beforeend", `<div class="seg seg-slide b-seg2" role="tablist"><span class="seg-thumb" aria-hidden="true"></span></div>`); seg = subs.querySelector(".b-seg2"); }
   seg.setAttribute("aria-label", level.label + ": part to edit");
   const old = [...seg.querySelectorAll(":scope > button")], wasOn = !subs.classList.contains("none");
-  const quiet = first || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const quiet = first || reducedMotion();
   clearTimeout(seg._t); seg.querySelectorAll(".seg2-ghost").forEach(g => g.remove()); seg.getAnimations().forEach(a => a.cancel());
   const w0 = wasOn ? seg.offsetWidth : 0;
   old.forEach(x => x.remove());
@@ -10379,13 +10409,13 @@ function morphSubs(level, first){
       if(!wasOn) return;
       seg.querySelectorAll(":scope > button").forEach(x => x.remove()); old.forEach(x => seg.appendChild(x));   /* keep showing the old parts while they fade */
       seg.style.width = w0 + "px";
-      seg.animate([{opacity: 1}, {opacity: 0}], {duration: 160, easing: "cubic-bezier(.55, 0, 1, .45)", fill: "forwards"}).onfinish = () => {
+      seg.animate([{opacity: 1}, {opacity: 0}], {duration: 160, easing: EASE("in"), fill: "forwards"}).onfinish = () => {
         subs.classList.add("none"); seg.style.width = ""; seg.querySelectorAll(":scope > button").forEach(x => x.remove());
         seg.insertAdjacentHTML("beforeend", subTabs(level)); seg.getAnimations().forEach(a => a.cancel()); };
       return;
     }
     subs.classList.remove("none"); slideSeg(seg, true);
-    seg.animate([{opacity: 0}, {opacity: 1}], {duration: 240, easing: "cubic-bezier(.23, 1, .32, 1)"});
+    seg.animate([{opacity: 0}, {opacity: 1}], {duration: 240, easing: EASE("out")});
     return;
   }
   subs.classList.remove("none");
@@ -10434,9 +10464,9 @@ function showSection(k, first){
 }
 /* a segmented control's thumb stretches 12% along its travel, anchored on the trailing edge, and settles back as it lands */
 function stretchThumb(th, from, to){
-  if(from == null || from === to || !th.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if(from == null || from === to || !th.animate || reducedMotion()) return;
   th.style.transformOrigin = to > from ? "left center" : "right center";
-  th.animate([{scale:"1 1"}, {scale:"1.12 1", offset:.45}, {scale:"1 1"}], {duration:300, easing:"cubic-bezier(.77, 0, .175, 1)"});
+  th.animate([{scale:"1 1"}, {scale:"1.12 1", offset:.45}, {scale:"1 1"}], {duration:300, easing:EASE("in-out")});
 }
 /* every segmented control works the same way: a thumb sits behind the chosen button (aria-pressed or aria-selected) and
    slides to the new one with ease-in-out, stretching along its travel; instant = jump there (first draw, resize, language) */
@@ -10447,8 +10477,8 @@ function stepperSet(el, v, min, max){
   el.querySelector('[data-d="-1"]').disabled = v <= min; el.querySelector('[data-d="1"]').disabled = v >= max;
   if(was === v) return;
   const cur = box.lastElementChild, nu = Object.assign(document.createElement("span"), {textContent: v});
-  if(was === undefined || !box.animate || matchMedia("(prefers-reduced-motion: reduce)").matches){ box.replaceChildren(nu); return; }
-  const up = v > was, o = {duration: 300, easing: "cubic-bezier(.77, 0, .175, 1)", fill: "both"};
+  if(was === undefined || !box.animate || reducedMotion()){ box.replaceChildren(nu); return; }
+  const up = v > was, o = {duration: 300, easing: EASE("in-out"), fill: "both"};
   [...box.children].filter(x => x !== cur).forEach(x => x.remove());
   box.append(nu);
   nu.animate([{transform: `translateY(${up ? 100 : -100}%)`, opacity: 0}, {transform: "none", opacity: 1}], o);
@@ -10600,13 +10630,13 @@ function placePicker(still){
   const moved = !still && !!pk.closest(".b-group"), groups = [...document.querySelectorAll(".b-fields .b-group")], before = groups.map(g => g.getBoundingClientRect().top);
   sws.after(pk);
   /* the groups below it in its old and new columns ease to their new places (FLIP) instead of jumping */
-  if(moved && !matchMedia("(prefers-reduced-motion: reduce)").matches) groups.forEach((g, i) => {
+  if(moved && !reducedMotion()) groups.forEach((g, i) => {
     const d = before[i] - g.getBoundingClientRect().top; if(Math.abs(d) < 1 || !g.animate) return;
-    g.animate([{transform:`translateY(${d}px)`}, {transform:"none"}], {duration:300, easing:"cubic-bezier(.77, 0, .175, 1)"});
+    g.animate([{transform:`translateY(${d}px)`}, {transform:"none"}], {duration:300, easing:EASE("in-out")});
   });
   /* moving to another group, it fades in where it lands instead of jumping */
-  if(moved && pk.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches)
-    pk.animate([{opacity:0, transform:"translateY(8px)"}, {opacity:1, transform:"none"}], {duration:240, easing:"cubic-bezier(.23, 1, .32, 1)"});
+  if(moved && pk.animate && !reducedMotion())
+    pk.animate([{opacity:0, transform:"translateY(8px)"}, {opacity:1, transform:"none"}], {duration:240, easing:EASE("out")});
 }
 /* picker state keeps its own H, S and L so the hue isn't lost when a color is taken to gray */
 function pickFrom(k){
@@ -10809,7 +10839,7 @@ function toast(text, auto, action){
 function setSaveLabel(btn, text){
   text = titleCase(text);
   const l = btn.querySelector(".b-save-l"); if(!l || l.textContent === text) return;
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, w0 = btn.getBoundingClientRect().width;
+  const reduce = reducedMotion(), w0 = btn.getBoundingClientRect().width;
   clearTimeout(btn._lt); clearTimeout(btn._wt); clearTimeout(btn._ft);
   if(reduce || !w0){ l.textContent = text; l.style.opacity = ""; btn.style.width = ""; return; }
   /* the new label's width, measured without showing it */
@@ -10864,7 +10894,7 @@ const INFO_TEXT = {
 function infoOf(p){
   const t = k => String(p[k] == null ? "" : p[k]).trim(), r = v => Array.isArray(v) && v.length === 2 ? [+v[0], +v[1]] : null;
   const h = p.hybrid && Array.isArray(p.hybrid.parents) ? {parents: [0, 1].map(i => { const q = p.hybrid.parents[i] || {}, x = {name: String(q.name || "").trim(), origin: String(q.origin || "").trim()};
-    if(/^#[0-9A-F]{6}$/i.test(q.color || "")) x.color = q.color.toUpperCase(); return x; }), by: String(p.hybrid.by || "").trim()} : null;
+    if(/^#[0-9A-F]{6}$/i.test(q.color || "")) x.color = q.color.toUpperCase(); if(q.page) x.page = String(q.page); return x; }), by: String(p.hybrid.by || "").trim()} : null;
   if(h){ const g = glassOf(p); if(Object.keys(g).length) h.glass = g; }
   return {name: p.name, variant: t("variant"), status: p.status === "Dead" ? "Dead" : "Alive", origin: t("origin"), hybrid: h, bloom: t("bloom"), bloomMonths: (p.bloomMonths || []).slice().sort((a, b) => a - b),
     bloomMonthsNH: (p.bloomMonthsNH || []).slice().sort((a, b) => a - b), bloomNote: t("bloomNote"), temp: r(p.temp), hum: r(p.hum), scent: t("scent"), leaves: t("leaves"),
@@ -10884,9 +10914,10 @@ function infoPanel(){
       <label class="fld" data-f="variant"><span class="fl">Color form</span><input class="txt" name="variant" type="text" value="${esc(nameVar(v))}" autocomplete="off" placeholder="Pink"><p class="fh">The color it's known by after the species, as in “Pink” for Coronaria Pink. It shows on its own line under the name.</p></label>
       <div class="fld"><span class="fl" id="fl-status">Status</span>${pick("status", [["Alive", "Alive"], ["Dead", "Lost"]], v.status, "two", "Status")}</div>
       <div class="fold${v.hybrid ? " shut" : ""}" id="fold-origin"${v.hybrid ? " inert" : ""}><div>${area("origin")}</div></div>`)}
-    ${group("Hybrid", (() => { const hp = (v.hybrid || {parents: [{name: "", origin: ""}, {name: "", origin: ""}], by: ""}), par = i => { const x = hp.parents[i] || {}, own = parentHoya(x.name);
+    ${group("Hybrid", (() => { const hp = (v.hybrid || {parents: [{name: "", origin: ""}, {name: "", origin: ""}], by: ""}), par = i => { const x = hp.parents[i] || {}, own = parentPage(x);
       return `<div class="fld hyb-par" data-f="par${i}"><span class="fl">${i ? "Second" : "First"} parent</span><input class="txt" name="par${i}" type="text" value="${esc(x.name || "")}" placeholder="${i ? "H. elliptica" : "H. darwinii"}" autocomplete="off" aria-label="${i ? "Second" : "First"} parent's name">
-        <input class="txt" name="par${i}o" type="text" value="${esc(x.origin || "")}" placeholder="${esc(own && own !== B.plant ? own.origin || "Origin" : "Origin")}" autocomplete="off" aria-label="${i ? "Second" : "First"} parent's origin"><p class="fe"><span></span></p>
+        <input class="txt" name="par${i}o" type="text" value="${esc(x.origin || "")}" placeholder="${esc(own && own !== B.plant ? own.origin || "Origin" : "Origin")}" autocomplete="off" aria-label="${i ? "Second" : "First"} parent's origin">
+        <span class="select hyb-page"><select name="par${i}p" aria-label="${i ? "Second" : "First"} parent's page in the collection">${parentPageOptions(x)}</select>${sf("down")}</span><p class="fe"><span></span></p>
         <div class="hyb-colw" data-i="${i}" data-auto="${x.color ? 0 : 1}" data-hex="${esc(x.color || "")}">
           <button type="button" class="swatch-ctl hyb-col" aria-expanded="false" aria-controls="hyb-pk${i}" aria-label="${i ? "Second" : "First"} parent's flower color"><i></i><span>Flower Color<small>${x.color ? esc(x.color) : "Auto"}</small></span></button>
           <div class="hyb-pk" id="hyb-pk${i}" inert><div class="hyb-pk-in">
@@ -10897,7 +10928,7 @@ function infoPanel(){
       return `<div class="fld hyb-sw"><span class="fl" id="fl-hyb">This hoya is a hybrid</span><button type="button" class="switch" role="switch" id="b-hyb" aria-checked="${!!v.hybrid}" aria-labelledby="fl-hyb"><span class="switch-k"></span></button></div>
         <p class="fh hyb-hint">Its origin card then shows its two parents' flowers crossed, and lists each parent with its origin.</p>
         <div class="fold${v.hybrid ? "" : " shut"}" id="fold-hyb"${v.hybrid ? "" : " inert"}><div class="b-infos">${par(0)}${par(1)}
-          <p class="fh">A parent that's in the collection takes its origin from there when its origin is left empty, and its flower color while the color is on Auto.</p>
+          <p class="fh">A parent that's in the collection takes its origin from there when its origin is left empty, and its flower color while the color is on Auto, and its card on the hoya page gets a button that goes to it. The page is found by the parent's name (Auto); pick it by hand when the names differ, or choose No Page.</p>
           <div class="hyb-prev" aria-hidden="true"></div>
           ${HYB_GLASS_EDIT ? `<div class="fld hyb-glass"><span class="fl">Glass</span>${HYB_GLASS_CTL.map(([k, l, min, max, step, fmt, hint]) => `<div class="ctl" title="${hint}"><div class="ctl-top"><label for="hg-${k}">${l}</label><output id="hgo-${k}" for="hg-${k}">${fmt(gl[k])}</output></div>
             <input type="range" id="hg-${k}" data-glass="${k}" min="${min}" max="${max}" step="${step}" value="${gl[k]}" style="--p:${(gl[k] - min) / (max - min) * 100}%" aria-describedby="hgh-${k}"><span class="vh" id="hgh-${k}">${hint}</span></div>`).join("")}</div>` : ""}
@@ -10937,11 +10968,13 @@ function readInfo(all){
   const hybOn = (f.querySelector("#b-hyb") || {}).getAttribute ? f.querySelector("#b-hyb").getAttribute("aria-checked") === "true" : false;
   const colOf = i => { const w = f.querySelector(`.hyb-colw[data-i="${i}"]`); return w && w.dataset.auto !== "1" ? (w.dataset.hex || "").toUpperCase() : ""; };
   const glass = {}; f.querySelectorAll("[data-glass]").forEach(r => { const k = r.dataset.glass, v = +r.value; if(Math.abs(v - HYB_GLASS[k]) > 1e-9) glass[k] = v; });
-  const hyb = hybOn ? {parents: [0, 1].map(i => { const x = {name: val("par" + i).replace(/\s+/g, " "), origin: val("par" + i + "o")}, c = colOf(i); if(c) x.color = c; return x; }), by: val("hybBy")} : null;
+  const hyb = hybOn ? {parents: [0, 1].map(i => { const x = {name: val("par" + i).replace(/\s+/g, " "), origin: val("par" + i + "o")}, c = colOf(i), pg = val("par" + i + "p"); if(c) x.color = c; if(pg) x.page = pg; return x; }), by: val("hybBy")} : null;
   if(hyb && Object.keys(glass).length) hyb.glass = glass;
   if(hyb) hyb.parents.forEach((x, i) => { if(!x.name) err["par" + i] = "Name this parent."; });
   /* each parent's origin field suggests the collection's own origin for that parent */
-  [0, 1].forEach(i => { const o = f.querySelector(`[name="par${i}o"]`), own = parentHoya(val("par" + i)); if(o) o.placeholder = own && own !== B.plant ? own.origin || "Origin" : "Origin"; });
+  [0, 1].forEach(i => { const o = f.querySelector(`[name="par${i}o"]`), own = parentPage({name: val("par" + i), page: val("par" + i + "p")}); if(o) o.placeholder = own && own !== B.plant ? own.origin || "Origin" : "Origin";
+    /* the Auto choice names the page the parent's name finds, as it's typed */
+    const s = f.querySelector(`[name="par${i}p"]`), a = s && s.querySelector('option[value=""]'); if(a){ const m = parentHoya(val("par" + i)); a.textContent = "Page: Auto" + (m && m !== B.plant ? ", " + m.name : ", None Found"); } });
   B.infoBad = Object.keys(err).length > 0;
   f.querySelectorAll(".fld[data-f]").forEach(el => { const k = el.dataset.f, fe = el.querySelector(".fe"); if(!fe) return;
     const show = !!err[k] && (all || el.dataset.left === "1"); if(err[k]) fe.firstElementChild.textContent = err[k]; el.classList.toggle("bad", show); });
@@ -11486,7 +11519,7 @@ function bezier(x1, y1, x2, y2){
    forward. While the card flips the globe holds still at its starting angle; once the flip has finished it starts turning
    at full speed and slows to a stop (ease-out), fading in as it starts */
 function spinGlobe(svg, delay){
-  if(!svg || !svg.dataset.g || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if(!svg || !svg.dataset.g || reducedMotion()) return;
   const {geo, lat0, lon0, id} = JSON.parse(svg.dataset.g), from = lon0 - 38, T = 1600;
   const ease = x => 1 - Math.pow(1 - x, 3);   /* full speed at the start, settling gently */
   cancelAnimationFrame(svg._spin); clearTimeout(svg._wait); clearTimeout(svg._rest);
@@ -11587,7 +11620,7 @@ function frameCard(tile){
   const max = document.documentElement.scrollHeight - vh, y0 = window.scrollY, y1 = Math.max(0, Math.min(max, y0 + d));
   if(Math.abs(y1 - y0) < 2) return;
   cancelAnimationFrame(FRAME_RAF);
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches){ window.scrollTo(0, y1); return; }
+  if(reducedMotion()){ window.scrollTo(0, y1); return; }
   const T = parseFloat(getComputedStyle(tile).getPropertyValue("--oc-in")) * 1000 || 500, t0 = performance.now();
   const ease = k => k < .5 ? 8*k*k*k*k : 1 - Math.pow(-2*k + 2, 4)/2;   /* close to the flip's cubic-bezier(.77, 0, .175, 1) */
   const stop = () => { cancelAnimationFrame(FRAME_RAF); ["wheel", "touchstart", "keydown"].forEach(n => removeEventListener(n, stop)); };
@@ -11781,9 +11814,8 @@ function bindDesign(){
   }));
 }
 /* the design page's values follow the theme */
-new MutationObserver(() => { if(document.getElementById("b-l2d")) leafVisual(B.spec, true); }).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});   /* the leaf view's guides follow the theme */
-new MutationObserver(() => { if(document.body.dataset.page === "design") requestAnimationFrame(dsValues); }).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if(document.body.dataset.page === "design") dsValues(); });
+new MutationObserver(() => { if(document.getElementById("b-l2d")) leafVisual(B.spec, true); }).observe(document.documentElement, {attributes:true, attributeFilter:["data-mode"]});   /* the leaf view's guides follow the theme */
+new MutationObserver(() => { if(document.body.dataset.page === "design") requestAnimationFrame(dsValues); }).observe(document.documentElement, {attributes:true, attributeFilter:["data-mode"]});
 
 /* ---------- documentation (#docs): how the site was made, stage by stage, and the rules it keeps. Reached from Tools ---------- */
 const DOCS = [
@@ -11847,10 +11879,17 @@ const DOCS = [
       `Another new 3D drawing; Campanulata, Endauensis and Multiflora Javanica Thai designs.`]],
     ["Version 13", "Nov 26", "Header menu", [
       `The new header menu for the builder and design system (then called Explore), another new 3D drawing, and five designs: Affinis, Archboldiana, Campanulata, Decipulae and Lauterbachii.`]],
-    ["Next version", "Nov 26 to 27", "On the collection site, not yet published", [
+    ["Version 14", "Dec 1", "New hoyas, hoya details and hybrids", [
+      `Caudata, Dolichosparte and Phuwuaensis join the collection (87 hoyas), and the hoya details edited in the builder (care notes, sources and more, for 26 hoyas) are written into the page, since the public site can't read the database.`,
+      `The hybrid glass pictures for Cv Ruthie and Patricia drawn ahead of time. Eight designs updated: Affinis, Alagensis, Campanulata, Cinnamomifolia Purpureofusca, Cutis-porcelana, Decipulae, Imbricata Maxima and Praetorii. Endauensis and Macgillivrayi under their corrected names, with the old addresses still working. Every picture redrawn for the new 3D drawing.`,
+      `The flower builder stays in the page's code, since the rest of the page now shares much of it, but it can't be reached; the reference photos left the public site.`,
+      `Also published here, from the collection site (Nov 26 to 27):`,
       `Axis sliders for On the Hoya Page, single flowers never cut, the flower lab merged into every design, Reset removed.`,
       `Explore renamed Tools, pictures framed to their drawings and drawn larger instead of enlarged, a cleanup and performance review.`,
       `Every design written into the page, navigation locked while pictures draw, this documentation, one leaf outline instead of two, basal lobes that flow into the blade, rounded apex lobes around a sharp notch, working pillowing, reworked veins, and wavy margins drawn like a lettuce hem. Details in Recent Work.`]],
+    ["Version 15", "Dec 1", "Documentation stays in the artifact", [
+      `This documentation and the Tools menu left out of the public site; <code>#docs</code> opens the home page there.`,
+      `Deploys now record what is live and redraw only the hoyas whose design, name or 3D drawing changed; everything else is reused.`]],
   ]},
 
   {id: "recent", nav: "Recent Work", title: "Recent Work", intro: "The latest round of changes, newest last.", list: [
@@ -11914,7 +11953,7 @@ function bindDocs(){
   /* the section buttons scroll to their section; the address stays #docs, since it decides the page */
   view.querySelectorAll(".doc-jump").forEach(b => b.addEventListener("click", () => {
     const t = document.getElementById("doc-" + b.dataset.to); if(!t) return;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = reducedMotion();
     window.scrollTo({top: t.getBoundingClientRect().top + window.scrollY - 16, behavior: reduce ? "auto" : "smooth"});
   }));
 }
