@@ -23,3 +23,15 @@ Added after it:
       `This documentation and the Tools menu left out of the public site; <code>#docs</code> opens the home page there.`,
       `Deploys now record what is live and redraw only the hoyas whose design, name or 3D drawing changed; everything else is reused.`]],
 ```
+
+## Dec 1: Version 16
+
+Added after Version 15:
+
+```js
+    ["Version 16", "Dec 1", "Theme and hybrid parents", [
+      `Light and dark mode follow the system setting from the first frame, and on phones the browser's toolbar takes the page's background.`,
+      `A hybrid's parents are shown as cards tinted with their flower's color; a parent that's in the collection links to its own page.`,
+      `Motion respects the reduced-motion setting, and every animation takes its easing from the same shared curves.`,
+      `Praetorii's design updated (denser hairs, a new angle behind the name): its four pictures and name shadow redrawn. Imbricata Maxima's accent color changed; its pictures stayed the same. The other 85 hoyas' pictures were reused.`]],
+```

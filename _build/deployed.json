@@ -1,6 +1,6 @@
 {
- "artifact_version": "1796150813-487b",
- "docs_version": 15,
+ "artifact_version": "1796159647-7726",
+ "docs_version": 16,
  "hybrids": {
   "cv-ruthie": "[13,0.5,130,65,0.1,40,50,0.5,1,{\"a\":{\"x\":74,\"y\":62.5,\"r\":-28,\"s\":0.56},\"b\":{\"x\":126,\"y\":73.5,\"r\":28,\"s\":0.56}},{\"a\":{\"x\":66,\"y\":76,\"r\":-7,\"s\":0.53},\"b\":{\"x\":134,\"y\":74,\"r\":7,\"s\":0.53}},\"-9.04 -2.72 218.08 155.44\",4,[\"#F5FF92\",\"#FF5900\"]]",
   "patricia": "[13,0.5,130,65,0.1,40,50,0.5,1,{\"a\":{\"x\":74,\"y\":62.5,\"r\":-28,\"s\":0.56},\"b\":{\"x\":126,\"y\":73.5,\"r\":28,\"s\":0.56}},{\"a\":{\"x\":66,\"y\":76,\"r\":-7,\"s\":0.53},\"b\":{\"x\":134,\"y\":74,\"r\":7,\"s\":0.53}},\"-9.04 -2.72 218.08 155.44\",4,[\"#D67282\",\"#FAF4C2\"]]"
@@ -50,7 +50,7 @@
   "guppyi": "296850d69f64b642",
   "hypolasia": "362274dc66f7e8aa",
   "ilagiorum": "97592492cfb3ee7f",
-  "imbricata-maxima": "1f61c6cd380835d8",
+  "imbricata-maxima": "642133e5c097cdbf",
   "imperialis-pink": "6fdcb44180706c95",
   "imperialis-red": "463b288327de50ee",
   "ischnopus": "61d67a463696cb3d",
@@ -76,7 +76,7 @@
   "pimenteliana": "c8f205d716d975a4",
   "platycaulis": "25abd9228acae465",
   "polyneura": "ebe2132477878e39",
-  "praetorii": "ad31d094beefed5a",
+  "praetorii": "c373cbdb3da7566c",
   "pubicalyx-pink-dragon": "97e8331426dc4624",
   "pubicalyx-red-button": "c321f305dc7cbd3e",
   "quinquenervia": "42e8bd3fe127e2a0",
