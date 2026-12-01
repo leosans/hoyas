@@ -102,21 +102,27 @@ if not KEEP_BUILDER:
     cut("<!-- the umbel shadow behind the hoya name", "</filter></svg>\n", keep_end=False)
     assert "#nu-shadow" not in h
 
-# 3b. no design system page: its header link, code and route go; #design opens the home page. Its styles go too,
-#     unless the documentation page (which reuses its tiles) is there
-HAS_DOCS = 'id === "docs"' in h
-if HAS_DOCS: assert "/* ===== documentation page" in h
-else: cut("/* ===== design system page (#design) ===== */", "</style>")
+# 3b. no design system page and no documentation page: their header links, code, routes and styles go; #design and
+#     #docs open the home page (the documentation stays in the artifact only)
+cut("/* ===== design system page (#design) ===== */", "</style>")   # the documentation page's styles follow it
 drop_line('id="design-link"')
 if 'body[data-page="build"] :is(#design-link, #lang, #builder-link)' in h:   # older header: buttons hidden on the builder page
     if KEEP_BUILDER: sub('body[data-page="build"] :is(#design-link, #lang, #builder-link)', 'body[data-page="build"] :is(#lang, #builder-link)')
     else: drop_line('body[data-page="build"] :is(#design-link, #lang, #builder-link)')
-cut("/* ---------- design system (#design)", "/* ---------- documentation (#docs)" if HAS_DOCS else "function route(instant){")
+HAS_DOCS = 'id === "docs"' in h
 sub('    if(id === "design"){ B.plant = null; view.innerHTML = renderDesign(); bindDesign(); document.title = "Design system · Hoya Collection"; }\n    else if(',
     '    if(')
 sub('id === "design" ? "design" : ', '')
-for gone in ("renderDesign", "bindDesign", "dsValues", 'href="#design"', "design-link"):
-    assert gone not in h, f"design system still referenced: {gone}"
+if HAS_DOCS:
+    drop_line('id="docs-link"')
+    cut("/* ---------- design system (#design)", "/* hoyas whose names were corrected" if "/* hoyas whose names were corrected" in h else "function route(instant){")
+    sub('    if(id === "docs"){ B.plant = null; view.innerHTML = renderDocs(); bindDocs(); document.title = "Documentation · Hoya Collection"; }\n    else if(',
+        '    if(')
+    sub('id === "docs" ? "docs" : ', '')
+else:
+    cut("/* ---------- design system (#design)", "function route(instant){")
+for gone in ("renderDesign", "bindDesign", "dsValues", 'href="#design"', "design-link", "renderDocs", "bindDocs", "docs-link", 'href="#docs"'):
+    assert gone not in h, f"design system or documentation still referenced: {gone}"
 
 # 4. routing: no builder page; old builder links open the plant (or the home page)
 if not KEEP_BUILDER:

@@ -1187,100 +1187,6 @@ input.pk-range:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
 .theme-swap .tile-link, .theme-swap .sr-back .scent-ribbon{will-change:auto}
 .theme-swap .tile-link{-webkit-backface-visibility:visible; backface-visibility:visible}
 ::view-transition-old(root), ::view-transition-new(root){animation-duration:var(--dur-color); animation-timing-function:cubic-bezier(.22, .61, .36, 1)}
-/* ===== design system page (#design) ===== */
-.ds-head h1{font:700 clamp(40px, 6vw, 72px)/1.05 var(--display); margin:var(--space-sm) 0 0; letter-spacing:-.02em; text-wrap:balance}
-.ds-intro{margin:var(--space-sm) 0 0; max-width:68ch; color:var(--muted); line-height:1.5; text-wrap:pretty; transition:color var(--dur-color) var(--ease)}
-.ds code{font:var(--fs-sm) var(--mono); color:var(--muted); transition:color var(--dur-color) var(--ease)}
-.ds-sec h2{font:700 var(--fs-3xl)/1.1 var(--display); margin:0}
-.ds-sec > .ds-intro + *, .ds-sec > h2 + div{margin-top:var(--space-3xl)}
-.ds-val{font:var(--fs-sm) var(--mono); color:var(--muted); transition:color var(--dur-color) var(--ease)}
-.ds-swatches{display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:var(--space-3xl) var(--space-lg)}
-.ds-swatch{display:flex; flex-direction:column; gap:var(--space-2xs)}
-.ds-swatch i{display:block; height:72px; border-radius:calc(var(--r) * .6); box-shadow:var(--ring); margin-bottom:var(--space-xs); transition:background-color var(--dur-color) var(--ease)}
-:root[data-theme="dark"] .ds-swatch i{box-shadow:inset 0 0 0 1px rgb(255 255 255 / .1)}
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .ds-swatch i{box-shadow:inset 0 0 0 1px rgb(255 255 255 / .1)} }
-.ds-swatch b{font-weight:600; font-size:var(--fs-base)}
-.ds-fonts{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--space-lg)}
-.ds-fonts > div{display:flex; flex-direction:column; gap:var(--space-2xs); padding:var(--space-2xl); background:var(--sunk); border-radius:calc(var(--r) * .6); transition:background-color var(--dur-color) var(--ease)}
-.ds-font{font-size:56px; line-height:1}
-.ds-scale{margin-top:var(--space-3xl); display:flex; flex-direction:column}
-.ds-type{display:grid; grid-template-columns:110px 60px minmax(0, 1fr); align-items:baseline; gap:var(--space-lg); padding:var(--space-md) 0; border-top:1px solid var(--line); transition:border-color var(--dur-color) var(--ease)}
-.ds-space{display:flex; flex-wrap:wrap; gap:var(--space-3xl) var(--space-4xl); align-items:flex-end}
-.ds-space > div, .ds-radii > div, .ds-shadows > div{display:flex; flex-direction:column; gap:var(--space-2xs)}
-.ds-space i{display:block; height:24px; min-width:2px; background:var(--signal); border-radius:2px; margin-bottom:var(--space-xs); transition:background-color var(--dur-color) var(--ease)}
-.ds-radii{display:flex; flex-wrap:wrap; gap:var(--space-4xl); align-items:flex-end; margin-bottom:var(--space-3xl)}
-.ds-radii i{display:block; width:120px; height:80px; background:var(--sunk); box-shadow:var(--ring); margin-bottom:var(--space-xs); transition:background-color var(--dur-color) var(--ease)}
-.ds-shadows{display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:var(--space-3xl) var(--space-lg)}
-.ds-shadows i{display:block; height:80px; border-radius:calc(var(--r) * .6); background:var(--tile); margin-bottom:var(--space-md); transition:background-color var(--dur-color) var(--ease)}
-.ds-shadows > div{padding:var(--space-lg); background:var(--sunk); border-radius:var(--r); transition:background-color var(--dur-color) var(--ease)}
-.ds-glass{background:var(--glass-bg) !important; -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur); box-shadow:0 0 0 1px var(--ring-ctl)}
-.ds-shadows > div:last-child{background:linear-gradient(135deg, var(--signal), var(--pin))}
-.ds-shadows > div:last-child code, .ds-shadows > div:last-child span{color:#fff}
-.ds-eases{display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:var(--space-lg)}
-.ds-ease{display:flex; flex-direction:column; gap:var(--space-2xs); padding:var(--space-2xl); background:var(--sunk); border-radius:var(--r); transition:background-color var(--dur-color) var(--ease)}
-.ds-ease svg{width:100%; max-width:140px; aspect-ratio:1; margin-bottom:var(--space-sm); overflow:visible}
-.ds-ease path{fill:none; stroke:var(--ink); stroke-width:2.5; stroke-linecap:round; transition:stroke var(--dur-color) var(--ease)}
-.ds-ease b{font-weight:600; font-size:var(--fs-base)}
-.ds-run{display:block; height:8px; margin-top:var(--space-sm); border-radius:var(--r-pill); background:color-mix(in oklch, var(--ink) 10%, transparent); position:relative}
-.ds-run i{position:absolute; left:0; top:-4px; width:16px; height:16px; border-radius:50%; background:var(--signal); transition:left .9s var(--e)}
-@media (hover:hover) and (pointer:fine){ .ds-ease:hover .ds-run i{left:calc(100% - 16px)} }
-.ds-ease:focus-within .ds-run i, .ds-ease:active .ds-run i{left:calc(100% - 16px)}
-.ds-durs{margin-top:var(--space-3xl); display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:0 var(--space-3xl)}
-.ds-durs > div{display:grid; grid-template-columns:110px 44px minmax(0, 1fr); gap:var(--space-md); align-items:baseline; padding:var(--space-md) 0; border-top:1px solid var(--line); font-size:var(--fs-base); transition:border-color var(--dur-color) var(--ease)}
-.ds-comp{padding:var(--space-3xl) 0; border-top:1px solid var(--line); transition:border-color var(--dur-color) var(--ease)}
-.ds-sec > h2 + .ds-comp{border-top:0; margin-top:var(--space-lg); padding-top:0}
-.ds-comp-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:var(--space-xs) var(--space-lg)}
-.ds-comp h3{font:600 var(--fs-xl)/1.3 var(--body); font-feature-settings:var(--inter); margin:0}
-.ds-note{margin:var(--space-xs) 0 0; color:var(--muted); max-width:68ch; line-height:1.5; font-size:var(--fs-base); transition:color var(--dur-color) var(--ease)}
-.ds-icons{list-style:none; margin:var(--space-2xl) 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:var(--gap)}
-.ds-icons li{display:flex; flex-direction:column; gap:var(--space-2xs); padding:var(--space-xl); border-radius:calc(var(--r) - 8px); background:var(--sunk); min-width:0; transition:background-color var(--dur-color) var(--ease)}
-.ds-icon{display:flex; align-items:center; height:44px; margin-bottom:var(--space-xs)}
-.ds-icon .sf{font-size:calc(var(--icon-size) * 2); color:var(--ink); transition:color var(--dur-color) var(--ease)}
-.ds-icons b{font-weight:500; font-size:var(--fs-md)}   /* long names break after a dot */
-.ds-icons code{font:var(--fs-xs) var(--mono); color:var(--muted)}
-/* each component block is its own backdrop root: without it, the glass controls' backdrop blur makes the browser composite
-   the whole tall Components tile as one surface, too big to draw at 2x, and everything below the middle of the page went blank */
-.ds-comp{filter:opacity(1)}
-.ds-demo{margin-top:var(--space-2xl); display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-lg)}
-.ds-bar{flex:1; display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm); padding:var(--space-2xl); background:var(--bg); border-radius:var(--r); transition:background-color var(--dur-color) var(--ease)}
-.ds-bar .brand{margin-right:auto}
-.ds-oc{position:relative; width:64px; height:54px; border-radius:var(--r); background:color-mix(in oklch, var(--signal) 22%, var(--tile)); transition:background-color var(--dur-color) var(--ease); --hue:var(--signal)}
-.ds-oc-open .oc-btn i{transform:rotate(45deg)}
-.ds-search{flex:0 1 420px}
-.ds-select select{width:240px}
-.ds-dd{position:relative; min-height:var(--h-control)}
-.ds-ctl{flex:0 1 320px; margin:0}
-.ds-empty{flex:1; background:var(--sunk); border-radius:var(--r); transition:background-color var(--dur-color) var(--ease)}
-.ds-empty .empty{padding:var(--space-4xl) var(--space-lg)}
-.ds-cards{margin-top:var(--gap)}
-.ds-stats{margin-top:var(--gap)}
-/* ===== documentation page (#docs): the design system page's tiles, with numbered stages and term lists ===== */
-.doc-nav{display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-2xl)}
-.doc-body p{margin:0; max-width:68ch; line-height:1.5; text-wrap:pretty}
-.doc-body p + p{margin-top:var(--space-md)}
-.doc-steps{list-style:none; margin:0; padding:0; display:flex; flex-direction:column}
-.doc-steps li{display:grid; grid-template-columns:48px minmax(0, 1fr); gap:var(--space-lg); padding:var(--space-lg) 0; border-top:1px solid var(--line); transition:border-color var(--dur-color) var(--ease)}
-.doc-steps li:first-child{border-top:0; padding-top:0}
-.doc-n{font:500 var(--fs-sm)/1.6 var(--mono); color:var(--muted); font-variant-numeric:tabular-nums; transition:color var(--dur-color) var(--ease)}
-.doc-steps h3, .doc-vers h3, .doc-list dt{font:600 var(--fs-base)/1.4 var(--body); font-feature-settings:var(--inter); margin:0}
-.doc-steps p, .doc-list dd{margin:var(--space-2xs) 0 0; max-width:68ch; line-height:1.5; color:var(--muted); text-wrap:pretty; transition:color var(--dur-color) var(--ease)}
-.doc-list{margin:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap:var(--space-2xl) var(--space-3xl)}
-.doc-list > div{padding-top:var(--space-lg); border-top:1px solid var(--line); transition:border-color var(--dur-color) var(--ease)}
-.doc-list dd{margin-left:0}
-.doc-vers{list-style:none; margin:0; padding:0; display:flex; flex-direction:column}
-.doc-vers > li{display:grid; grid-template-columns:150px minmax(0, 1fr); gap:var(--space-lg); padding:var(--space-lg) 0; border-top:1px solid var(--line); transition:border-color var(--dur-color) var(--ease)}
-.doc-vers > li:first-child{border-top:0; padding-top:0}
-.doc-ver{display:flex; flex-direction:column; gap:var(--space-3xs)}
-.doc-ver b{font:600 var(--fs-base)/1.4 var(--body); font-feature-settings:var(--inter)}
-.doc-ver span{font:var(--fs-sm)/1.5 var(--mono); color:var(--muted); transition:color var(--dur-color) var(--ease)}
-.doc-vers ul{margin:var(--space-2xs) 0 0; padding-left:1.1em; max-width:68ch; color:var(--muted); line-height:1.5; transition:color var(--dur-color) var(--ease)}
-.doc-vers ul li + li{margin-top:var(--space-2xs)}
-.doc-vers ul li::marker{color:var(--line)}
-.docs b{font-weight:600; color:var(--ink); transition:color var(--dur-color) var(--ease)}
-.doc-sec{scroll-margin-top:var(--space-lg)}
-@media (max-width:640px){ .doc-steps li{grid-template-columns:32px minmax(0, 1fr); gap:var(--space-sm)} .doc-vers > li{grid-template-columns:1fr; gap:var(--space-2xs)} .doc-ver{flex-direction:row; gap:var(--space-sm); align-items:baseline} }
-@media (max-width:640px){ .ds-fonts{grid-template-columns:1fr} .ds-type{grid-template-columns:90px 50px minmax(0, 1fr)} }
-@media (prefers-reduced-motion:reduce){ .ds-run i{transition:none} }
 </style>
 <script>
 /* starts a hoya page's pictures downloading the moment the page opens, before the site's code has loaded.
@@ -1320,13 +1226,6 @@ input.pk-range:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
   <header class="bar">
     <a class="brand btn compact" href="#" id="home-link"><svg class="sf back" data-icon="back" viewBox="0 0 2367 2048" width="1.1558em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M1015 1788Q979 1788 950 1760L286 1097Q255 1068 255 1030Q255 992 286 963L948 302Q964 286 980.5 279Q997 272 1015 272Q1052 272 1077.5 296.5Q1103 321 1103 358Q1103 376 1096.5 392.5Q1090 409 1078 421L854 649L437 1030L854 1411L1078 1639Q1090 1651 1096.5 1667.5Q1103 1684 1103 1702Q1103 1739 1077.5 1763.5Q1052 1788 1015 1788ZM759 1119 437 1099Q407 1099 387.5 1079.5Q368 1060 368 1030Q368 999 387.5 980Q407 961 437 961L759 941H2024Q2063 941 2087.5 966Q2112 991 2112 1030Q2112 1069 2087.5 1094Q2063 1119 2024 1119Z"/></svg><span id="home-label">Hoya Collection</span></a>
     <div class="bar-actions">
-      <div class="pop pop-tools" id="tools">
-        <div class="pop-card"><div class="pop-in">
-          <div class="pop-top"><span class="pop-t" aria-hidden="true">Tools</span><button type="button" class="pop-g" aria-expanded="false" aria-haspopup="true" aria-label="Documentation" title="Documentation"><svg class="sf" data-icon="tools" viewBox="0 0 2418 2048" width="1.1807em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M552 1340Q407 1340 331 1266.5Q255 1193 255 1047V372Q255 226 334.5 152.5Q414 79 552 79H1865Q2011 79 2087 152.5Q2163 226 2163 372V1047Q2163 1193 2087 1266.5Q2011 1340 1865 1340ZM550 1189H1867Q1934 1189 1968 1155Q2002 1121 2002 1055V364Q2002 298 1968 264Q1934 230 1867 230H550Q484 230 450 264Q416 298 416 364V1055Q416 1121 450 1155Q484 1189 550 1189ZM335 1983Q302 1983 278.5 1959.5Q255 1936 255 1902Q255 1868 278.5 1845Q302 1822 335 1822H1298V1983ZM1478 2137Q1409 2137 1356 2107Q1303 2077 1272.5 2024Q1242 1971 1242 1902Q1242 1833 1272.5 1780Q1303 1727 1356 1697Q1409 1667 1478 1667H1670Q1739 1667 1792 1697Q1845 1727 1875 1780Q1905 1833 1905 1902Q1905 1971 1875 2024Q1845 2077 1792 2107Q1739 2137 1670 2137ZM1478 2016H1670Q1720 2016 1752 1984.5Q1784 1953 1784 1902Q1784 1852 1752 1820Q1720 1788 1670 1788H1478Q1427 1788 1395 1820Q1363 1852 1363 1902Q1363 1953 1395 1984.5Q1427 2016 1478 2016ZM1850 1983V1822H2086Q2117 1822 2140 1845Q2163 1868 2163 1902Q2163 1936 2140 1959.5Q2117 1983 2086 1983Z"/></svg></button></div>
-          <div class="pop-list" role="menu" aria-label="Pages" inert>
-            <a role="menuitem" href="#docs" id="docs-link"><svg class="sf" data-icon="docs" viewBox="0 0 2813 2048" width="1.3735em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M819 112Q977 112 1111.5 172Q1246 232 1320 338Q1334 359 1337.5 368Q1341 377 1341 397V1876Q1341 1895 1329.5 1906.5Q1318 1918 1301 1918Q1282 1918 1266 1904Q1213 1858 1148 1825.5Q1083 1793 1010 1775.5Q937 1758 859 1758Q734 1758 614 1799.5Q494 1841 399 1922Q385 1934 368.5 1940Q352 1946 334 1946Q297 1946 276 1926.5Q255 1907 255 1872V461Q255 433 256.5 419.5Q258 406 267 391Q318 302 406 240Q494 178 601.5 145Q709 112 819 112ZM1994 112Q2104 112 2211.5 145Q2319 178 2407 240Q2495 302 2546 391Q2555 405 2556.5 419Q2558 433 2558 461V1872Q2558 1907 2537 1926.5Q2516 1946 2479 1946Q2461 1946 2444.5 1940Q2428 1934 2414 1922Q2319 1841 2199 1799.5Q2079 1758 1954 1758Q1876 1758 1803 1775.5Q1730 1793 1665 1825.5Q1600 1858 1547 1904Q1531 1918 1512 1918Q1495 1918 1483.5 1906.5Q1472 1895 1472 1876V397Q1472 377 1475.5 368Q1479 359 1493 338Q1567 232 1701.5 172Q1836 112 1994 112Z"/></svg><span>Documentation</span></a>
-          </div></div></div>
-      </div>
       <button class="btn icon theme-sw" id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode">
         <svg class="sf tsw-sun" data-icon="sun" viewBox="0 0 2521 2048" width="1.231em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M1261 334Q1225 334 1199.5 308.5Q1174 283 1174 247V32Q1174 -4 1199.5 -29.5Q1225 -55 1261 -55Q1296 -55 1321.5 -29.5Q1347 -4 1347 32V247Q1347 283 1321.5 308.5Q1296 334 1261 334ZM1751 539Q1726 514 1726 478Q1726 442 1751 417L1905 263Q1930 238 1966 238Q2002 238 2027 263Q2052 288 2052 324.5Q2052 361 2027 386L1874 539Q1849 565 1812.5 564.5Q1776 564 1751 539ZM1954 1030Q1954 994 1979.5 968.5Q2005 943 2041 943H2256Q2291 943 2316.5 968.5Q2342 994 2342 1030Q2342 1065 2316.5 1090.5Q2291 1116 2256 1116H2041Q2005 1116 1979.5 1090.5Q1954 1065 1954 1030ZM1751 1521Q1776 1497 1812 1497Q1848 1497 1873 1521L2027 1675Q2052 1699 2052 1735Q2052 1771 2027 1797Q2002 1821 1966 1821.5Q1930 1822 1905 1798L1751 1643Q1726 1619 1726 1583Q1726 1547 1751 1521ZM1261 1726Q1296 1726 1321.5 1751.5Q1347 1777 1347 1812V2028Q1347 2063 1321.5 2088.5Q1296 2114 1261 2114Q1225 2114 1199.5 2088.5Q1174 2063 1174 2028V1812Q1174 1777 1199.5 1751.5Q1225 1726 1261 1726ZM770 1521Q794 1547 794 1583Q794 1619 769 1643L616 1797Q591 1821 554.5 1820.5Q518 1820 493 1796Q469 1770 469 1734Q469 1698 494 1674L647 1521Q672 1497 708.5 1497Q745 1497 770 1521ZM567 1030Q567 1065 541.5 1090.5Q516 1116 480 1116H265Q230 1116 204.5 1090.5Q179 1065 179 1030Q179 994 204.5 968.5Q230 943 265 943H480Q516 943 541.5 968.5Q567 994 567 1030ZM769 539Q744 564 708 564Q672 564 647 539L494 385Q470 361 470 324.5Q470 288 495 263Q520 238 556.5 238.5Q593 239 617 263L770 417Q794 441 794 478Q794 515 769 539ZM1260 1539Q1155 1539 1062.5 1499.5Q970 1460 900 1390Q830 1320 790.5 1227.5Q751 1135 751 1030Q751 924 790.5 832Q830 740 900 670Q970 600 1062.5 560Q1155 520 1260 520Q1365 520 1457.5 560Q1550 600 1620 670Q1690 740 1729.5 832Q1769 924 1769 1030Q1769 1135 1729.5 1227.5Q1690 1320 1620 1390Q1550 1460 1457.5 1499.5Q1365 1539 1260 1539Z"/></svg><svg class="sf tsw-moon" data-icon="moon" viewBox="0 0 2363 2048" width="1.1538em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M1227 2039Q1010 2039 820 1957.5Q630 1876 486 1732Q342 1588 260.5 1398Q179 1208 179 991Q179 827 226.5 678.5Q274 530 360 405Q446 280 560.5 184.5Q675 89 810 30Q845 14 871.5 22Q898 30 907.5 55.5Q917 81 903 118Q876 186 859 275.5Q842 365 842 449Q842 749 953 960.5Q1064 1172 1275 1283Q1486 1394 1786 1394Q1871 1394 1955.5 1379Q2040 1364 2095 1345Q2129 1334 2152.5 1344.5Q2176 1355 2183 1380.5Q2190 1406 2173 1441Q2095 1609 1955.5 1744.5Q1816 1880 1630.5 1959.5Q1445 2039 1227 2039Z"/></svg>
       </button>
@@ -9031,139 +8930,6 @@ function mountLeaves(p){
   const slot = document.getElementById("leaf-pair"); if(!slot) return;
   slot.innerHTML = picImg(p, "leaf", "bloom-canvas", "A length of " + p.name + " stem with its leaves");
 }
-/* ---------- documentation (#docs): how the site was made, stage by stage, and the rules it keeps. Reached from Tools ---------- */
-const DOCS = [
-  {id: "overview", nav: "Overview", title: "Overview", body: `
-    <p>The Hoya Collection catalogs every Hoya Leo grows or has grown: 84 plants, alive and lost, each with its own page of care notes and a drawn flower and leaf. It's a personal site, made for Leo's own devices, and built here as a single artifact: one page (<code>index.html</code>) with its fonts, reference photos and prebaked pictures beside it.</p>
-    <p>Two copies exist. The artifact is the working site: it has the flower builder, the design system, this page and a database for saved designs. The public copy on GitHub Pages is built from it, lighter and faster, with the pictures baked in.</p>`},
-
-  {id: "stages", nav: "Stages", title: "Stages", intro: "The project in the order it was built. Each stage kept what came before and refined it.", steps: [
-    ["Data", `Leo's spreadsheet (<code>Hoyas.xlsx</code>) became <code>hoyas.json</code>: name, status, origin, light, water, soil, temperature, humidity, bloom, scent, notes and sources for each plant. A research pass filled gaps and is kept in the <b>Hoya Collection: research findings</b> doc.`],
-    ["Home", `A grid of plant cards with search, an Alive and Lost filter, and sorting A to Z or By color. Lost plants stay in the collection, marked as lost.`],
-    ["Hoya pages", `A bento layout: the name card with the plant's umbel drawn behind the name, Bloom and Leaves tiles, light, water and soil notes, temperature and humidity meters, a scent card that turns over, an origin globe, sources, and a pager to the previous and next hoya.`],
-    ["Look and feel", `Clash Grotesk for display, Inter for the interface, system monospace for numbers. Colors are worked out in OKLCH; each page takes an accent from its own flower. A light and dark theme switch, glass buttons, and motion that eases everywhere and works in Safari.`],
-    ["Portuguese", `A Language card switches the whole site to Brazilian Portuguese. A dictionary of over 1,100 phrases (<code>i18n-pt.json</code>) translates each page as it draws, and switches back without reloading.`],
-    ["Icons", `Every icon is an SF Symbol, Regular weight and one color, written as the symbol itself. The SF Pro font draws them in the artifact; for the public site a tracer turns each into inline SVG.`],
-    ["Design system", `A page (<code>#design</code>) that shows the site's tokens (color, type, spacing, radii, shadows, easing) and its components, drawn live with the site's own code so it can't drift from the real pages.`],
-    ["Studies and labs", `Before the flowers were drawn in code, separate studies worked out how they should look: <b>Hoya leaves: a visual study</b>, the <b>Hoya leaf lab: veins and patterns</b>, and the <b>Hoya flower lab: flowers and umbels</b>. The leaf lab's engine (outlines, veins, splash and markings, all seeded so a leaf always redraws the same) moved into the site.`],
-    ["3D flowers", `A WebGL engine draws each umbel in 3D: corolla, corona, pedicels, peduncle, fuzz, shading and color. Umbels can sit on a stem with nodes and leaves. Single-flowered hoyas, such as Lauterbachii, get their own framing.`],
-    ["Flower builder", `A page (<code>#build</code>) for designing each hoya's flower, with Flower, Leaves and Name Box tabs, the reference photo beside the live 3D view, Undo, and the On the Hoya Page controls that set how the umbel sits behind the name. Saving stores the design in the database, then draws and uploads its pictures in the background.`],
-    ["Pictures", `Pages never run the 3D engine to show a flower. Each design is drawn once into pictures (the umbel behind the name, the front umbel, the single flower, the leaf, and a thumbnail), kept in <code>renders/</code> and in the browser, so pages open fast and stay sharp.`],
-    ["Publishing", `The <b>hoyas-deploy</b> skill builds the public site from the artifact and pushes it to github.com/leosans/hoyas, served at leosans.github.io/hoyas. It runs only when Leo asks.`],
-    ["Consolidation", `The lab values, saved designs and defaults were merged into one written-in design per hoya, Reset was retired, the pictures were reframed, and unused code was removed. Details in Recent Work.`],
-  ]},
-
-  {id: "history", nav: "Version History", title: "Version History", intro: "Each version of the public site, from the GitHub Pages history, with what changed in it. The collection site itself changes continuously; the last entry collects what's there now and isn't published yet.", versions: [
-    ["Before publishing", "Up to Nov 20", "The collection site", [
-      `Built and refined as an artifact: the spreadsheet's 84 plants, the home grid, the hoya pages, light and dark themes.`,
-      `The 3D flower engine and the flower builder, saving designs to the artifact's database (the oldest saved designs date from Nov 18).`]],
-    ["Version 1", "Nov 21", "First public site", [
-      `The site published to GitHub Pages (leosans/hoyas), as a straight copy of the artifact.`,
-      `Saved designs (27 at the time) included as a read-only snapshot, since the public site can't reach the database.`]],
-    ["Version 2", "Nov 21", "Prebaked pictures", [
-      `The builder, 3D engine, database code and reference photos taken out of the public site.`,
-      `Each plant's four pictures drawn ahead of time with the artifact's own engine and served as transparent PNGs.`]],
-    ["Version 3", "Nov 21", "Icons and speed", [
-      `Icons as inline SVG, so they show on any device.`,
-      `Faster plant pages: the shadow behind the name baked (it was a live filter costing about 7 times the paint work), the soil drawing written into the page, colors worked out once.`,
-      `Unchanged pictures detected and skipped on later deploys.`]],
-    ["Version 4", "Nov 22", "Home box, cards and leaves", [
-      `The gradient collection box on the home page, names and origins on the cards, the color spectrum removed, the new leaf drawing.`,
-      `54 saved designs, 47 of them new or edited (mostly accents and leaves). 83 leaf pictures redrawn. Kenejiana removed from the collection.`]],
-    ["Version 5", "Nov 22", "New plant tiles", [
-      `Temperature and humidity bars, the scent and origin map tiles, longer notes, and the Inter font.`,
-      `Praetorii's design updated; Engleriana, Memoria, Quinquenervia and Sigillatis redrawn after their plant data changed.`]],
-    ["Version 6", "Nov 23", "Pictures instead of live 3D", [
-      `The artifact switched to showing pictures instead of live 3D everywhere; the public site followed.`,
-      `Five pictures per plant (adding the thumbnail), as WebP in <code>renders/</code>, versioned so browsers fetch new ones when they change.`]],
-    ["Version 7", "Nov 24", "Portuguese", [
-      `The English and Portuguese language switch.`,
-      `Every flower picture redrawn after the flower drawing changed; Alagensis and Endauensis designs updated.`]],
-    ["Version 8", "Nov 24", "Praetorii", [
-      `Praetorii's design updated (fuzz, translucency, veins); 37 pictures redrawn where the drawing changed.`]],
-    ["Version 9", "Nov 24", "New 3D drawing", [
-      `A new version of the 3D drawing, with icons traced from SF Symbols. Praetorii and Affinis designs updated.`,
-      `From here on the design system is always left out of the public site.`]],
-    ["Version 10", "Nov 24", "Four designs", [
-      `Affinis, Archboldiana, Campanulata and Lauterbachii designs, and page changes.`]],
-    ["Version 11", "Nov 25", "The artifact's own icon tracer", [
-      `Icons traced with the same tracer the artifact uses, so both copies draw them identically.`]],
-    ["Version 12", "Nov 25", "Builder on the public site", [
-      `The flower builder kept on the public site for the first time, with its 3D engine and reference photos. It can't save there, and says so.`,
-      `Another new 3D drawing; Campanulata, Endauensis and Multiflora Javanica Thai designs.`]],
-    ["Version 13", "Nov 26", "Header menu", [
-      `The new header menu for the builder and design system (then called Explore), another new 3D drawing, and five designs: Affinis, Archboldiana, Campanulata, Decipulae and Lauterbachii.`]],
-    ["Next version", "Nov 26 to 27", "On the collection site, not yet published", [
-      `Axis sliders for On the Hoya Page, single flowers never cut, the flower lab merged into every design, Reset removed.`,
-      `Explore renamed Tools, pictures framed to their drawings and drawn larger instead of enlarged, a cleanup and performance review.`,
-      `Every design written into the page, navigation locked while pictures draw, this documentation, one leaf outline instead of two, basal lobes that flow into the blade, rounded apex lobes around a sharp notch, working pillowing, reworked veins, and wavy margins drawn like a lettuce hem. Details in Recent Work.`]],
-  ]},
-
-  {id: "recent", nav: "Recent Work", title: "Recent Work", intro: "The latest round of changes, newest last.", list: [
-    ["Axis controls", `The On the Hoya Page card has X, Y and Z sliders that turn the umbel around its own axes, so no axis stays fixed to the screen. Each slider keeps its angle between visits, arrow keys step 1° (Shift 10°), and a small axis guide in the view shows the plant's own axes. The recenter button stays hidden while the sliders move the view.`],
-    ["Single flowers never cut", `A single flower keeps its place on the page and only shrinks to fit, so no petal is clipped. It's drawn on a larger canvas rather than recentered.`],
-    ["Flower lab merged", `The flower lab's values became the designs for every hoya except the 21 Leo had already customized (and Celata, which returned to its earlier values). The Reset button was then removed.`],
-    ["Tools menu", `The header's Explore card became <b>Tools</b>, holding the design system, the flower builder and this documentation.`],
-    ["Framing", `Each picture is framed to its own drawing with a 6% safety margin, so flowers fill their space without being cropped. Pictures are never enlarged: where a bigger one is needed it's drawn bigger (the umbel behind the name at 2000 px).`],
-    ["Review", `A performance and cleanup pass removed the lab tables, photo readers and old migrations, fixed preloads downloading pictures twice, stopped flowers being redrawn where a saved picture was enough, and capped the in-memory picture cache.`],
-    ["Written-in designs", `Every hoya's current settings are now its default design, written into the page: the most common value of each property is shared, and each hoya lists only where it differs. There's no older state to reset to. A design saved in the builder after this point still overrides it.`],
-    ["One leaf outline", `The builder no longer has two competing outline modes. The leaf lab's outline was folded into the sliders: its Drip Point became a slider under Apex, Base and Apex reach below 0 for hollow, drawn-out tapers, and the 18 hoyas that used the leaf lab outline were matched to slider values that draw the same leaf.`],
-    ["Basal lobes", `The base of a heart-shaped leaf is drawn as one flowing curve: each lobe is rounded at the bottom, curves into the notch, and rises into the side of the blade with no dent or corner (seen on Lauterbachii and Balaensis).`],
-    ["Apex notch", `A notched tip keeps a sharp V at the middle of the notch, while the two lobes on either side are smoothly rounded and flow into the sides of the blade (seen on Retusa). A Notch Lobe Roundness slider under Apex sets how rounded they are.`],
-    ["Veins reworked", `Veins never cross and keep their hierarchy: each one branches from or joins a larger vein (never thicker than it), and one that loses its parent is dropped. Basal nerves all leave one point, where the petiole meets the blade, and fan out at their own angles; each then keeps a steady share of the way out to the margin as seen from that point, so it copies the margin's curve, swings into the basal lobes with it and closes in on the midrib near the tip (Balaensis now has two such pairs, like the real plant). Lobe veins fan out from the same point into heart-shaped bases, and side veins turn to follow the outline as they arch and wander a little, like real leaves. New controls: Nerve Spread, Lobe Veins, Into the Lobes, Follow the Outline and Organic Wander. The 3D leaf's vein relief now comes from the same vein network as its texture.`],
-    ["Pillowing that shapes the leaf", `Pillowing used to raise the whole blade evenly, so it barely showed. Now each patch between the side veins becomes a broad, smooth swelling that rises along an ease-out curve (steep from the vein, slowing into the top) to a peak right at the middle of the patch, sized to the gap between them, with only a faint echo of the finer net: above 0 it bulges, below 0 it sinks into a hollow. It stays between the veins and eases down the same way at the loops where they end, so the band along the margin stays smooth. On the 3D leaf it bends the blade itself (finer mesh where needed).`],
-    ["Pictures that stay put", `Saved pictures that are replaced are kept for a day before they're deleted, and a saved picture that can't be found falls back to the one that ships with the site, so a browser holding an older copy of the designs never shows a blank tile.`],
-    ["Wavy margins", `Wavy margins are localized curls of the edge, each rolling up or down in turn, like a lettuce hem. Waves sets how many run along each side (spaced evenly along the margin), Wave Size how much of the margin each one takes up (at 1 they touch, below that flat margin shows between), Wave Length how far into the blade it reaches, and Wave Curl how far it rolls, from a gentle lift to a full half turn. Wave Irregularity varies each wave's size, length and curl, nudges its place and now and then turns one the other way. Each curl bends the edge strip along a true arc, starting flat where it meets the blade, so the edge rolls up and in rather than stretching (seen on Endauensis, Kanyakumariana and Imperialis).`],
-    ["Hybrids", `A hybrid's origin card shows two of the flower shapes crossed instead of a globe, whole on both faces: one flower for each parent, as thick tinted glass. Each is a dome easing up to its middle, filled with a gradient of its parent's color; the glass bends that color and whatever is behind it, hardest at the rim, splits the light into color at the edges, and the front flower bends the one behind. A soft form shadow in a deep shade of each flower's own color rounds it; nothing is cast on the card. The bend and light maps are made once by <code>tools/hybrid_glass.py</code>, as the flowers always sit in the same place. On the hoya page the visual is shown as two pictures (closed and opened card), drawn in the owner's browser the first time the page is opened after anything that changes it, and kept in the database's <code>hybrids</code> collection; it is drawn over white and over black and the two compared, so the picture keeps the glass see-through over either theme. Until its pictures exist, the page draws it live. A parent in the collection lends its own flower color; otherwise the two take the hoya's color turned a little each way round the color wheel. The card says Hybrid, and opened it lists each parent with its origin and who made the cross. Details has a Hybrid card: a switch, the two parents (a parent in the collection fills in its own origin), a color for each parent's flower (Auto follows the parent's own flower color, or the hoya's color turned round the wheel), colors picked in OKLCH (Lightness, Chroma, Hue sliders that open under each color), a live preview of the visual, (its glass is the same for every hybrid, taken from Patricia's: Tint 50%, Refraction 130, Depth 65, Dispersion 10%, Frost 40, Splay 50; the sliders for it are put away behind HYB_GLASS_EDIT), and who crossed it; the Origin field folds away while it's on. Patricia and Ruthie are set up this way.`],
-    ["Adding and deleting hoyas", `On Details, an Add Hoya button sits beside the tabs. It opens a new, empty hoya on Details (from the shared design), and Save, labeled Add Hoya, adds it with its details and design, then draws its pictures. A Delete card at the end of Details takes the open hoya off the site after a confirmation (Cancel has the focus); the builder moves to the next hoya and the toast offers Undo for 5 seconds. A deleted hoya's document is kept, marked removed, so it comes back whole.`],
-    ["Details tab", `The builder's first row has a fourth choice, Details, with a field for everything the hoya page shows: name, status, origin, temperature and humidity ranges, bloom description, blooming months and note, scent, leaves, light level and notes, care, water, soil and the source link. Edits wait for Save, like design changes (Save stays off, with a note, while a field marked in red needs fixing), and Undo puts back the saved info. Saved info is kept in the site's database and laid over the shipped list wherever the site opens; a renamed hoya keeps its design, pictures and photo, and its old address still opens it.`],
-    ["Name corrections", `Two hoya names were misspelled and are now corrected: Endauensis (named for Ulu Endau, Johor; it was Enduaensis) and Macgillivrayi (named for William MacGillivray; it was Macgilivrayii). Their pictures, photos and saved designs moved with them, and links to the old addresses still open the right page.`],
-    ["Leaf mesh check", `A pass over the 3D leaf after the outline, pillowing, vein and wave changes. The top and underside are now set off from the blade's middle surface along its own normal, so the leaf keeps its thickness through folds, swellings and curls and the faces never cross. A leaf's inside faces are no longer drawn, which stopped the underside flickering through the top along thin edges. The faces share one normal where they meet at the base and tip, so that seam shades as one edge. Each curl starts with no bend and tightens towards the edge, so there's no crease where it begins. Where an up curl meets a down one the edge turns over smoothly, with no spike. Curls never reach past most of the way to the midrib, so the halves always meet flat.`],
-    ["Drawing lock", `While a design's pictures are being drawn, the buttons that would leave the page or change the hoya (Go to Page, previous and next, the hoya list, Home, Tools and Language) dim and can't be pressed, so a drawing is never cut short.`],
-  ]},
-
-  {id: "how", nav: "How It Works", title: "How It Works", list: [
-    ["Files", `<code>template.html</code> is the source. <code>build.py</code> turns it into <code>index.html</code>, filling in the picture version and the traced icons. Beside it: <code>hoyas.json</code> (the plants), <code>i18n-pt.json</code> (Portuguese), <code>fonts/</code>, <code>photos/</code> (builder references) and <code>renders/</code> (prebaked pictures, as PNG and WebP).`],
-    ["Pages", `The address after <code>#</code> decides the page: nothing for home, a hoya's name for its page, <code>#build</code> or <code>#build-&lt;hoya&gt;</code> for the builder, <code>#design</code> for the design system and <code>#docs</code> for this page.`],
-    ["Designs", `A hoya's design is the shared defaults plus its own differences. The builder's saved designs live in the artifact's database (collection <code>flowers</code>), and one only counts if it was saved after the designs were written in.`],
-    ["Pictures", `A picture's file name includes the hoya and the kind (<code>three</code>, <code>front</code>, <code>flower</code>, <code>leaf</code>, <code>thumb</code>). A version number changes whenever the drawing changes, so browsers fetch the new pictures instead of keeping old ones. Pages start downloading their pictures before the site's code has even loaded.`],
-    ["Public build", `The deploy leaves out the design system, and usually the builder and its 3D engine, replacing live drawing with the prebaked pictures and baked shadows. A <code>--keep-builder</code> option keeps the builder, which then can't save because the public site has no database.`],
-  ]},
-
-  {id: "rules", nav: "House Rules", title: "House Rules", intro: "Decisions that apply to everything on the site.", list: [
-    ["Writing", `US English. No em dashes. Title case on buttons and components (Go to Page), sentence case elsewhere. No italics.`],
-    ["Motion", `Every property that changes animates, always with an easing, and works in Safari. Nothing jumps or snaps.`],
-    ["Icons", `SF Symbols only, Regular weight, one color. On a button with an icon and words, the icon side's padding equals the top and bottom padding.`],
-    ["Updates", `When a change touches one area, only that area updates in place; the page or panel isn't redrawn.`],
-    ["Pictures", `Never enlarged or upscaled. A bigger picture is drawn at a bigger size.`],
-    ["Publishing", `Changes go live on the collection site first. The public GitHub Pages copy is updated only when Leo asks.`],
-  ]},
-];
-function renderDocs(){
-  const nav = DOCS.map(s => `<button type="button" class="btn doc-jump" data-to="${s.id}">${s.nav}</button>`).join("");
-  const sec = s => `<div class="tile s12 ds-sec doc-sec" id="doc-${s.id}"><h2>${s.title}</h2>${s.intro ? `<p class="ds-intro">${s.intro}</p>` : ""}
-    ${s.body ? `<div class="doc-body">${s.body}</div>` : ""}
-    ${s.steps ? `<ol class="doc-steps">${s.steps.map(([t, d], i) => `<li><span class="doc-n">${String(i + 1).padStart(2, "0")}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join("")}</ol>` : ""}
-    ${s.versions ? `<ol class="doc-vers">${s.versions.map(([v, d, t, items]) => `<li><div class="doc-ver"><b>${v}</b><span>${d}</span></div><div><h3>${t}</h3><ul>${items.map(x => `<li>${x}</li>`).join("")}</ul></div></li>`).join("")}</ol>` : ""}
-    ${s.list ? `<dl class="doc-list">${s.list.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl>` : ""}</div>`;
-  return `<section class="bento ds docs" data-no-tr>
-    <div class="tile s12 ds-head">
-      <p class="label">Hoya Collection</p>
-      <h1>Documentation</h1>
-      <p class="ds-intro">How this site was made: the stages it went through, every published version, what changed most recently, how it fits together, and the rules it keeps.</p>
-      <nav class="doc-nav" aria-label="Sections">${nav}</nav>
-    </div>
-    ${DOCS.map(sec).join("")}
-  </section>`;
-}
-function bindDocs(){
-  /* the section buttons scroll to their section; the address stays #docs, since it decides the page */
-  view.querySelectorAll(".doc-jump").forEach(b => b.addEventListener("click", () => {
-    const t = document.getElementById("doc-" + b.dataset.to); if(!t) return;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({top: t.getBoundingClientRect().top + window.scrollY - 16, behavior: reduce ? "auto" : "smooth"});
-  }));
-}
 /* hoyas whose names were corrected: their old addresses still lead to them */
 const RENAMED = {"enduaensis": "endauensis", "macgilivrayii": "macgillivrayi"};
 function route(instant){
@@ -9175,11 +8941,10 @@ function route(instant){
   requestAnimationFrame(fitType); setTimeout(fitType, 300);   /* refit the big type once the page has drawn */
   const draw = () => {
     delete view.dataset.gate; gateRun++;   /* a page left before its pictures were ready doesn't hold the next one's */
-    if(id === "docs"){ B.plant = null; view.innerHTML = renderDocs(); bindDocs(); document.title = "Documentation · Hoya Collection"; }
-    else if(p){ B.plant = null; view.innerHTML = renderPlant(p); fitSoil(); fitLightArc(); mountBloom(p); mountLeaves(p); gatePictures(view); document.title = "Hoya " + p.name;
+    if(p){ B.plant = null; view.innerHTML = renderPlant(p); fitSoil(); fitLightArc(); mountBloom(p); mountLeaves(p); gatePictures(view); document.title = "Hoya " + p.name;
       idle().then(() => { const b = view.querySelector(".sr-back"), sc = scent(p); if(b && sc) scentPicture(b, p, sc, "translateY(-22.00%) scale(2.500)"); }); }   /* the open scent card's picture, drawn before it's needed */
     else { B.plant = null; CARDS.clear(); view.innerHTML = renderHome(); bindHome(); document.title = "Hoya Collection"; }
-    document.body.dataset.page = id === "docs" ? "docs" : (id === "build" || id.startsWith("build-")) ? "build" : p ? "plant" : "home";
+    document.body.dataset.page = (id === "build" || id.startsWith("build-")) ? "build" : p ? "plant" : "home";
     { const hl = document.getElementById("home-link"), home = document.body.dataset.page === "home"; hl.tabIndex = home ? -1 : 0; hl.toggleAttribute("aria-hidden", home); }
     /* on a hoya's page the Flower builder button opens that hoya's flower */
     hydrateUmbels();   /* after the new page is in place, so its umbels are found */
