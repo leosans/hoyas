@@ -138,6 +138,10 @@ if not KEEP_BUILDER:
 # 4b. the header's Tools menu: only the pages still published stay in it, and it goes when none is left
 if 'id="tools"' in h:
     left = [n for n, on in (("flower builder", KEEP_BUILDER), ("documentation", 'id="docs-link"' in h)) if on]
+    if not left and 'data-cards="poster"' in h:
+        # only the card layouts are left: no line above them
+        sub('`<div class="pop-sep" role="separator"></div>\n      <button', '`<button')
+    if 'data-cards="poster"' in h: left.append("card layout")   # Classic Cards / Poster Cards stay in the menu
     if left:
         label = " and ".join(left); label = label[0].upper() + label[1:]
         h, n = re.subn(r'aria-label="[^"]*" title="[^"]*"(?=><svg class="sf" data-icon="tools")', lambda _: f'aria-label="{label}" title="{label}"', h)

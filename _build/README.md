@@ -28,3 +28,12 @@ The site is built from the **Hoya Collection** artifact. The artifact keeps thre
 - writes the designs, the hoya records and the soil drawing into the page, and works out each hoya's colors only once.
 
 It stops with an error if the artifact's code no longer matches one of its cuts.
+
+## Patches for template.html
+
+`patches/` holds changes made straight in the artifact, as unified diffs against the artifact's `index.html` before
+the change, so Leo's other session can apply them to `template.html` (`patch -p1 < _build/patches/<name>.patch`).
+
+- `poster-cards.patch` (Dec 2): Tools > Classic Cards / Poster Cards. The poster layout puts the name in Panchang
+  (inlined as a data URL, since the artifact is at its 512-file limit), a big umbel, and a tinted pill with the origin
+  and status. The choice is kept in localStorage `hoya-cards`. `build.py` keeps the Tools menu for it.
