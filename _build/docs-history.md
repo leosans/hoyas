@@ -45,5 +45,5 @@ Added after Version 15:
       `On the public site the Tools menu stays, holding only the two card layouts.`]],
 
     ["Version 18", "Dec 2", "Favicon", [
-      `A favicon: the flower from the hybrid pictures in white, centered on its weight in a round black at 60%, so it reads on light and dark tabs. Phones get the same icon for the home screen.`,
+      `A favicon: the flower from the hybrid pictures in white, centered on its weight in a round black at 60%, so it reads on light and dark tabs. It comes as an SVG and a transparent PNG, and there's no separate home-screen icon, which Safari was showing on a light square.`,
       `All 87 hoyas' pictures were reused.`]],
