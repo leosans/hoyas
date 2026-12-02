@@ -54,7 +54,10 @@
   "bloomNote": "",
   "care": "Best grown hanging. If moisture is inconsistent the leaves can pit, yellow and drop. It is prone to root rot; if it happens, restart it from cuttings.",
   "createdAt": "2026-11-30T14:30:20.134Z",
-  "hum": null,
+  "hum": [
+   55,
+   90
+  ],
   "leaves": "Small lance-shaped leaves about 2-3 cm long, light green, waxy and slightly succulent.",
   "light": "Bright indirect light.",
   "lightLevel": "Bright indirect",
@@ -196,7 +199,10 @@
   "bloomNote": "",
   "care": "Very cold-sensitive; best kept warm or in a greenhouse. Fast-growing in warm months, it gets large and long-vined and needs space. Not for beginners.",
   "createdAt": "2026-11-30T17:47:09.619Z",
-  "hum": null,
+  "hum": [
+   70,
+   90
+  ],
   "hybrid": {
    "by": "Ed Gilding",
    "parents": [
@@ -338,7 +344,10 @@
   "bloomNote": "",
   "care": "Considered difficult, but very beautiful.",
   "createdAt": "2026-11-30T14:32:10.519Z",
-  "hum": null,
+  "hum": [
+   75,
+   90
+  ],
   "leaves": "Rounded green leaves with a white vein network that looks like a turtle shell, sometimes with silver flecks. Marks easily if sprayed.",
   "light": "Bright, filtered light. It recovered and bloomed under grow lights.",
   "lightLevel": "Bright indirect",
@@ -451,7 +460,10 @@
   "bloomNote": "Seems to need cool weather to set buds",
   "care": "An easy grower that dislikes warm conditions.",
   "createdAt": "2026-11-30T14:34:00.539Z",
-  "hum": null,
+  "hum": [
+   80,
+   90
+  ],
   "leaves": "Thin, lance-shaped green leaves, quite variable in shape and edge, that can sun-stress to orange-red.",
   "light": "Won't bloom under grow lights; it bloomed after time outdoors.",
   "lightLevel": "Bright indirect",
@@ -729,7 +741,10 @@
   "bloomNote": "",
   "care": "A very tough, easy, small non-twining shrub. Also known as H. cembra.",
   "createdAt": "2026-11-30T14:35:41.812Z",
-  "hum": null,
+  "hum": [
+   75,
+   90
+  ],
   "leaves": "Smaller leaves on a compact, non-twining shrub.",
   "light": "",
   "lightLevel": "Bright indirect",
@@ -865,7 +880,10 @@
   "bloomNote": "",
   "care": "Flat new stems that round out with age. Very hard to propagate.",
   "createdAt": "2026-11-30T14:36:17.151Z",
-  "hum": null,
+  "hum": [
+   75,
+   90
+  ],
   "leaves": "Long, thin and narrow light green leaves with no flecks, on stems that can grow flattened.",
   "light": "Partial shade.",
   "lightLevel": "Shade",
@@ -896,7 +914,10 @@
   "bloomNote": "",
   "care": "Keep conditions steady: moving it made buds drop.",
   "createdAt": "2026-11-30T14:36:40.885Z",
-  "hum": null,
+  "hum": [
+   60,
+   95
+  ],
   "leaves": "Flat, very narrow grass-like leaves about 4-6 cm long with a notched tip, growing in clusters.",
   "light": "Bright but cool. Bloomed under grow lights.",
   "lightLevel": "Bright",
@@ -987,7 +1008,10 @@
   "bloomNote": "",
   "care": "Vigorous in semi-hydro.",
   "createdAt": "2026-11-30T14:37:16.764Z",
-  "hum": null,
+  "hum": [
+   80,
+   90
+  ],
   "leaves": "Long, narrow, slightly succulent dark green leaves with pale veins and fine points. Blushes rosy in more light.",
   "light": "",
   "lightLevel": null,
@@ -1018,7 +1042,10 @@
   "bloomNote": "Weak bloomer, about 2 years to first flowers",
   "care": "Formerly sold as H. acuta.",
   "createdAt": "2026-11-30T14:37:45.836Z",
-  "hum": null,
+  "hum": [
+   55,
+   85
+  ],
   "leaves": "Thick, hard ovate leaves about 6-11 cm long, light green with paler veins and some silver flecks. Very variable between clones.",
   "light": "",
   "lightLevel": "Bright indirect",
