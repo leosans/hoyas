@@ -47,3 +47,9 @@ Added after Version 15:
     ["Version 18", "Dec 2", "Favicon", [
       `A favicon: the flower from the hybrid pictures in white, centered on its weight in a round black at 60%, so it reads on light and dark tabs. It comes as an SVG and a transparent PNG, and there's no separate home-screen icon, which Safari was showing on a light square.`,
       `All 87 hoyas' pictures were reused.`]],
+
+    ["Version 19", "Dec 2", "Collection title", [
+      `The collection's title is two layers: black (white in dark mode) at 60% on top, over a sharp copy of the letters blended into the day's gradient. With poster cards the top layer's frost is drawn from what really lies behind the letters, blurred.`,
+      `On the page's first load the title's letters ease from their thinnest weight to their full weight.`,
+      `A plant page's name takes black or white by its flower color's lightness, the same color as a home card's name when hovered.`,
+      `All 87 hoyas' pictures were reused.`]],

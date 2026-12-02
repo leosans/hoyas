@@ -241,7 +241,8 @@ span.sf{vertical-align:baseline; font-family:"SF Pro","SF Pro Text",system-ui,-a
 .hero h1{
   font-family:var(--display); font-weight:700; font-size:clamp(64px,14vw,200px);
   line-height:.88; letter-spacing:-.025em; margin:0; text-wrap:balance; overflow-wrap:normal; word-break:keep-all;
-  color:color-mix(in oklch, var(--day-tint, var(--tb)) calc(var(--tm) * .65), var(--tb)); transition:color var(--dur-color) var(--ease);   /* faintly tinted with one of the day's colors */
+  color:color-mix(in srgb, var(--tb) 60%, transparent); transition:color var(--dur-color) var(--ease);   /* black (white in the dark theme) at 60%, untinted; the copy behind it is the same color in full */
+  position:relative;
 }
 /* the collection box: a very soft mesh of five flower colors, a new set and arrangement every day (dayGradient) */
 .hero{display:flex; flex-direction:column; justify-content:space-between; gap:var(--space-4xl); min-height:340px;
@@ -258,6 +259,13 @@ span.sf{vertical-align:baseline; font-family:"SF Pro","SF Pro Text",system-ui,-a
 .hero::after{content:""; position:absolute; inset:0; border-radius:inherit; corner-shape:inherit; pointer-events:none;
   box-shadow:inset 0 0 0 1px rgb(var(--hero-line, 0 0 0) / var(--hero-line-a, .05)); mix-blend-mode:color-burn}
 :root[data-mode="dark"] .hero::after{--hero-line:255 255 255; --hero-line-a:.1; mix-blend-mode:soft-light}
+/* behind the collection's title, a copy of it (heroGlow) at full opacity: solid black, or white in the dark theme, sharp,
+   blended as overlay into the gradient */
+.h1-glow{position:absolute; inset:0; z-index:-1; pointer-events:none; user-select:none; color:var(--tb); -webkit-text-fill-color:currentColor; mix-blend-mode:overlay; opacity:1; transition:color var(--dur-color) var(--ease)}   /* black, or white in the dark theme, untinted */
+:root[data-cards] .hero h1 .h1-glow :is(*, .pt-lines){color:inherit; -webkit-text-fill-color:currentColor; background:none; -webkit-background-clip:border-box; background-clip:border-box; -webkit-backdrop-filter:none; backdrop-filter:none}   /* solid: the frost is only on the top layer */
+/* the top layer is plain black (white in the dark theme) at 60%, untinted; in the poster cards that sits over its frost */
+
+/* the top layer's frost (heroFrost): what lies behind the letters, the gradient with the overlay copy blended in, blurred */
 
 .hero-foot{display:flex; justify-content:space-between; align-items:flex-end; gap:var(--space-3xl); flex-wrap:wrap}
 .hero-foot p{margin:0}
@@ -467,8 +475,13 @@ textarea.txt{resize:vertical; min-height:88px}
 .nu-ovl{mix-blend-mode:overlay}
 .hero h1, .name-tile h1{opacity:0; transition:opacity var(--dur-fade) var(--ease-out)}   /* shown once its font has loaded and it fits (fitType) */
 .hero h1.fit, .name-tile h1.fit{opacity:1}
+/* on the page's first load the collection's title eases from its thinnest weight to its own (fitType), in both card
+   layouts: lighter letters are narrower, so the title never outgrows its fitted width */
+@keyframes title-weight{from{font-weight:200}}
+.hero h1.weigh-in{animation:title-weight 1.6s var(--ease-in-out) both}
+@media (prefers-reduced-motion: reduce){ .hero h1.weigh-in{animation:none} }
 .name-tile h1{
-  color:color-mix(in oklch, var(--hue) var(--name-tm, var(--tm)), var(--name-tb, var(--tb))); transition:opacity var(--dur-fade) var(--ease-out), color var(--dur-color) var(--ease);   /* the same tint as the names on the home page's cards: on a light card as they are in the light theme, on a dark card as in the dark theme (nameColors) */
+  color:var(--name-ink, var(--on)); transition:opacity var(--dur-fade) var(--ease-out), color var(--dur-color) var(--ease);   /* the same color as a home card's name when hovered: black or white by the flower color's lightness (nameColors) */
   font-family:var(--display); font-weight:700; font-size:clamp(64px,12vw,168px);
   line-height:.85; letter-spacing:-.015em; margin:0; overflow-wrap:normal; word-break:keep-all; text-wrap:balance;
 }
@@ -576,12 +589,12 @@ textarea.txt{resize:vertical; min-height:88px}
 :root[data-cards="poster"] .bloom-tile:not(.leaf-tile):not(:has(.has-umbel)) h2{z-index:2}
 /* the collection's title takes no tint of the day's color: its frosted fill is the title color alone */
 :root[data-cards="poster"] .hero h1{color:var(--tb)}
-:root[data-mode="dark"][data-cards="poster"] .hero h1 .pt-lines{--glass:color-mix(in oklch, currentColor 66%, transparent)}   /* and less of the dark box comes through */
+:root[data-mode="dark"][data-cards="poster"] .hero h1 .pt-lines{--glass:color-mix(in oklch, currentColor 60%, transparent)}   /* and less of the dark box comes through */
 /* frosted letters: the fill is that color at part strength over the box's gradient seen through a strong blur
    (--day-bg-soft, made by meshHero), lined up with the box behind (posterTitles sets where the box is); the letters let the colors through */
-:root[data-cards="poster"] .hero h1 .pt-lines{--glass:color-mix(in oklch, currentColor 58%, transparent);
+:root[data-cards="poster"] .hero h1 .pt-lines{--glass:color-mix(in oklch, currentColor 60%, transparent);   /* the top layer: black (white in the dark theme) at 60% over its frost */
   -webkit-text-fill-color:transparent;
-  background:linear-gradient(var(--glass), var(--glass)), var(--day-bg-soft, var(--day-bg, none)), linear-gradient(var(--tile), var(--tile));
+  background:linear-gradient(var(--glass), var(--glass)), var(--title-frost, var(--day-bg-soft, var(--day-bg, none))), linear-gradient(var(--tile), var(--tile));   /* --title-frost: heroFrost */
   background-size:var(--bgw, 100%) var(--bgh, 100%); background-position:var(--bgx, 0) var(--bgy, 0); background-repeat:no-repeat;
   -webkit-background-clip:text; background-clip:text}
 /* the umbel in the Bloom card and the flower beside it (posterSwap) */
@@ -5932,7 +5945,7 @@ function meshHero(){
     for(const c of [steps[1], steps[0]]){ const g = c.getContext("2d"); g.clearRect(0, 0, c.width, c.height); g.imageSmoothingQuality = "high"; g.drawImage(src, 0, 0, c.width, c.height); src = c; }
     const soft = document.createElement("canvas"); soft.width = W; soft.height = H; const sg = soft.getContext("2d"); sg.imageSmoothingQuality = "high"; sg.drawImage(src, 0, 0, W, H);
     soft.toBlob(bl => { if(!bl || !hero.isConnected) return; const url = URL.createObjectURL(bl), old = meshSoftURL; meshSoftURL = url;
-      hero.style.setProperty("--day-bg-soft", `url("${url}")`);
+      hero.style.setProperty("--day-bg-soft", `url("${url}")`); heroFrost();
       if(old) setTimeout(() => URL.revokeObjectURL(old), 1000); });
   }, layer.classList.contains("on") ? 160 : 0);
 }
@@ -6208,7 +6221,7 @@ function accentForName(col){
    whichever reads better on it */
 function nameColors(p, col){
   const on = ["#16171A", "#F7F6F2"].sort((a, b) => contrast(b, col) - contrast(a, col))[0];
-  return {bg: col, on, tm: on === "#16171A" ? "46%" : "18%", tb: on === "#16171A" ? "#000000" : "#FFFFFF"};
+  return {bg: col, on, ink: lum(col) > .4 ? "#000000" : "#FFFFFF"};   /* ink: as the home cards' --on */
 }
 /* the light box's arc: 120º of a circle, the sky from just before sunrise (left) through noon (top) to just after sunset
    (right). The hours of light a Hoya wants are lit along it, with a soft bloom that is stronger where the sky is brighter.
@@ -6314,7 +6327,7 @@ function renderPlant(p){
   }
   return `
   <section class="bento" style="--acc:${acc}; --on:${on}; --acc-soft:${soft}; --acc-meter:${meter}; --meter-on:${col ? ["#16171A", "#F7F6F2"].sort((x, y) => contrast(y, meter) - contrast(x, meter))[0] : "var(--ink)"}">
-    ${(() => { const n = col ? nameColors(p, col) : null; return `<div class="tile s12 name-tile"${n ? ` style="--name-bg:${n.bg}; --on:${n.on}; --name-tm:${n.tm}; --name-tb:${n.tb}"` : ""}>`; })()}
+    ${(() => { const n = col ? nameColors(p, col) : null; return `<div class="tile s12 name-tile"${n ? ` style="--name-bg:${n.bg}; --on:${n.on}; --name-ink:${n.ink}"` : ""}>`; })()}
       <div class="name-umbel" style="--hx:${specOf(p).heroX || 0}; --hy:${specOf(p).heroY || 0}">${umbel(p, "three")}</div>
       <p class="label">No. ${String(i+1).padStart(2,"0")} of ${DATA.length} · Hoya</p>${statusIcon(p, true)}
       ${nameHead(p)}
@@ -8405,7 +8418,7 @@ let heroTimer = 0;
 function drawHero(sp){
   const tile = document.getElementById("b-hero"), u = document.getElementById("b-hero-u"); if(!tile || !u) return;
   u.style.setProperty("--hx", sp.heroX || 0); u.style.setProperty("--hy", sp.heroY || 0);
-  const n = nameColors(B.plant, sp.accent); tile.style.setProperty("--name-bg", n.bg); tile.style.setProperty("--on", n.on); tile.style.setProperty("--name-tm", n.tm); tile.style.setProperty("--name-tb", n.tb);
+  const n = nameColors(B.plant, sp.accent); tile.style.setProperty("--name-bg", n.bg); tile.style.setProperty("--on", n.on); tile.style.setProperty("--name-ink", n.ink);
   clearTimeout(heroTimer);
   heroTimer = setTimeout(() => {
     if(!document.body.contains(u)) return;
@@ -9541,9 +9554,50 @@ function fitLeafPic(){
   const left = (W - (bx1 - bx0)*size)/2 - bx0*size, y = top + (H - (by1 - by0)*size)/2 - by0*size;
   Object.assign(img.style, {inset: "auto", left: left + "px", top: y + "px", width: size + "px", height: size + "px"});
 }
+/* the copy behind the title: the title's own letters, kept in step whenever the title is set again */
+function heroGlow(){
+  const h = document.querySelector(".hero h1"); if(!h) return;
+  let g = h.querySelector(":scope > .h1-glow");
+  const src = [...h.childNodes].filter(n => n !== g && !(n.classList && n.classList.contains("h1-frost"))).map(n => n.outerHTML ?? n.textContent.replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"})[c])).join("");
+  if(!g){ g = document.createElement("span"); g.className = "h1-glow"; g.setAttribute("aria-hidden", "true"); h.append(g); }
+  if(g.dataset.src !== src){ g.innerHTML = src; g.dataset.src = src; g.querySelectorAll(".vh").forEach(v => v.remove()); g.querySelectorAll("[id]").forEach(v => v.removeAttribute("id")); }
+}
+/* the top layer's frost: the card's gradient with the overlay copy blended in where the letters are (black, or white in
+   the dark theme, as overlay does it), then blurred, so the frosted letters show a blur of what really lies behind them */
+let frostImg = null, frostURL = "";
+function heroFrost(){
+  const hero = document.querySelector(".hero"), h = hero && hero.querySelector("h1"), lines = h && h.querySelector(":scope > .pt-box .pt-lines");
+  if(!lines || document.documentElement.dataset.cards !== "poster") return;
+  const bg = (getComputedStyle(hero).getPropertyValue("--day-bg").match(/url\("?(.*?)"?\)$/) || [])[1]; if(!bg) return;
+  const R = hero.getBoundingClientRect(), spans = [...lines.querySelectorAll(".pn-line > span")]; if(!R.width || !spans.length) return;
+  const dark = document.documentElement.dataset.mode === "dark", cs = getComputedStyle(lines), font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  const pos = spans.map(s => { const r = s.getBoundingClientRect(); return [s.textContent, r.left - R.left, r.top - R.top, r.height]; });
+  const key = [bg, dark, font, R.width, R.height, ...pos.map(q => q.join(","))].join("|");
+  if(h.dataset.frostKey === key) return;
+  const draw = () => {
+    const W = Math.round(R.width), H = Math.round(R.height), c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
+    g.fillStyle = getComputedStyle(hero).backgroundColor; g.fillRect(0, 0, W, H); g.drawImage(frostImg, 0, 0, W, H);
+    const mc = document.createElement("canvas"); mc.width = W; mc.height = H; const mg = mc.getContext("2d"); mg.font = font; mg.fillStyle = "#000";
+    const m = mg.measureText("H"), A = m.fontBoundingBoxAscent ?? m.actualBoundingBoxAscent, D = m.fontBoundingBoxDescent ?? m.actualBoundingBoxDescent;
+    pos.forEach(([ch, x, y, hh]) => mg.fillText(ch, x, y + (hh - (A + D))/2 + A));
+    const img = g.getImageData(0, 0, W, H), P = img.data, M = mg.getImageData(0, 0, W, H).data;
+    for(let i = 0; i < P.length; i += 4){ const a = M[i + 3]/255; if(!a) continue;
+      for(let k = 0; k < 3; k++){ const b = P[i + k]/255, o = dark ? (b <= .5 ? 2*b : 1) : (b <= .5 ? 0 : 2*b - 1); P[i + k] = (b + (o - b)*a)*255; } }
+    g.putImageData(img, 0, 0);
+    /* blurred by shrinking in steps to 1/16 and growing back in steps */
+    let src = c; const sizes = [2, 4, 8, 16].map(k => [Math.max(2, Math.round(W/k)), Math.max(2, Math.round(H/k))]);
+    for(const [w, hh] of sizes){ const s2 = document.createElement("canvas"); s2.width = w; s2.height = hh; const sg = s2.getContext("2d"); sg.imageSmoothingQuality = "high"; sg.drawImage(src, 0, 0, w, hh); src = s2; }
+    for(const [w, hh] of [...sizes.slice(0, -1).reverse(), [W, H]]){ const s2 = document.createElement("canvas"); s2.width = w; s2.height = hh; const sg = s2.getContext("2d"); sg.imageSmoothingQuality = "high"; sg.drawImage(src, 0, 0, w, hh); src = s2; }
+    src.toBlob(bl => { if(!bl) return; const u = URL.createObjectURL(bl), old = frostURL; frostURL = u; h.style.setProperty("--title-frost", `url("${u}")`); h.dataset.frostKey = key;
+      if(old) setTimeout(() => URL.revokeObjectURL(old), 1000); });
+  };
+  if(frostImg && frostImg.dataset.src === bg && frostImg.complete) draw();
+  else { frostImg = new Image(); frostImg.dataset.src = bg; frostImg.onload = draw; frostImg.src = bg; }
+}
+new MutationObserver(() => requestAnimationFrame(heroFrost)).observe(document.documentElement, {attributes:true, attributeFilter:["data-mode", "data-cards"]});   /* the copy turns white or black with the theme */
 let displayReady = false;
 function fitType(){
-  meshHero(); posterFit(); posterTitles(); posterSwap(); matchBloomLeaf();
+  meshHero(); posterFit(); posterTitles(); posterSwap(); matchBloomLeaf(); requestAnimationFrame(() => { heroGlow(); heroFrost(); });
   document.querySelectorAll(".hero h1, .name-tile h1, .tile-link h3, .pager .nm").forEach(el => {
     if(document.documentElement.dataset.cards === "poster" && el.matches(PT_FILL)) return;   /* sized as a poster title instead */
     el.style.fontSize = "";
@@ -9551,7 +9605,10 @@ function fitType(){
     let size = parseFloat(getComputedStyle(el).fontSize), guard = 0;
     while(el.scrollWidth > el.clientWidth + 1 && size > 14 && guard++ < 60){ size -= 2; el.style.fontSize = size + "px"; }
   });
-  if(displayReady) document.querySelectorAll(".hero h1:not(.fit), .name-tile h1:not(.fit)").forEach(el => el.classList.add("fit"));
+  if(displayReady) document.querySelectorAll(".hero h1:not(.fit), .name-tile h1:not(.fit)").forEach(el => {
+    /* the first time the page shows the collection's title, its letters grow from thin to their full weight */
+    if(el.matches(".hero h1") && !fitType.weighed){ fitType.weighed = true; el.classList.add("weigh-in"); el.addEventListener("animationend", () => el.classList.remove("weigh-in"), {once: true}); }
+    el.classList.add("fit"); });
 }
 Promise.race([
   document.fonts && document.fonts.load ? document.fonts.load('700 100px "Clash Grotesk"').catch(() => {}) : Promise.resolve(),
