@@ -35,3 +35,11 @@ Added after Version 15:
       `Motion respects the reduced-motion setting, and every animation takes its easing from the same shared curves.`,
       `Praetorii's design updated (denser hairs, a new angle behind the name): its four pictures and name shadow redrawn. Imbricata Maxima's accent color changed; its pictures stayed the same. The other 85 hoyas' pictures were reused.`]],
 ```
+
+    ["Version 17", "Dec 2", "Poster Cards", [
+      `A second card layout, chosen in Tools: <b>Classic Cards</b> or <b>Poster Cards</b>, kept in the browser and crossfaded when it changes. Poster cards are square, with the name in Panchang (the last word in bold at one size for every hoya, letters spread to fill the line), a big umbel between the two names, and a tinted pill with the origin and status, concentric with the card's corners.`,
+      `With poster cards, Panchang becomes the display face across the site: the collection's title is set in frosted letters over the day's gradient, plant titles run the full width, and the Bloom and Leaves titles sit along the foot of their cards behind the pictures.`,
+      `The day's gradient eases in once drawn, and the hero's grain is lighter.`,
+      `Humidity ranges added for Bella, Cv Ruthie, Elliptica, Ischnopus, Odorata, Platycaulis, Retusa, Soligamiana and Verticillata.`,
+      `Bella's and Cinnamomifolia's designs saved: Cinnamomifolia's picture behind the name and its name shadow redrawn; Bella's pictures came out the same. The other 85 hoyas' pictures were reused.`,
+      `On the public site the Tools menu stays, holding only the two card layouts.`]],
