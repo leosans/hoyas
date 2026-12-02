@@ -37,3 +37,5 @@ the change, so Leo's other session can apply them to `template.html` (`patch -p1
 - `poster-cards.patch` (Dec 2): Tools > Classic Cards / Poster Cards. The poster layout puts the name in Panchang
   (inlined as a data URL, since the artifact is at its 512-file limit), a big umbel, and a tinted pill with the origin
   and status. The choice is kept in localStorage `hoya-cards`. `build.py` keeps the Tools menu for it.
+- `favicon.patch` (Dec 2): the favicon and home-screen icon in the page's head (the hybrid pictures' flower in white
+  on a round 60% black), as data URLs, plus the Version 18 entry in the documentation.

@@ -43,3 +43,7 @@ Added after Version 15:
       `Humidity ranges added for Bella, Cv Ruthie, Elliptica, Ischnopus, Odorata, Platycaulis, Retusa, Soligamiana and Verticillata.`,
       `Bella's and Cinnamomifolia's designs saved: Cinnamomifolia's picture behind the name and its name shadow redrawn; Bella's pictures came out the same. The other 85 hoyas' pictures were reused.`,
       `On the public site the Tools menu stays, holding only the two card layouts.`]],
+
+    ["Version 18", "Dec 2", "Favicon", [
+      `A favicon: the flower from the hybrid pictures in white, centered on its weight in a round black at 60%, so it reads on light and dark tabs. Phones get the same icon for the home screen.`,
+      `All 87 hoyas' pictures were reused.`]],
