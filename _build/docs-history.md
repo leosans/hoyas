@@ -73,3 +73,7 @@ Added after Version 15:
       `Where WebGL isn't available it falls back to plain glass: a 2px blur with more vivid color, a 20% tint and a bright rim. Chrome also bends the background through an SVG lens; Safari gets the same glass without the bend.`,
       `The back link no longer pins in the flower builder.`,
       `All 87 hoyas' pictures were reused.`]],
+
+    ["Version 23", "Dec 3", "Back link", [
+      `The liquid glass on the back link is taken out again: the link is back to its usual look. It still pins 4px from the top, and still not in the flower builder.`,
+      `All 87 hoyas' pictures were reused.`]],
