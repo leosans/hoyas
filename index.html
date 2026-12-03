@@ -113,14 +113,14 @@ a{color:inherit}
 .wrap{max-width:1240px; margin:0 auto; padding:16px clamp(16px,3vw,28px) 48px}
 
 /* top bar */
-.bar{display:flex; align-items:center; justify-content:space-between; gap:var(--space-lg); margin-bottom:var(--gap); padding:4px 4px 0}   /* the controls sit 4px in from the page's margins */
+.bar{display:flex; align-items:center; justify-content:space-between; gap:var(--space-lg); margin-bottom:var(--gap); padding:0 4px}   /* the controls sit 4px in from the page's side margins */
 .brand{flex:none}   /* the back link to the collection, styled as the header buttons */
 body[data-page="home"] .brand{opacity:0; pointer-events:none}
 /* the language, pages and theme buttons stay on every page, the builder included */   /* the home page already has the title in its big box; the link keeps its place so the buttons stay put */
 .dot{width:8px; height:8px; border-radius:50%; background:var(--signal); transition:background-color var(--dur-color) var(--ease)}
 .bar-actions{display:flex; gap:var(--space-sm); align-items:center; margin-left:auto}
-/* the link home stays at hand: when the page scrolls it up to the top inset (as far from the top as it sits from the
-   left edge), it stays there (heroBack), so it moves on without a jump */
+/* the link home stays at hand: it sits where it always has, and when the page scrolls it up to 4px from the top it
+   stays there (heroBack), so it moves on without a jump */
 .brand.stuck{position:fixed; z-index:40; top:var(--stick-top, 16px); left:var(--stick-left, 16px)}
 /* the theme button: the design system's icon button (.btn.icon) showing the mode it switches to, the moon in light mode and the sun in dark mode; the two crossfade in place,
    each growing from a quarter of its size out of a slight blur */
@@ -9666,8 +9666,8 @@ document.addEventListener("input", e => { if(e.target.matches && e.target.matche
 function heroBack(){
   const a = document.getElementById("home-link"), bar = a && a.parentElement; if(!a) return;
   const cs = getComputedStyle(bar), r = bar.getBoundingClientRect(), left = r.left + (parseFloat(cs.paddingLeft) || 0);
-  const stick = r.top + (parseFloat(cs.paddingTop) || 0) < left && document.body.dataset.page !== "home";
-  a.style.setProperty("--stick-left", left + "px"); a.style.setProperty("--stick-top", left + "px");
+  const stick = r.top + (parseFloat(cs.paddingTop) || 0) < 4 && document.body.dataset.page !== "home";
+  a.style.setProperty("--stick-left", left + "px"); a.style.setProperty("--stick-top", "4px");
   a.classList.toggle("stuck", stick);
 }
 addEventListener("scroll", () => requestAnimationFrame(heroBack), {passive: true}); addEventListener("resize", () => requestAnimationFrame(heroBack));

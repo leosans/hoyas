@@ -113,14 +113,14 @@ a{color:inherit}
 .wrap{max-width:1240px; margin:0 auto; padding:16px clamp(16px,3vw,28px) 48px}
 
 /* top bar */
-.bar{display:flex; align-items:center; justify-content:space-between; gap:var(--space-lg); margin-bottom:var(--gap); padding:4px 4px 0}   /* the controls sit 4px in from the page's margins */
+.bar{display:flex; align-items:center; justify-content:space-between; gap:var(--space-lg); margin-bottom:var(--gap); padding:0 4px}   /* the controls sit 4px in from the page's side margins */
 .brand{flex:none}   /* the back link to the collection, styled as the header buttons */
 body[data-page="home"] .brand{opacity:0; pointer-events:none}
 /* the language, pages and theme buttons stay on every page, the builder included */   /* the home page already has the title in its big box; the link keeps its place so the buttons stay put */
 .dot{width:8px; height:8px; border-radius:50%; background:var(--signal); transition:background-color var(--dur-color) var(--ease)}
 .bar-actions{display:flex; gap:var(--space-sm); align-items:center; margin-left:auto}
-/* the link home stays at hand: when the page scrolls it up to the top inset (as far from the top as it sits from the
-   left edge), it stays there (heroBack), so it moves on without a jump */
+/* the link home stays at hand: it sits where it always has, and when the page scrolls it up to 4px from the top it
+   stays there (heroBack), so it moves on without a jump */
 .brand.stuck{position:fixed; z-index:40; top:var(--stick-top, 16px); left:var(--stick-left, 16px)}
 /* the theme button: the design system's icon button (.btn.icon) showing the mode it switches to, the moon in light mode and the sun in dark mode; the two crossfade in place,
    each growing from a quarter of its size out of a slight blur */
@@ -12393,6 +12393,14 @@ const DOCS = [
       `On the page's first load the title's letters ease from their thinnest weight to their full weight.`,
       `A plant page's name takes black or white by its flower color's lightness, the same color as a home card's name when hovered.`,
       `All 87 hoyas' pictures were reused.`]],
+    ["Version 20", "Dec 3", "Drifting gradient", [
+      `The day's gradient drifts: each color moves on to its neighbor every 6 seconds, looping through the whole card at a steady pace (still with reduced motion). Two of the day's colors show at full strength, and in the light theme every color is kept light so the dark title stays easy to read.`,
+      `With poster cards the title's frost is a live, blurred copy of the gradient seen through the letters, so it drifts with the colors and grows with the title's weight on first load.`,
+      `A new line under the title: "Hoyas have become a bit of an obsession for me. This is where I keep all of mine, and everything I keep learning from them along the way." It's white over the gradient in dark mode.`,
+      `On a plant page, the link back home stays pinned at the top corner once the page scrolls up to it. The controls sit 4px in from the page's margins.`,
+      `In the dark theme the home cards' names are near white with a touch of the flower's hue.`,
+      `Dividers are 1px pills in the text color at 60%.`,
+      `Affinis' design saved: its picture behind the name and its name shadow redrawn. The other 86 hoyas' pictures were reused.`]],
   ]},
 
   {id: "recent", nav: "Recent Work", title: "Recent Work", intro: "The latest round of changes, newest last.", list: [
@@ -12687,8 +12695,8 @@ document.addEventListener("input", e => { if(e.target.matches && e.target.matche
 function heroBack(){
   const a = document.getElementById("home-link"), bar = a && a.parentElement; if(!a) return;
   const cs = getComputedStyle(bar), r = bar.getBoundingClientRect(), left = r.left + (parseFloat(cs.paddingLeft) || 0);
-  const stick = r.top + (parseFloat(cs.paddingTop) || 0) < left && document.body.dataset.page !== "home";
-  a.style.setProperty("--stick-left", left + "px"); a.style.setProperty("--stick-top", left + "px");
+  const stick = r.top + (parseFloat(cs.paddingTop) || 0) < 4 && document.body.dataset.page !== "home";
+  a.style.setProperty("--stick-left", left + "px"); a.style.setProperty("--stick-top", "4px");
   a.classList.toggle("stuck", stick);
 }
 addEventListener("scroll", () => requestAnimationFrame(heroBack), {passive: true}); addEventListener("resize", () => requestAnimationFrame(heroBack));

@@ -62,3 +62,8 @@ Added after Version 15:
       `In the dark theme the home cards' names are near white with a touch of the flower's hue.`,
       `Dividers are 1px pills in the text color at 60%.`,
       `Affinis' design saved: its picture behind the name and its name shadow redrawn. The other 86 hoyas' pictures were reused.`]],
+
+    ["Version 21", "Dec 3", "Back link", [
+      `The controls sit 4px in from the page's side margins only, no longer from the top.`,
+      `On a plant page the link back home stays where it is until the page scrolls it up to 4px from the top, and stays pinned there.`,
+      `All 87 hoyas' pictures were reused.`]],
