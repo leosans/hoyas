@@ -48,7 +48,7 @@
                         --icon-size (14px), with the line height of the text beside it (--icon-lh); only status icons use --icon-status
    3. Patterns and pages follow: home, plant page, builder, design system page. */
 :root{
-  --bg:#F0F0F0; --tile:#FFFFFF; --ink:#000000; --muted:#6B6B6B; --line:#D6D6D6; --signal:#F2541B;
+  --bg:#F0F0F0; --tile:#FFFFFF; --ink:#000000; --muted:#6B6B6B; --line:#D6D6D6; --divider:rgb(0 0 0 / .6); --signal:#F2541B;
   --sunk:#F3F3F3; --husk:#2F2A27;
   --display:"Clash Grotesk","Helvetica Neue",Arial,sans-serif;
   --body:"Inter Variable","Helvetica Neue",Arial,sans-serif;
@@ -97,7 +97,7 @@
 }
 
 :root[data-mode="dark"]{
-  --bg:#000000; --tile:#121212; --ink:#FFFFFF; --muted:#8F8F8F; --line:#2B2B2B; --signal:#FF6630; --sunk:#1C1C1C; --husk:#5E5852;
+  --bg:#000000; --tile:#121212; --ink:#FFFFFF; --muted:#8F8F8F; --line:#2B2B2B; --divider:rgb(255 255 255 / .6); --signal:#FF6630; --sunk:#1C1C1C; --husk:#5E5852;
   --tb:#FFFFFF; --tm:18%; --ring-ctl:rgb(255 255 255 / .07); --ring-ctl-hover:rgb(255 255 255 / .2);
   color-scheme:dark;
 }
@@ -113,12 +113,15 @@ a{color:inherit}
 .wrap{max-width:1240px; margin:0 auto; padding:16px clamp(16px,3vw,28px) 48px}
 
 /* top bar */
-.bar{display:flex; align-items:center; justify-content:space-between; gap:var(--space-lg); margin-bottom:var(--gap)}
+.bar{display:flex; align-items:center; justify-content:space-between; gap:var(--space-lg); margin-bottom:var(--gap); padding:4px 4px 0}   /* the controls sit 4px in from the page's margins */
 .brand{flex:none}   /* the back link to the collection, styled as the header buttons */
 body[data-page="home"] .brand{opacity:0; pointer-events:none}
 /* the language, pages and theme buttons stay on every page, the builder included */   /* the home page already has the title in its big box; the link keeps its place so the buttons stay put */
 .dot{width:8px; height:8px; border-radius:50%; background:var(--signal); transition:background-color var(--dur-color) var(--ease)}
-.bar-actions{display:flex; gap:var(--space-sm); align-items:center}
+.bar-actions{display:flex; gap:var(--space-sm); align-items:center; margin-left:auto}
+/* the link home stays at hand: when the page scrolls it up to the top inset (as far from the top as it sits from the
+   left edge), it stays there (heroBack), so it moves on without a jump */
+.brand.stuck{position:fixed; z-index:40; top:var(--stick-top, 16px); left:var(--stick-left, 16px)}
 /* the theme button: the design system's icon button (.btn.icon) showing the mode it switches to, the moon in light mode and the sun in dark mode; the two crossfade in place,
    each growing from a quarter of its size out of a slight blur */
 .btn.theme-sw{display:grid; place-items:center}   /* the icon button (.btn.icon), with its two icons stacked in one cell */
@@ -251,6 +254,12 @@ span.sf{vertical-align:baseline; font-family:"SF Pro","SF Pro Text",system-ui,-a
 .hero-mesh{position:absolute; inset:0; z-index:-2; border-radius:inherit; corner-shape:inherit; pointer-events:none;
   background:var(--day-bg, none) center / 100% 100% no-repeat; opacity:0; transition:opacity var(--dur-fade) var(--ease-out)}
 .hero-mesh.on{opacity:1}
+.hero-frost{position:absolute; inset:0; z-index:-1; pointer-events:none; display:none; isolation:isolate; border-radius:inherit;
+  -webkit-mask-image:var(--frost-mask); mask-image:var(--frost-mask); -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat}
+:root[data-cards="poster"] .hero-frost.on{display:block}
+.hero-frost canvas{position:absolute; inset:-16px; width:calc(100% + 32px); height:calc(100% + 32px); filter:blur(12px); -webkit-filter:blur(12px)}   /* drawn past the card's edges, so the blur doesn't fade there */
+.hero-frost i{position:absolute; inset:0; background:var(--tb); mix-blend-mode:overlay}   /* as the overlay copy: black, or white in the dark theme */
+.hero-mesh.live{background:none; overflow:hidden}   /* the drifting colors are drawn on their own canvas (meshDrift), clipped to the card's own corners */
 /* a fine multicolored grain over the gradient: each channel of the noise varies on its own. Blended as overlay it
    shows in the colors and all but vanishes where the box is near white */
 .hero::before{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; mix-blend-mode:overlay; opacity:.08;
@@ -270,7 +279,7 @@ span.sf{vertical-align:baseline; font-family:"SF Pro","SF Pro Text",system-ui,-a
 .hero-foot{display:flex; justify-content:space-between; align-items:flex-end; gap:var(--space-3xl); flex-wrap:wrap}
 .hero-foot p{margin:0}
 .hero p{margin:18px 0 0; color:color-mix(in oklch, var(--muted) 55%, var(--ink)); max-width:46ch; transition:color var(--dur-color) var(--ease)}
-:root[data-mode="dark"] .hero p{color:color-mix(in oklch, var(--muted) 45%, #FFFFFF)}   /* darker (lighter in dark mode) than other secondary text, so it holds up over the gradient */
+:root[data-mode="dark"] .hero p{color:#FFFFFF}   /* white in dark mode, so it holds up over the gradient */
 
 
 
@@ -427,7 +436,7 @@ textarea.txt{resize:vertical; min-height:88px}
   :root[data-cards="poster"] .tile-link:hover > .meta{background:color-mix(in oklch, #FFFFFF 30%, transparent); color:var(--on, var(--tile))}   /* always lighter than the card it sits on */
   :root[data-cards="poster"] .tile-link:hover > .meta :is(.origin-mini, .pill.status){color:inherit}
 }
-.pop-list > .pop-sep{height:1px; margin:4px 6px; background:var(--line)}   /* between the Tools pages and the card layouts */
+.pop-list > .pop-sep{height:1px; margin:4px 6px; border-radius:1px; background:var(--divider); transition:background-color var(--dur-color) var(--ease)}   /* between the Tools pages and the card layouts */
 .origin-mini{min-width:0; font-size:var(--fs-sm); color:var(--muted); line-height:1.35; transition:color var(--dur-color) var(--ease)}
 .pill{font-family:var(--mono); font-size:var(--fs-2xs); letter-spacing:.06em; text-transform:uppercase; --rx:calc(.5lh + 6px); padding:5px calc(9px + var(--edge-t)); border-radius:var(--r-pill); white-space:nowrap; border:1px solid currentColor; transition:color var(--dur-color) var(--ease), background-color var(--dur-color) var(--ease)}
 .pill.alive{color:var(--ink)}
@@ -591,7 +600,7 @@ textarea.txt{resize:vertical; min-height:88px}
    (--day-bg-soft, made by meshHero), lined up with the box behind (posterTitles sets where the box is); the letters let the colors through */
 :root[data-cards="poster"] .hero h1 .pt-lines{--glass:color-mix(in oklch, currentColor 60%, transparent);   /* the top layer: black (white in the dark theme) at 60% over its frost */
   -webkit-text-fill-color:transparent;
-  background:linear-gradient(var(--glass), var(--glass)), var(--title-frost, var(--day-bg-soft, var(--day-bg, none))), linear-gradient(var(--tile), var(--tile));   /* --title-frost: heroFrost */
+  background:linear-gradient(var(--glass), var(--glass));   /* over the frost below it (.hero-frost) */
   background-size:var(--bgw, 100%) var(--bgh, 100%); background-position:var(--bgx, 0) var(--bgy, 0); background-repeat:no-repeat;
   -webkit-background-clip:text; background-clip:text}
 /* the umbel in the Bloom card and the flower beside it (posterSwap) */
@@ -931,9 +940,7 @@ img.bloom-canvas{object-fit:contain}
 .jog{--p:50%}
 /* a nudge slider fills from its middle, where it rests, out to the thumb */
 .ctl input.jog[type=range]{transition:none}
-.ctl input.jog[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg, var(--trk) min(50%, var(--p)), var(--ink) min(50%, var(--p)) max(50%, var(--p)), var(--trk) max(50%, var(--p)))}
-.ctl input.jog[type=range]::-moz-range-track{background:linear-gradient(90deg, var(--trk) min(50%, var(--p)), var(--ink) min(50%, var(--p)) max(50%, var(--p)), var(--trk) max(50%, var(--p)))}
-.ctl input.jog[type=range]::-moz-range-progress{background:transparent}
+
 .axes{position:absolute; left:16px; bottom:16px; width:52px; height:52px; opacity:.75; transition:opacity var(--dur-move) var(--ease); overflow:visible; pointer-events:none; z-index:2}
 .axes-ring{display:none}
 .axes[data-on]{opacity:1}
@@ -1020,21 +1027,27 @@ input[type=range]{width:100%; margin:8px 0 0; accent-color:var(--ink); height:22
 .ctl-row .seg{align-self:center; flex:none}
 @keyframes panelIn{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
 @keyframes fadeIn{from{opacity:0}}   /* reduced motion: entrances only fade */
-/* builder sliders: a gray track in the default button's faint outline (--ring-ctl), filled in ink up to the thumb (--p) */
+/* builder sliders: a rounded box in the default button's fill (.sl, no outline), lit up to the value (--p) by the active
+   range (.sl-fill), which carries the faint outline; the handle is a slim pill inside the active range, and the range's
+   end and the whole box are rounded concentric with it (6px all round: radius 2 + 6 = 8). The box is padded 6px so the
+   handle never comes closer to its ends; the label and value stay above, outside the box. slWrap builds the box */
 @property --p{syntax:"<percentage>"; inherits:true; initial-value:0%}
-.ctl{--trk:var(--glass-bg)}   /* the track: the default button's fill (without its blur) */
-.ctl input[type=range]{-webkit-appearance:none; appearance:none; background:transparent; height:22px; cursor:pointer;
-  transition:--p var(--dur-hover) var(--ease)}
-.ctl input[type=range]:active{transition:none}
-.ctl input[type=range]::-webkit-slider-runnable-track{height:8px; box-sizing:border-box; border-radius:var(--r-pill); border:0; box-shadow:0 0 0 1px var(--ring-ctl);
-  background:linear-gradient(90deg, var(--ink) var(--p), var(--trk) var(--p)); transition:box-shadow var(--dur-color) var(--ease)}
-.ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; appearance:none; width:16px; height:16px; margin-top:-4px; border-radius:50%; background:var(--ink); border:0;
-  transition:transform var(--dur-quick) var(--ease)}
-.ctl input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
-.ctl input[type=range]::-moz-range-track{height:8px; box-sizing:border-box; border-radius:var(--r-pill); border:0; box-shadow:0 0 0 1px var(--ring-ctl); background:var(--trk)}
-.ctl input[type=range]::-moz-range-progress{height:8px; border-radius:var(--r-pill); background:var(--ink)}
-.ctl input[type=range]::-moz-range-thumb{width:16px; height:16px; border-radius:50%; background:var(--ink); border:0; transition:transform var(--dur-quick) var(--ease)}
-.ctl input[type=range]:active::-moz-range-thumb{transform:scale(1.15)}
+.ctl{--trk:color-mix(in srgb, var(--sunk) 60%, var(--tile)); --sl-fill:color-mix(in srgb, var(--ink) 22%, var(--trk)); --sl-h:color-mix(in srgb, var(--ink) 85%, var(--sl-fill)); --sl-g:6px; --sl-r:calc(var(--sl-g) + 2px)}
+.sl{position:relative; display:block; height:30px; margin-top:8px; border-radius:var(--sl-r); background:var(--trk); transition:--p var(--dur-hover) var(--ease), background-color var(--dur-color) var(--ease), box-shadow var(--dur-color) var(--ease)}
+.sl:has(input:active){transition:background-color var(--dur-color) var(--ease); --sl-fill:color-mix(in srgb, var(--ink) 34%, var(--trk))}   /* while dragging, the active range stands out more */
+.sl:has(input:focus-visible){box-shadow:0 0 0 2px var(--ink)}
+.sl-fill{position:absolute; top:0; bottom:0; left:0; right:calc(2*var(--sl-g) + 4px); pointer-events:none}   /* the handle's travel: the range's width follows --p across it */
+.sl-fill::before{content:""; position:absolute; top:0; bottom:0; left:0; width:calc(var(--p) + 2*var(--sl-g) + 4px); border-radius:var(--sl-r);
+  background:var(--sl-fill); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--ink) 6%, transparent); transition:background-color var(--dur-color) var(--ease), box-shadow var(--dur-color) var(--ease)}
+.sl-jog .sl-fill::before{left:min(var(--p), 50%); width:calc(max(var(--p), 50%) - min(var(--p), 50%) + 2*var(--sl-g) + 4px)}   /* a nudge slider lights from its middle out to the handle */
+.ctl .sl > input[type=range]{-webkit-appearance:none; appearance:none; position:relative; display:block; width:100%; height:100%; margin:0; padding:0 var(--sl-g); box-sizing:border-box; background:transparent; border-radius:var(--sl-r); cursor:pointer; outline:none}
+.ctl .sl > input[type=range]:hover{--sl-h:color-mix(in srgb, var(--ink) 95%, var(--sl-fill))}
+.ctl .sl > input[type=range]:active{--sl-h:var(--ink)}
+.ctl .sl > input[type=range]::-webkit-slider-runnable-track{height:100%; border:0; background:transparent}
+.ctl .sl > input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; appearance:none; width:4px; height:calc(100% - 2*var(--sl-g)); margin-top:var(--sl-g); border:0; border-radius:2px; background:var(--sl-h); box-shadow:none; transition:background-color var(--dur-hover) var(--ease)}
+.ctl .sl > input[type=range]::-moz-range-track{height:100%; border:0; background:transparent}
+.ctl .sl > input[type=range]::-moz-range-progress{background:transparent}
+.ctl .sl > input[type=range]::-moz-range-thumb{width:4px; height:calc(100% - 2*var(--sl-g)); border:0; border-radius:2px; background:var(--sl-h); box-shadow:none; transition:background-color var(--dur-hover) var(--ease)}
 .vh{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
 @property --s0{syntax:"<number>"; inherits:true; initial-value:0}
 @property --s1{syntax:"<number>"; inherits:true; initial-value:1}
@@ -1161,7 +1174,10 @@ input.pk-range:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
   .seg button{position:relative; z-index:1}
   .seg button::after{content:""; position:absolute; inset:-4px -1px}   /* fills the control's padding, so the whole 44px pill is tappable */
   .oc-btn::after{content:""; position:absolute; inset:-7px; border-radius:50%}
-  input[type=range], .ctl input[type=range]{height:var(--h-control); margin-top:-3px; margin-bottom:-11px}   /* 44px tall to touch, laid out as the 22px slider was */
+  input[type=range]{height:var(--h-control); margin-top:-3px; margin-bottom:-11px}   /* 44px tall to touch, laid out as the 22px slider was */
+  .sl{height:38px}
+  .ctl .sl > input[type=range]{height:100%; margin:0}
+
   .b-group input[type=range]{margin-top:-7px}
 }
 
@@ -1218,7 +1234,7 @@ input.pk-range:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
   .gstops i, .grad-row i{border-radius:14.9px / 50%; corner-shape:superellipse(1.15)}
   .pk-hex input{border-radius:16.4px / 50%; corner-shape:superellipse(1.15)}
   input.pk-range, input.pk-range::-webkit-slider-runnable-track{border-radius:14.1px / 50%; corner-shape:superellipse(1.15)}
-  .ctl input[type=range]::-webkit-slider-runnable-track{border-radius:4.5px / 50%; corner-shape:superellipse(1.15)}
+
 }
 
 /* title color: each plant's own flower color, taken very dark (very light in dark mode) */
@@ -1227,6 +1243,11 @@ input.pk-range:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
 .tile-link h3, .tile-link .card-var, .pager .nm, .notes h2, .word, .b-title, .num.range, .stat-unit {
   color:color-mix(in oklch, var(--hue) var(--tm), var(--tb)); transition:color var(--dur-color) var(--ease)}
 @media (hover:hover) and (pointer:fine){ .tile-link:hover h3, .tile-link:hover .card-var, .tile-link:hover .nm{color:var(--on, var(--tile))} }
+/* in the dark theme the home cards' names are lighter and brighter: close to white, with just a clear touch of the
+   flower's hue (their hover color is left as it is) */
+:root[data-mode="dark"] .tile-link:not(:hover) :is(h3, .card-var, .pn-top, .pn-bot, .pn-var){
+  color:color-mix(in oklch, var(--hue) 3%, #FFFFFF);
+  color:oklch(from var(--hue) .995 clamp(.004, calc(c * .05), .009) h)}
 .stat-unit{opacity:.55}   /* the unit takes the title tint too, but quieter than the numbers */
 .word.none{color:color-mix(in oklch, var(--hue) 45%, var(--muted))}   /* "No data": muted, but tinted with the flower color */
 
@@ -1300,7 +1321,7 @@ input.pk-range:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
 .ds-fonts > div{display:flex; flex-direction:column; gap:var(--space-2xs); padding:var(--space-2xl); background:var(--sunk); border-radius:calc(var(--r) * .6); transition:background-color var(--dur-color) var(--ease)}
 .ds-font{font-size:56px; line-height:1}
 .ds-scale{margin-top:var(--space-3xl); display:flex; flex-direction:column}
-.ds-type{display:grid; grid-template-columns:110px 60px minmax(0, 1fr); align-items:baseline; gap:var(--space-lg); padding:var(--space-md) 0; border-top:1px solid var(--line); transition:border-color var(--dur-color) var(--ease)}
+.ds-type{display:grid; grid-template-columns:110px 60px minmax(0, 1fr); align-items:baseline; gap:var(--space-lg); padding:var(--space-md) 0; position:relative; transition:border-color var(--dur-color) var(--ease)}
 .ds-space{display:flex; flex-wrap:wrap; gap:var(--space-3xl) var(--space-4xl); align-items:flex-end}
 .ds-space > div, .ds-radii > div, .ds-shadows > div{display:flex; flex-direction:column; gap:var(--space-2xs)}
 .ds-space i{display:block; height:24px; min-width:2px; background:var(--signal); border-radius:2px; margin-bottom:var(--space-xs); transition:background-color var(--dur-color) var(--ease)}
@@ -1322,9 +1343,10 @@ input.pk-range:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
 @media (hover:hover) and (pointer:fine){ .ds-ease:hover .ds-run i{left:calc(100% - 16px)} }
 .ds-ease:focus-within .ds-run i, .ds-ease:active .ds-run i{left:calc(100% - 16px)}
 .ds-durs{margin-top:var(--space-3xl); display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:0 var(--space-3xl)}
-.ds-durs > div{display:grid; grid-template-columns:110px 44px minmax(0, 1fr); gap:var(--space-md); align-items:baseline; padding:var(--space-md) 0; border-top:1px solid var(--line); font-size:var(--fs-base); transition:border-color var(--dur-color) var(--ease)}
-.ds-comp{padding:var(--space-3xl) 0; border-top:1px solid var(--line); transition:border-color var(--dur-color) var(--ease)}
-.ds-sec > h2 + .ds-comp{border-top:0; margin-top:var(--space-lg); padding-top:0}
+.ds-durs > div{display:grid; grid-template-columns:110px 44px minmax(0, 1fr); gap:var(--space-md); align-items:baseline; padding:var(--space-md) 0; position:relative; font-size:var(--fs-base); transition:border-color var(--dur-color) var(--ease)}
+.ds-comp{padding:var(--space-3xl) 0; position:relative; transition:border-color var(--dur-color) var(--ease)}
+.ds-sec > h2 + .ds-comp{margin-top:var(--space-lg); padding-top:0}
+.ds-sec > h2 + .ds-comp::before{display:none}
 .ds-comp-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:var(--space-xs) var(--space-lg)}
 .ds-comp h3{font:600 var(--fs-xl)/1.3 var(--body); font-feature-settings:var(--inter); margin:0}
 .ds-note{margin:var(--space-xs) 0 0; color:var(--muted); max-width:68ch; line-height:1.5; font-size:var(--fs-base); transition:color var(--dur-color) var(--ease)}
@@ -1355,17 +1377,22 @@ input.pk-range:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
 .doc-body p{margin:0; max-width:68ch; line-height:1.5; text-wrap:pretty}
 .doc-body p + p{margin-top:var(--space-md)}
 .doc-steps{list-style:none; margin:0; padding:0; display:flex; flex-direction:column}
-.doc-steps li{display:grid; grid-template-columns:48px minmax(0, 1fr); gap:var(--space-lg); padding:var(--space-lg) 0; border-top:1px solid var(--line); transition:border-color var(--dur-color) var(--ease)}
-.doc-steps li:first-child{border-top:0; padding-top:0}
+.doc-steps li{display:grid; grid-template-columns:48px minmax(0, 1fr); gap:var(--space-lg); padding:var(--space-lg) 0; position:relative; transition:border-color var(--dur-color) var(--ease)}
+.doc-steps li:first-child{padding-top:0}
+.doc-steps li:first-child::before{display:none}
 .doc-n{font:500 var(--fs-sm)/1.6 var(--mono); color:var(--muted); font-variant-numeric:tabular-nums; transition:color var(--dur-color) var(--ease)}
 .doc-steps h3, .doc-vers h3, .doc-list dt{font:600 var(--fs-base)/1.4 var(--body); font-feature-settings:var(--inter); margin:0}
 .doc-steps p, .doc-list dd{margin:var(--space-2xs) 0 0; max-width:68ch; line-height:1.5; color:var(--muted); text-wrap:pretty; transition:color var(--dur-color) var(--ease)}
 .doc-list{margin:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap:var(--space-2xl) var(--space-3xl)}
-.doc-list > div{padding-top:var(--space-lg); border-top:1px solid var(--line); transition:border-color var(--dur-color) var(--ease)}
+.doc-list > div{padding-top:var(--space-lg); position:relative; transition:border-color var(--dur-color) var(--ease)}
 .doc-list dd{margin-left:0}
 .doc-vers{list-style:none; margin:0; padding:0; display:flex; flex-direction:column}
-.doc-vers > li{display:grid; grid-template-columns:150px minmax(0, 1fr); gap:var(--space-lg); padding:var(--space-lg) 0; border-top:1px solid var(--line); transition:border-color var(--dur-color) var(--ease)}
-.doc-vers > li:first-child{border-top:0; padding-top:0}
+.doc-vers > li{display:grid; grid-template-columns:150px minmax(0, 1fr); gap:var(--space-lg); padding:var(--space-lg) 0; position:relative; transition:border-color var(--dur-color) var(--ease)}
+.doc-vers > li:first-child{padding-top:0}
+.doc-vers > li:first-child::before{display:none}
+/* dividers: 1px pills (rounded ends), the text color at 60%: dark in the light theme, light in the dark theme */
+:is(.ds-type, .ds-durs > div, .ds-comp, .doc-steps li, .doc-list > div, .doc-vers > li)::before{content:""; position:absolute; left:0; right:0; top:0; height:1px; border-radius:1px;
+  background:var(--divider); pointer-events:none; transition:background-color var(--dur-color) var(--ease)}
 .doc-ver{display:flex; flex-direction:column; gap:var(--space-3xs)}
 .doc-ver b{font:600 var(--fs-base)/1.4 var(--body); font-feature-settings:var(--inter)}
 .doc-ver span{font:var(--fs-sm)/1.5 var(--mono); color:var(--muted); transition:color var(--dur-color) var(--ease)}
@@ -8470,6 +8497,9 @@ function dayGradient(){
   for(const q of pts){ let bk = 0, bd = Infinity;
     for(const s of sp){ const dq = Math.hypot(q.x - s.x, q.y - s.y) + crnd()*.9; if(dq < bd){ bd = dq; bk = s.c; } }
     q.c = bk; }
+  /* two of the day's colors show at full strength wherever they sit */
+  const full = new Set(); while(full.size < Math.min(2, cols.length)) full.add(Math.floor(crnd()*cols.length));
+  for(const q of pts) if(full.has(q.c)) q.a = 1;
   /* the mesh is wavy: its columns sway sideways, then its rows rise and fall, a few gentle slow waves each. Each is a
      smooth slide, so the mesh never folds over from them */
   /* each day the mesh gets its own waviness (0.6 to 1.4 times the base swing), its own turn (10 to 35 degrees, either
@@ -8477,7 +8507,7 @@ function dayGradient(){
   const wavy = .6 + rnd()*.8;
   const waves = Array.from({length: 3}, () => ({fx: .35 + rnd()*.6, fy: .35 + rnd()*.6, p: rnd()*6.283, ax: (rnd() - .5)*.16*wavy, ay: (rnd() - .5)*.16*wavy}));
   const rot = (rnd() < .5 ? -1 : 1)*(10 + rnd()*25);
-  return {mesh: JSON.stringify({cols, NX, NY, pts, ext: .12, size: .9, rot, waves, pull: {pick: rnd(), n: 1 + Math.floor(rnd()*3), f: .47}}), tint};
+  return {mesh: JSON.stringify({cols, NX, NY, pts, ext: .12, size: 1.19, rot, waves, pull: {pick: rnd(), n: 1 + Math.floor(rnd()*3), f: .47}}), tint};
 }
 /* draws the collection box's mesh gradient at the box's own size and pixel density, colors blended in OKLab with their
    strengths premultiplied, so the fields meet as smooth, even mixes; the card color shows through where they're faint */
@@ -8569,6 +8599,7 @@ function meshGL(m, P, warp, hold, W, H){
   /* the net runs past the outer points on every side, so the mesh covers the card wherever the waves carry it */
   const s0 = -2, s1 = m.NX + 1, t0 = -2, t1 = m.NY + 1, NS = Math.round((s1 - s0)*60), NT = Math.round((t1 - t0)*60);
   const pos = new Float32Array((NS + 1)*(NT + 1)*2), col = new Float32Array((NS + 1)*(NT + 1)*4);
+  const WI = new Uint16Array((NS + 1)*(NT + 1)*4), WK = new Float32Array((NS + 1)*(NT + 1)*4);   /* each corner's four color points and their weights, kept so the colors can change without rebuilding the net */
   for(let b = 0; b <= NT; b++) for(let a = 0; a <= NS; a++){
     const s = s0 + (s1 - s0)*a/NS, t = t0 + (t1 - t0)*b/NT, n = b*(NS + 1) + a, [x, y] = warp.fwd(s, t);
     pos[n*2] = x/(m.NX - 1)*2 - 1; pos[n*2 + 1] = 1 - y/(m.NY - 1)*2;
@@ -8578,33 +8609,63 @@ function meshGL(m, P, warp, hold, W, H){
     const A = P[j0*GX + i0], B = P[j0*GX + i0 + 1], C = P[(j0 + 1)*GX + i0], E = P[(j0 + 1)*GX + i0 + 1];
     const k0 = (1 - tx)*(1 - ty), k1 = tx*(1 - ty), k2 = (1 - tx)*ty, k3 = tx*ty;
     for(let d = 0; d < 4; d++) col[n*4 + d] = A[d]*k0 + B[d]*k1 + C[d]*k2 + E[d]*k3;
+    const c4 = j0*GX + i0; WI[n*4] = c4; WI[n*4 + 1] = c4 + 1; WI[n*4 + 2] = c4 + GX; WI[n*4 + 3] = c4 + GX + 1;
+    WK[n*4] = k0; WK[n*4 + 1] = k1; WK[n*4 + 2] = k2; WK[n*4 + 3] = k3;
   }
   const idx = new Uint32Array(NS*NT*6); let q = 0;
   for(let b = 0; b < NT; b++) for(let a = 0; a < NS; a++){ const n = b*(NS + 1) + a; idx.set([n, n + 1, n + NS + 1, n + 1, n + NS + 2, n + NS + 1], q); q += 6; }
   if(!gl.getExtension("OES_element_index_uint")) return null;
   const buf = (data, name, size) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
     const l = gl.getAttribLocation(pr, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, 0, 0); };
-  buf(pos, "p", 2); buf(col, "c", 4);
+  buf(pos, "p", 2); buf(col, "c", 4); const cb = gl.getParameter(gl.ARRAY_BUFFER_BINDING);
   const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
-  gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_INT, 0);
+  const draw = () => { gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_INT, 0); };
+  draw();
+  /* new colors for the points (the same layout): only the colors are worked out again and drawn */
+  cv.recolor = Q => { for(let n = 0, N = col.length/4; n < N; n++){ const o = n*4, a = Q[WI[o]], b = Q[WI[o + 1]], c = Q[WI[o + 2]], e = Q[WI[o + 3]], k0 = WK[o], k1 = WK[o + 1], k2 = WK[o + 2], k3 = WK[o + 3];
+      col[o] = a[0]*k0 + b[0]*k1 + c[0]*k2 + e[0]*k3; col[o + 1] = a[1]*k0 + b[1]*k1 + c[1]*k2 + e[1]*k3; col[o + 2] = a[2]*k0 + b[2]*k1 + c[2]*k2 + e[2]*k3; col[o + 3] = a[3]*k0 + b[3]*k1 + c[3]*k2 + e[3]*k3; }
+    gl.bindBuffer(gl.ARRAY_BUFFER, cb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, col); draw(); };
   return cv;
 }
-let meshKey = "", meshURL = "", meshSoftURL = "", meshTimer = 0;
+let meshKey = "", meshURL = "", meshSoftURL = "", meshTimer = 0, driftRun = 0;
+/* the colors drift: each point's color moves on to the next point along a loop that visits every point once, stepping
+   only between neighbors, so every color travels through the whole mesh and comes back, at a steady pace (6s a step).
+   The moving picture is the GPU's own canvas, drawn over the still one; with reduced motion, or without the GPU,
+   the gradient stays still */
+function meshDrift(layer, cv, m, P){
+  const run = ++driftRun; layer.querySelectorAll("canvas").forEach(c => c.remove()); layer.classList.remove("live");
+  const G = m.grid || m; if(!cv.recolor || G.NX !== 4 || G.NY !== 4 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const loop = [[0,0],[1,0],[2,0],[3,0],[3,1],[2,1],[1,1],[1,2],[2,2],[3,2],[3,3],[2,3],[1,3],[0,3],[0,2],[0,1]].map(([i, j]) => j*4 + i);
+  const N = loop.length, STEP = 6000, Q = P.map(v => v.slice()), t0 = performance.now();
+  Object.assign(cv.style, {position: "absolute", inset: "0", width: "100%", height: "100%", display: "block"}); layer.append(cv); layer.classList.add("live");
+  let last = 0;
+  const frame = now => {
+    if(run !== driftRun || !layer.isConnected) return;
+    if(now - last > 33 && !document.hidden){ last = now;
+      const f = (now - t0)/STEP, s = Math.floor(f), e = f - s;   /* steady: time itself, no easing, so the drift never pauses */
+      for(let i = 0; i < N; i++){ const a = P[loop[((i - s) % N + N) % N]], b = P[loop[((i - s - 1) % N + N) % N]], q = Q[loop[i]];
+        for(let d = 0; d < 4; d++) q[d] = a[d] + (b[d] - a[d])*e; }
+      cv.recolor(Q); frostPaint(cv); }
+    requestAnimationFrame(frame); };
+  requestAnimationFrame(frame);
+}
 function meshHero(){
   const hero = document.querySelector(".hero"), layer = hero && hero.querySelector(".hero-mesh"); if(!layer) return;
   const dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(hero.clientWidth*dpr), H = Math.round(hero.clientHeight*dpr);
   if(!W || !H) return;
-  const key = hero.dataset.mesh + W + "x" + H; if(key === meshKey && layer.classList.contains("on")) return;
+  const key = hero.dataset.mesh + W + "x" + H + document.documentElement.dataset.mode; if(key === meshKey && layer.classList.contains("on")) return;
   clearTimeout(meshTimer);   /* while the box is being resized, it is drawn again once it settles */
   meshTimer = setTimeout(() => {
     meshKey = key;
-    const m = JSON.parse(hero.dataset.mesh), cv = document.createElement("canvas"), cx = cv.getContext("2d");
+    const m = JSON.parse(hero.dataset.mesh), cv = document.createElement("canvas"), cx = cv.getContext("2d"), light = document.documentElement.dataset.mode !== "dark";
     const lab = m.cols.map(c => { cx.fillStyle = c; const h = cx.fillStyle, n = parseInt(h.slice(1), 16);
       const lin = v => { v /= 255; return v <= .04045 ? v/12.92 : Math.pow((v + .055)/1.055, 2.4); };
       const r = lin(n >> 16 & 255), g = lin(n >> 8 & 255), b = lin(n & 255);
       const l = Math.cbrt(.4122214708*r + .5363015019*g + .0514459929*b), mm = Math.cbrt(.2119034982*r + .6806995451*g + .1073969566*b), s = Math.cbrt(.0883024619*r + .2817188376*g + .6299787005*b);
-      return [.2104542553*l + .7936177850*mm - .0040720468*s, 1.9779984951*l - 2.4285922050*mm + .4505937099*s, .0259040371*l + .7827717662*mm - .8086757660*s]; });
+      const L = .2104542553*l + .7936177850*mm - .0040720468*s, A = 1.9779984951*l - 2.4285922050*mm + .4505937099*s, B = .0259040371*l + .7827717662*mm - .8086757660*s;
+      /* in the light theme every color is kept light (lightness at least .84, its colorfulness eased a little), so the
+         dark title and text over it stay easy to read; the dark theme keeps the colors as they are */
+      return light && L < .84 ? [.84, A*.8, B*.8] : [L, A, B]; });
     const P = (m.grid || m).pts.map(q => { const L = lab[q.c] || [1, 0, 0]; return [L[0]*q.a, L[1]*q.a, L[2]*q.a, q.a]; });
     const G = new Uint8ClampedArray(4096); for(let i = 0; i < 4096; i++){ const v = i/4095; G[i] = 255*(v <= .0031308 ? 12.92*v : 1.055*Math.pow(v, 1/2.4) - .055) + .5; }
     cv.width = W; cv.height = H; const img = cx.createImageData(W, H), D = img.data, q = v => G[Math.min(4095, Math.max(0, v*4095 | 0))];
@@ -8637,6 +8698,7 @@ function meshHero(){
     }
     cx.putImageData(img, 0, 0); return cv;
     })();
+    meshDrift(layer, out, m, P); frostPaint(out);
     out.toBlob(bl => { if(!bl || !hero.isConnected) return; const url = URL.createObjectURL(bl), old = meshURL; meshURL = url;
       hero.style.setProperty("--day-bg", `url("${url}")`); layer.classList.add("on");
       if(old) setTimeout(() => URL.revokeObjectURL(old), 1000); });
@@ -8657,7 +8719,7 @@ function renderHome(){
     ${(() => { const g = dayGradient(); return `<div class="tile s12 hero" data-mesh="${esc(g.mesh)}" style="--day-tint:${g.tint}"><div class="hero-mesh" aria-hidden="true"></div>`; })()}
       <h1>Hoya Collection</h1>
       <div class="hero-foot">
-        <p>Every Hoya I grow or have grown, with notes on light, water, soil, bloom and care.</p>
+        <p>Hoyas have become a bit of an obsession for me. This is where I keep all of mine, and everything I keep learning from them along the way.</p>
       </div>
     </div>
     <div class="tile s12">
@@ -9088,7 +9150,7 @@ const I18N_PT = {
  "Flower builder": "Criador de flores",
  "Dark": "Escuro",
  "Light": "Luz",
- "Every Hoya I grow or have grown, with notes on light, water, soil, bloom and care.": "Todas as Hoyas que cultivo ou já cultivei, com notas sobre luz, rega, substrato, floração e cuidados.",
+ "Hoyas have become a bit of an obsession for me. This is where I keep all of mine, and everything I keep learning from them along the way.": "As Hoyas viraram uma pequena obsessão pra mim. É aqui que eu guardo todas as minhas, e tudo o que venho aprendendo com elas pelo caminho.",
  "All": "Todas",
  "Alive": "Viva",
  "Lost": "Perdida",
@@ -12326,6 +12388,11 @@ const DOCS = [
     ["Version 18", "Dec 2", "Favicon", [
       `A favicon: the flower from the hybrid pictures in white, centered on its weight in a round black at 60%, so it reads on light and dark tabs. It comes as an SVG and a transparent PNG, and there's no separate home-screen icon, which Safari was showing on a light square.`,
       `All 87 hoyas' pictures were reused.`]],
+    ["Version 19", "Dec 2", "Collection title", [
+      `The collection's title is two layers: black (white in dark mode) at 60% on top, over a sharp copy of the letters blended into the day's gradient. With poster cards the top layer's frost is drawn from what really lies behind the letters, blurred.`,
+      `On the page's first load the title's letters ease from their thinnest weight to their full weight.`,
+      `A plant page's name takes black or white by its flower color's lightness, the same color as a home card's name when hovered.`,
+      `All 87 hoyas' pictures were reused.`]],
   ]},
 
   {id: "recent", nav: "Recent Work", title: "Recent Work", intro: "The latest round of changes, newest last.", list: [
@@ -12572,42 +12639,62 @@ function heroGlow(){
   if(!g){ g = document.createElement("span"); g.className = "h1-glow"; g.setAttribute("aria-hidden", "true"); h.append(g); }
   if(g.dataset.src !== src){ g.innerHTML = src; g.dataset.src = src; g.querySelectorAll(".vh").forEach(v => v.remove()); g.querySelectorAll("[id]").forEach(v => v.removeAttribute("id")); }
 }
-/* the top layer's frost: the card's gradient with the overlay copy blended in where the letters are (black, or white in
-   the dark theme, as overlay does it), then blurred, so the frosted letters show a blur of what really lies behind them */
-let frostImg = null, frostURL = "";
+/* the top layer's frost: a live copy of the card's gradient, blurred and darkened (lightened in the dark theme) as the
+   overlay copy does it, seen only through the letters. The copy is repainted from the gradient's own canvas whenever
+   it changes (frostPaint), so the frost drifts with the colors; the letters' shape is a mask drawn from the title.
+   (The browser's own background blur can't be held to the letters' shapes, so the blur is made here.) Poster cards only */
+let frostSrc = null;
+function frostPaint(src){
+  if(src) frostSrc = src; const hero = document.querySelector(".hero"), f = hero && hero.querySelector(":scope > .hero-frost"); if(!f || !frostSrc) return;
+  const c = f.querySelector("canvas"), W = hero.clientWidth, H = hero.clientHeight; if(!W || !H) return;
+  const E = 16; if(c.width !== W + 2*E || c.height !== H + 2*E){ c.width = W + 2*E; c.height = H + 2*E; }
+  const g = c.getContext("2d"); g.fillStyle = getComputedStyle(hero).backgroundColor; g.fillRect(0, 0, W + 2*E, H + 2*E);   /* the card under the gradient, as it is seen */
+  g.drawImage(frostSrc, 0, 0, W + 2*E, H + 2*E); g.drawImage(frostSrc, E, E, W, H);   /* stretched a little behind, so the edge is filled */
+}
 function heroFrost(){
   const hero = document.querySelector(".hero"), h = hero && hero.querySelector("h1"), lines = h && h.querySelector(":scope > .pt-box .pt-lines");
-  if(!lines || document.documentElement.dataset.cards !== "poster") return;
-  const bg = (getComputedStyle(hero).getPropertyValue("--day-bg").match(/url\("?(.*?)"?\)$/) || [])[1]; if(!bg) return;
+  if(!hero) return;
+  let f = hero.querySelector(":scope > .hero-frost");
+  if(!f){ f = document.createElement("div"); f.className = "hero-frost"; f.setAttribute("aria-hidden", "true"); f.innerHTML = "<canvas></canvas><i></i>"; h ? h.after(f) : hero.append(f); frostPaint(); }
+  if(!lines || document.documentElement.dataset.cards !== "poster"){ f.classList.remove("on"); return; }
   const R = hero.getBoundingClientRect(), spans = [...lines.querySelectorAll(".pn-line > span")]; if(!R.width || !spans.length) return;
-  const dark = document.documentElement.dataset.mode === "dark", cs = getComputedStyle(lines), font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  const cs = getComputedStyle(lines), font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
   const pos = spans.map(s => { const r = s.getBoundingClientRect(); return [s.textContent, r.left - R.left, r.top - R.top, r.height]; });
-  const key = [bg, dark, font, R.width, R.height, ...pos.map(q => q.join(","))].join("|");
-  if(h.dataset.frostKey === key) return;
-  const draw = () => {
-    const W = Math.round(R.width), H = Math.round(R.height), c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
-    g.fillStyle = getComputedStyle(hero).backgroundColor; g.fillRect(0, 0, W, H); g.drawImage(frostImg, 0, 0, W, H);
-    const mc = document.createElement("canvas"); mc.width = W; mc.height = H; const mg = mc.getContext("2d"); mg.font = font; mg.fillStyle = "#000";
-    const m = mg.measureText("H"), A = m.fontBoundingBoxAscent ?? m.actualBoundingBoxAscent, D = m.fontBoundingBoxDescent ?? m.actualBoundingBoxDescent;
-    pos.forEach(([ch, x, y, hh]) => mg.fillText(ch, x, y + (hh - (A + D))/2 + A));
-    const img = g.getImageData(0, 0, W, H), P = img.data, M = mg.getImageData(0, 0, W, H).data;
-    for(let i = 0; i < P.length; i += 4){ const a = M[i + 3]/255; if(!a) continue;
-      for(let k = 0; k < 3; k++){ const b = P[i + k]/255, o = dark ? (b <= .5 ? 2*b : 1) : (b <= .5 ? 0 : 2*b - 1); P[i + k] = (b + (o - b)*a)*255; } }
-    g.putImageData(img, 0, 0);
-    /* blurred by shrinking in steps to 1/16 and growing back in steps */
-    let src = c; const sizes = [2, 4, 8, 16].map(k => [Math.max(2, Math.round(W/k)), Math.max(2, Math.round(H/k))]);
-    for(const [w, hh] of sizes){ const s2 = document.createElement("canvas"); s2.width = w; s2.height = hh; const sg = s2.getContext("2d"); sg.imageSmoothingQuality = "high"; sg.drawImage(src, 0, 0, w, hh); src = s2; }
-    for(const [w, hh] of [...sizes.slice(0, -1).reverse(), [W, H]]){ const s2 = document.createElement("canvas"); s2.width = w; s2.height = hh; const sg = s2.getContext("2d"); sg.imageSmoothingQuality = "high"; sg.drawImage(src, 0, 0, w, hh); src = s2; }
-    src.toBlob(bl => { if(!bl) return; const u = URL.createObjectURL(bl), old = frostURL; frostURL = u; h.style.setProperty("--title-frost", `url("${u}")`); h.dataset.frostKey = key;
-      if(old) setTimeout(() => URL.revokeObjectURL(old), 1000); });
-  };
-  if(frostImg && frostImg.dataset.src === bg && frostImg.complete) draw();
-  else { frostImg = new Image(); frostImg.dataset.src = bg; frostImg.onload = draw; frostImg.src = bg; }
+  const key = [font, R.width, R.height, ...pos.map(q => q.join(","))].join("|");
+  if(f.dataset.key !== key){
+    const d = Math.min(2, devicePixelRatio || 1), mc = document.createElement("canvas"); mc.width = Math.ceil(R.width*d); mc.height = Math.ceil(R.height*d);
+    const g = mc.getContext("2d"); g.scale(d, d); g.font = font; g.fillStyle = "#000";
+    const m = g.measureText("H"), A = m.fontBoundingBoxAscent ?? m.actualBoundingBoxAscent, D = m.fontBoundingBoxDescent ?? m.actualBoundingBoxDescent;
+    pos.forEach(([ch, x, y, hh]) => g.fillText(ch, x, y + (hh - (A + D))/2 + A));
+    f.style.setProperty("--frost-mask", `url("${mc.toDataURL()}")`); f.dataset.key = key; }
+  f.classList.add("on"); frostPaint();
 }
-new MutationObserver(() => requestAnimationFrame(heroFrost)).observe(document.documentElement, {attributes:true, attributeFilter:["data-mode", "data-cards"]});   /* the copy turns white or black with the theme */
+new MutationObserver(() => requestAnimationFrame(() => { meshHero(); heroFrost(); })).observe(document.documentElement, {attributes:true, attributeFilter:["data-mode", "data-cards"]});   /* the gradient is lighter in the light theme */   /* the copy turns white or black with the theme */
+/* the builder's sliders sit in a box (.sl) with their active range (.sl-fill) drawn behind them; the box takes the
+   slider's --p (set wherever its value is shown) so the range follows */
+function slSync(i){ const s = i.parentElement; if(!s || !s.classList.contains("sl")) return;
+  const p = i.style.getPropertyValue("--p") || ((i.value - +i.min)/((+i.max - +i.min) || 1)*100).toFixed(2) + "%"; if(s.style.getPropertyValue("--p") !== p) s.style.setProperty("--p", p); }
+function slWrap(root){ (root || document).querySelectorAll(".ctl input[type=range]:not(.pk-range)").forEach(i => {
+  if(i.parentElement.classList.contains("sl")) return;
+  const s = document.createElement("span"); s.className = "sl" + (i.classList.contains("jog") ? " sl-jog" : ""); const f = document.createElement("i"); f.className = "sl-fill";
+  i.before(s); s.append(f, i); slSync(i); }); }
+let slQueued = false;
+new MutationObserver(ms => { let wrap = false;
+  for(const m of ms){ if(m.type === "childList"){ if(m.addedNodes.length) wrap = true; } else if(m.target.matches && m.target.matches(".sl > input")) slSync(m.target); }
+  if(wrap && !slQueued){ slQueued = true; requestAnimationFrame(() => { slQueued = false; slWrap(); }); }
+}).observe(document.documentElement, {subtree:true, childList:true, attributes:true, attributeFilter:["style"]});
+document.addEventListener("input", e => { if(e.target.matches && e.target.matches(".sl > input")) slSync(e.target); }, true);
+function heroBack(){
+  const a = document.getElementById("home-link"), bar = a && a.parentElement; if(!a) return;
+  const cs = getComputedStyle(bar), r = bar.getBoundingClientRect(), left = r.left + (parseFloat(cs.paddingLeft) || 0);
+  const stick = r.top + (parseFloat(cs.paddingTop) || 0) < left && document.body.dataset.page !== "home";
+  a.style.setProperty("--stick-left", left + "px"); a.style.setProperty("--stick-top", left + "px");
+  a.classList.toggle("stuck", stick);
+}
+addEventListener("scroll", () => requestAnimationFrame(heroBack), {passive: true}); addEventListener("resize", () => requestAnimationFrame(heroBack));
 let displayReady = false;
 function fitType(){
-  meshHero(); posterFit(); posterTitles(); posterSwap(); matchBloomLeaf(); requestAnimationFrame(() => { heroGlow(); heroFrost(); });
+  meshHero(); posterFit(); posterTitles(); posterSwap(); matchBloomLeaf(); requestAnimationFrame(() => { heroGlow(); heroFrost(); heroBack(); });
   document.querySelectorAll(".hero h1, .name-tile h1, .tile-link h3, .pager .nm").forEach(el => {
     if(document.documentElement.dataset.cards === "poster" && el.matches(PT_FILL)) return;   /* sized as a poster title instead */
     el.style.fontSize = "";
@@ -12617,7 +12704,9 @@ function fitType(){
   });
   if(displayReady) document.querySelectorAll(".hero h1:not(.fit), .name-tile h1:not(.fit)").forEach(el => {
     /* the first time the page shows the collection's title, its letters grow from thin to their full weight */
-    if(el.matches(".hero h1") && !fitType.weighed){ fitType.weighed = true; el.classList.add("weigh-in"); el.addEventListener("animationend", () => el.classList.remove("weigh-in"), {once: true}); }
+    if(el.matches(".hero h1") && !fitType.weighed){ fitType.weighed = true; el.classList.add("weigh-in"); el.addEventListener("animationend", () => { el.classList.remove("weigh-in"); heroFrost(); }, {once: true});
+      /* the frost's letter mask is drawn again each frame while the weight grows, so every layer of the title grows together */
+      const follow = () => { if(!el.classList.contains("weigh-in")) return; heroFrost(); requestAnimationFrame(follow); }; requestAnimationFrame(follow); }
     el.classList.add("fit"); });
 }
 Promise.race([

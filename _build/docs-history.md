@@ -53,3 +53,12 @@ Added after Version 15:
       `On the page's first load the title's letters ease from their thinnest weight to their full weight.`,
       `A plant page's name takes black or white by its flower color's lightness, the same color as a home card's name when hovered.`,
       `All 87 hoyas' pictures were reused.`]],
+
+    ["Version 20", "Dec 3", "Drifting gradient", [
+      `The day's gradient drifts: each color moves on to its neighbor every 6 seconds, looping through the whole card at a steady pace (still with reduced motion). Two of the day's colors show at full strength, and in the light theme every color is kept light so the dark title stays easy to read.`,
+      `With poster cards the title's frost is a live, blurred copy of the gradient seen through the letters, so it drifts with the colors and grows with the title's weight on first load.`,
+      `A new line under the title: "Hoyas have become a bit of an obsession for me. This is where I keep all of mine, and everything I keep learning from them along the way." It's white over the gradient in dark mode.`,
+      `On a plant page, the link back home stays pinned at the top corner once the page scrolls up to it. The controls sit 4px in from the page's margins.`,
+      `In the dark theme the home cards' names are near white with a touch of the flower's hue.`,
+      `Dividers are 1px pills in the text color at 60%.`,
+      `Affinis' design saved: its picture behind the name and its name shadow redrawn. The other 86 hoyas' pictures were reused.`]],
