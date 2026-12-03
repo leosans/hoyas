@@ -115,6 +115,25 @@ a{color:inherit}
 /* top bar */
 .bar{display:flex; align-items:center; justify-content:space-between; gap:var(--space-lg); margin-bottom:var(--gap); padding:0 4px}   /* the controls sit 4px in from the page's side margins */
 .brand{flex:none}   /* the back link to the collection, styled as the header buttons */
+/* the back link is liquid glass: its rim bends what's behind it like a thick glass lens (#lg, an SVG displacement map
+   drawn to the link's own size by brandLens, red, green and blue bent a hair apart), over a 2px blur with more vivid
+   color and a little more light; a 20% tint, a bright rim catching light at the top left and bottom right, and a soft
+   shadow. Browsers that can't bend what's behind (Safari) get the same glass without the bend */
+.brand{background:color-mix(in srgb, var(--tile) 20%, transparent); -webkit-backdrop-filter:blur(2px) saturate(1.7) brightness(1.04); backdrop-filter:blur(2px) saturate(1.7) brightness(1.04);
+  box-shadow:0 8px 24px -8px rgb(0 0 0 / .11), 0 1px 2px rgb(0 0 0 / .04), inset 0 0 0 .5px rgb(255 255 255 / .35)}
+:root.lg-bend .brand{backdrop-filter:url(#lg) blur(2px) saturate(1.7) brightness(1.04)}
+:root[data-mode="dark"] .brand{box-shadow:0 8px 24px -8px rgb(0 0 0 / .25), inset 0 0 0 .5px rgb(255 255 255 / .18)}
+/* the glass shader (brandGlass): where WebGL runs, the link's fill is a canvas that draws molded glass over a picture of
+   what lies behind it, so the plain glass's fill, blur and drawn rim step aside */
+.brand > canvas.lens{position:absolute; inset:0; width:100%; height:100%; z-index:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity var(--dur-fade) var(--ease-out)}
+.brand.shader-on > canvas.lens{opacity:1}
+.brand > :not(canvas){position:relative; z-index:1}
+.brand.shader-on{background:transparent; -webkit-backdrop-filter:none; backdrop-filter:none}
+:root.lg-bend .brand.shader-on{backdrop-filter:none}
+.brand.shader-on::before{opacity:0}
+.brand::before{content:""; position:absolute; inset:0; border-radius:inherit; padding:1.2px; pointer-events:none;
+  background:linear-gradient(135deg, rgb(255 255 255 / .95), rgb(255 255 255 / .15) 32%, rgb(255 255 255 / 0) 50%, rgb(255 255 255 / .15) 68%, rgb(255 255 255 / .7));
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)}
 body[data-page="home"] .brand{opacity:0; pointer-events:none}
 /* the language, pages and theme buttons stay on every page, the builder included */   /* the home page already has the title in its big box; the link keeps its place so the buttons stay put */
 .dot{width:8px; height:8px; border-radius:50%; background:var(--signal); transition:background-color var(--dur-color) var(--ease)}
@@ -1466,6 +1485,12 @@ input.pk-range:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
   <feComposite in="grain" in2="shade" operator="in"/>
 </filter></svg>
 <div class="wrap">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="lg" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feImage id="lg-map" x="0" y="0" result="map" preserveAspectRatio="none"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="81" xChannelSelector="R" yChannelSelector="G" result="r0"/><feColorMatrix in="r0" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="80" xChannelSelector="R" yChannelSelector="G" result="g0"/><feColorMatrix in="g0" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="79" xChannelSelector="R" yChannelSelector="G" result="b0"/><feColorMatrix in="b0" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+    <feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen"/></filter></svg>
   <header class="bar">
     <a class="brand btn compact" href="#" id="home-link"><svg class="sf back" data-icon="back" viewBox="0 0 2367 2048" width="1.1558em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M1015 1788Q979 1788 950 1760L286 1097Q255 1068 255 1030Q255 992 286 963L948 302Q964 286 980.5 279Q997 272 1015 272Q1052 272 1077.5 296.5Q1103 321 1103 358Q1103 376 1096.5 392.5Q1090 409 1078 421L854 649L437 1030L854 1411L1078 1639Q1090 1651 1096.5 1667.5Q1103 1684 1103 1702Q1103 1739 1077.5 1763.5Q1052 1788 1015 1788ZM759 1119 437 1099Q407 1099 387.5 1079.5Q368 1060 368 1030Q368 999 387.5 980Q407 961 437 961L759 941H2024Q2063 941 2087.5 966Q2112 991 2112 1030Q2112 1069 2087.5 1094Q2063 1119 2024 1119Z"/></svg><span id="home-label">Hoya Collection</span></a>
     <div class="bar-actions">
@@ -12401,6 +12426,10 @@ const DOCS = [
       `In the dark theme the home cards' names are near white with a touch of the flower's hue.`,
       `Dividers are 1px pills in the text color at 60%.`,
       `Affinis' design saved: its picture behind the name and its name shadow redrawn. The other 86 hoyas' pictures were reused.`]],
+    ["Version 21", "Dec 3", "Back link", [
+      `The controls sit 4px in from the page's side margins only, no longer from the top.`,
+      `On a plant page the link back home stays where it is until the page scrolls it up to 4px from the top, and stays pinned there.`,
+      `All 87 hoyas' pictures were reused.`]],
   ]},
 
   {id: "recent", nav: "Recent Work", title: "Recent Work", intro: "The latest round of changes, newest last.", list: [
@@ -12695,11 +12724,132 @@ document.addEventListener("input", e => { if(e.target.matches && e.target.matche
 function heroBack(){
   const a = document.getElementById("home-link"), bar = a && a.parentElement; if(!a) return;
   const cs = getComputedStyle(bar), r = bar.getBoundingClientRect(), left = r.left + (parseFloat(cs.paddingLeft) || 0);
-  const stick = r.top + (parseFloat(cs.paddingTop) || 0) < 4 && document.body.dataset.page !== "home";
+  const stick = r.top + (parseFloat(cs.paddingTop) || 0) < 4 && !["home", "build"].includes(document.body.dataset.page);   /* not in the flower builder */
   a.style.setProperty("--stick-left", left + "px"); a.style.setProperty("--stick-top", "4px");
   a.classList.toggle("stuck", stick);
 }
 addEventListener("scroll", () => requestAnimationFrame(heroBack), {passive: true}); addEventListener("resize", () => requestAnimationFrame(heroBack));
+/* the back link's lens map: within 14px of the pill's edge the background is pulled in from further out along the
+   edge's normal, more steeply the closer to the edge (curve 3), like light bending through a thick glass rim. Red holds
+   the sideways push, green the up and down (128 is none). Drawn again whenever the link changes size */
+function brandLens(){
+  const a = document.getElementById("home-link"), m = document.getElementById("lg-map"); if(!a || !m) return;
+  const W = a.offsetWidth, H = a.offsetHeight; if(!W || !H || m.dataset.size === W + "x" + H) return;
+  const d = 2, c = document.createElement("canvas"); c.width = W*d; c.height = H*d;
+  const g = c.getContext("2d"), img = g.createImageData(c.width, c.height), P = img.data, r = H/2, rim = 14;
+  for(let y = 0; y < c.height; y++) for(let x = 0; x < c.width; x++){
+    const px = (x + .5)/d, py = (y + .5)/d, cx = Math.min(Math.max(px, r), W - r), vx = px - cx, vy = py - H/2, len = Math.hypot(vx, vy) || 1e-6;
+    let k = Math.max(0, 1 - (r - len)/rim); k = k*k*(3 - 2*k); k = Math.pow(k, 3);
+    const o = (y*c.width + x)*4; P[o] = 128 + vx/len*k*127; P[o + 1] = 128 + vy/len*k*127; P[o + 2] = 128; P[o + 3] = 255; }
+  g.putImageData(img, 0, 0); m.setAttribute("href", c.toDataURL()); m.setAttribute("width", W); m.setAttribute("height", H); m.dataset.size = W + "x" + H;
+}
+/* only Chromium bends what's behind an element through an SVG filter; elsewhere the link keeps the plain glass */
+if(/Chrome|Chromium|Edg\//.test(navigator.userAgent)) document.documentElement.classList.add("lg-bend");
+{ const watch = () => { const a = document.getElementById("home-link"); if(a && window.ResizeObserver) new ResizeObserver(() => brandLens()).observe(a); else brandLens(); };
+  if(document.getElementById("home-link")) watch(); else addEventListener("DOMContentLoaded", watch); }
+/* the back link's glass: molded glass worked out per pixel in WebGL, the same as the Glass Shader Card. Its rim is a
+   thick glass edge whose height follows a squircle curve, h(t) = (1 - (1 - t)^4)^(1/4); light bends through it by
+   Snell's law at a refraction strength (IOR) of 3, with red and blue at 2.9 and 3.1; a Fresnel rim light of 0.7; and a
+   16-sample frost of 0.55 with red and blue split 0.54 of it apart at 280.8 degrees. A shader can't read the page, so
+   what's behind the link is drawn for it each frame from what the page knows: its background, the cards' colors and
+   corners, and their pictures and drawings (their words are not drawn). Without WebGL the link keeps its plain glass */
+const GLASS = {ew:30, ior:3, chrom:.1, rim:.7, spec:0, specPow:4, blur:.55, split:.54, splitAngle:280.8, falloff:0};
+const GLASS_FS = `precision highp float;
+uniform sampler2D u_bg; uniform vec2 u_card; uniform vec4 u_box; uniform float u_rad; uniform float u_dpr;
+uniform float u_ew, u_ior, u_chrom, u_rim, u_spec, u_specPow, u_blur, u_split, u_splitAngle, u_falloff; uniform vec2 u_mouse;
+vec3 L; float gBlur;
+float height(float t){ float s = 1.0 - t; float s4 = s*s*s*s; return pow(1.0 - s4, 0.25); }
+float bend(float sinI, float slope, float n){ float r = clamp(sinI / n, -0.9999, 0.9999); return r * inversesqrt(1.0 - r*r) - slope; }
+vec4 shape(vec2 c){ vec2 h = u_box.zw * 0.5; float rad = min(u_rad, min(h.x, h.y)); vec2 p = c - h; vec2 q = abs(p) - (h - vec2(rad));
+  vec2 o = max(q, 0.0); float len = length(o); float d = rad - len - min(max(q.x, q.y), 0.0);
+  vec2 dir = len > 1e-6 ? o / len : (q.x > q.y ? vec2(1.0, 0.0) : vec2(0.0, 1.0)); return vec4(d, sign(p) * dir, 1.0); }
+vec3 bg(vec2 c){ return texture2D(u_bg, (u_box.xy + c) / u_card).rgb; }
+vec4 glass(vec2 c){
+  vec4 s = shape(c); float sd = s.x; float edge = smoothstep(-1.0, 1.0, sd) * 0.5 + smoothstep(-0.5, 0.5, sd) * 0.5;
+  float ew = max(u_ew, 1.0); float t = clamp(sd / ew, 0.0, 1.0); vec2 outw = normalize(s.yz + 1e-6);
+  float e = 0.001; float slope = (height(clamp(t + e, 0.0, 1.0)) - height(clamp(t - e, 0.0, 1.0))) * (0.5 / e);
+  float sinI = slope * inversesqrt(1.0 + slope*slope);
+  float kG = bend(sinI, slope, u_ior) * ew, kR = bend(sinI, slope, u_ior - u_chrom) * ew, kB = bend(sinI, slope, u_ior + u_chrom) * ew;
+  vec3 col = vec3(bg(c + outw * kR).r, bg(c + outw * kG).g, bg(c + outw * kB).b);
+  vec3 N = normalize(vec3(outw * slope, 1.0)); vec3 R = reflect(-L, N);
+  col += vec3(pow(max(R.z, 0.0), u_specPow) * u_spec + pow(1.0 - N.z, 3.0) * u_rim);
+  return vec4(col * edge, edge); }
+vec4 frosted(vec2 c){
+  if(gBlur <= 0.0) return glass(c);
+  vec4 sum = glass(c);
+  for(int i = 0; i < 16; i++){ float fi = float(i) + 0.5; float a = fi * 2.39996323; float r = sqrt(fi / 16.0) * gBlur; sum += glass(c + vec2(cos(a), sin(a)) * r); }
+  return sum / 17.0; }
+void main(){
+  vec2 px = vec2(gl_FragCoord.x, u_box.w * u_dpr - gl_FragCoord.y) / u_dpr;
+  vec2 d = u_mouse - u_box.zw * 0.5; d.y -= 0.1; d = normalize(d) * max(length(d), 1.0); L = normalize(vec3(-d, length(d)));
+  float splitPx = u_blur * u_split;
+  float amount = u_falloff <= 0.0 ? 1.0 : 1.0 - clamp(shape(px).x / u_falloff, 0.0, 1.0);
+  gBlur = u_blur * amount; float sp = splitPx * amount;
+  if(sp <= 0.0){ gl_FragColor = frosted(px); return; }
+  float sa = radians(u_splitAngle); vec2 o = vec2(cos(sa), -sin(sa)) * sp;
+  vec4 lr = frosted(px + o), lg = frosted(px), lb = frosted(px - o);
+  gl_FragColor = vec4(lr.r, lg.g, lb.b, max(max(lr.a, lg.a), lb.a)); }`;
+const brandGlass = (() => {
+  let a = null, cv = null, gl = null, tex = null, U = {}, bd = null, bx = null, on = false;
+  const M = 34;   /* how far around the link the picture behind it reaches: past the widest bend */
+  function init(){
+    a = document.getElementById("home-link"); if(!a) return false;
+    cv = document.createElement("canvas"); cv.className = "lens"; cv.setAttribute("aria-hidden", "true"); a.prepend(cv);
+    gl = cv.getContext("webgl", {premultipliedAlpha: true, alpha: true, antialias: false}); if(!gl) return false;
+    const sh = (ty, src) => { const s = gl.createShader(ty); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+    const vs = sh(gl.VERTEX_SHADER, "attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }"), fs = sh(gl.FRAGMENT_SHADER, GLASS_FS); if(!vs || !fs) return false;
+    const pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr); if(!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false; gl.useProgram(pr);
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+    const l = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+    tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(w => gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    ["u_bg","u_card","u_box","u_rad","u_dpr","u_ew","u_ior","u_chrom","u_rim","u_spec","u_specPow","u_blur","u_split","u_splitAngle","u_falloff","u_mouse"].forEach(n => U[n] = gl.getUniformLocation(pr, n));
+    bd = document.createElement("canvas"); bx = bd.getContext("2d");
+    return true;
+  }
+  /* the picture behind the link: the page's color, then every card and picture that reaches into the area, in page
+     order, each where it is on screen */
+  const fit = (el, r) => { const w = el.naturalWidth || el.width, h = el.naturalHeight || el.height; if(!w || !h) return [r.left, r.top, r.width, r.height];
+    const f = getComputedStyle(el).objectFit; if(f !== "contain" && f !== "cover") return [r.left, r.top, r.width, r.height];
+    const k = (f === "contain" ? Math.min : Math.max)(r.width/w, r.height/h); return [r.left + (r.width - w*k)/2, r.top + (r.height - h*k)/2, w*k, h*k]; };
+  function backdrop(R, d){
+    const x0 = R.left - M, y0 = R.top - M, w = R.width + 2*M, h = R.height + 2*M;
+    if(bd.width !== Math.round(w*d) || bd.height !== Math.round(h*d)){ bd.width = Math.round(w*d); bd.height = Math.round(h*d); }
+    const g = bx; g.setTransform(d, 0, 0, d, -x0*d, -y0*d);
+    g.fillStyle = getComputedStyle(document.body).backgroundColor; g.fillRect(x0, y0, w, h);
+    const hit = r => r.right > x0 && r.left < x0 + w && r.bottom > y0 && r.top < y0 + h && r.width && r.height;
+    document.querySelectorAll("main .tile, main .tile img, main .tile canvas, main .tile svg").forEach(el => {
+      if(a.contains(el)) return; const r = el.getBoundingClientRect(); if(!hit(r)) return;
+      const cs = getComputedStyle(el); if(cs.visibility === "hidden" || +cs.opacity === 0) return;
+      g.save(); g.globalAlpha = +cs.opacity || 1;
+      try {
+        if(el.classList.contains("tile")){ const c = cs.backgroundColor; if(c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c)){ g.fillStyle = c; g.beginPath(); g.roundRect(r.left, r.top, r.width, r.height, parseFloat(cs.borderTopLeftRadius) || 0); g.fill(); } }
+        else if(el.tagName === "IMG"){ if(el.complete && el.naturalWidth) g.drawImage(el, ...fit(el, r)); }
+        else if(el.tagName === "CANVAS"){ g.drawImage(el, r.left, r.top, r.width, r.height); }
+      } catch(e){}
+      g.restore(); });
+  }
+  function draw(){
+    if(!a && !init()){ return; } if(!gl) return;
+    const hidden = document.body.dataset.page === "home" || !a.offsetWidth; if(hidden){ a.classList.remove("shader-on"); return; }
+    const d = Math.min(2, devicePixelRatio || 1), R = a.getBoundingClientRect(), W = R.width, H = R.height;
+    if(cv.width !== Math.round(W*d) || cv.height !== Math.round(H*d)){ cv.width = Math.round(W*d); cv.height = Math.round(H*d); }
+    backdrop(R, d);
+    try { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bd); }
+    catch(e){ a.classList.remove("shader-on"); return; }   /* a picture the page may not read: the plain glass stays */
+    gl.viewport(0, 0, cv.width, cv.height);
+    gl.uniform1i(U.u_bg, 0); gl.uniform2f(U.u_card, W + 2*M, H + 2*M); gl.uniform4f(U.u_box, M, M, W, H); gl.uniform1f(U.u_rad, H/2); gl.uniform1f(U.u_dpr, d);
+    gl.uniform2f(U.u_mouse, W*.62, -H*1.8);
+    Object.keys(GLASS).forEach(k => gl.uniform1f(U["u_" + k], GLASS[k]));
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if(!on){ on = true; } a.classList.add("shader-on");
+  }
+  /* drawn about 30 times a second while the page shows, so it follows scrolling, the turning pictures and the theme */
+  let last = 0; const loop = now => { if(!document.hidden && now - last > 33){ last = now; draw(); } requestAnimationFrame(loop); };
+  return { start(){ requestAnimationFrame(loop); } };
+})();
+if(document.getElementById("home-link")) brandGlass.start(); else addEventListener("DOMContentLoaded", () => brandGlass.start());
 let displayReady = false;
 function fitType(){
   meshHero(); posterFit(); posterTitles(); posterSwap(); matchBloomLeaf(); requestAnimationFrame(() => { heroGlow(); heroFrost(); heroBack(); });

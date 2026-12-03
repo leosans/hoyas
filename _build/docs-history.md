@@ -67,3 +67,9 @@ Added after Version 15:
       `The controls sit 4px in from the page's side margins only, no longer from the top.`,
       `On a plant page the link back home stays where it is until the page scrolls it up to 4px from the top, and stays pinned there.`,
       `All 87 hoyas' pictures were reused.`]],
+
+    ["Version 22", "Dec 3", "Glass back link", [
+      `The link back home is liquid glass: a WebGL shader molds a thick glass rim that bends what's behind it (refraction strength 3, red and blue split a little), with a frosted fill and a bright rim light, redrawn about 30 times a second so it follows scrolling and the theme.`,
+      `Where WebGL isn't available it falls back to plain glass: a 2px blur with more vivid color, a 20% tint and a bright rim. Chrome also bends the background through an SVG lens; Safari gets the same glass without the bend.`,
+      `The back link no longer pins in the flower builder.`,
+      `All 87 hoyas' pictures were reused.`]],
