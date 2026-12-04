@@ -77,3 +77,12 @@ Added after Version 15:
     ["Version 23", "Dec 3", "Back link", [
       `The liquid glass on the back link is taken out again: the link is back to its usual look. It still pins 4px from the top, and still not in the flower builder.`,
       `All 87 hoyas' pictures were reused.`]],
+
+    (Versions 24 to 38 were written in the artifact by the other session; they're in template.html's source already.)
+    ["Version 39", "Dec 4", "Poster cards only", [
+      `The poster cards are the site's only layout: the Classic Cards and Poster Cards choice is gone from Tools (the classic layout's styles are kept, unused). On the public site the Tools menu is gone with it.`,
+      `Lost plants look like the rest, marked only by their skull status icon, and stay in place in the chosen order instead of going to the end.`,
+      `The Tools menu's rows are 40px, with the buttons' spacing rule, and its card is concentric with them.`,
+      `The hero's grain is finer and a little lighter, and the title's frost blur is 10px.`,
+      `The Corona Study stays in the artifact: on the public site #corona opens the home page.`,
+      `On the public site every hoya's umbel pictures (front, three-quarter and thumbnail) were drawn again for the new peduncle colors; the single flower and leaf pictures, the name shadows and the hybrid pictures were reused.`]],

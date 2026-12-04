@@ -164,14 +164,19 @@ body[data-page="home"] .brand{opacity:0; pointer-events:none}
   transition:width var(--dur-move) var(--ease-in-out), height var(--dur-move) var(--ease-in-out), border-radius var(--dur-move) var(--ease-in-out), transform var(--dur-move) var(--ease-in-out),
     background-color var(--dur-move) var(--ease), box-shadow var(--dur-move) var(--ease), color var(--dur-color) var(--ease)}
 @media (hover:hover) and (pointer:fine){ .pop:not(.open) .pop-card:hover{--ring-now:var(--ring-ctl-hover)} }
-.pop.open .pop-card{transform:translateY(4px); border-radius:21px;   /* open, it keeps the button's glass fill, blur, outline and color; only its shape and place change */
+.pop.open .pop-card{transform:translateY(4px); border-radius:26px;   /* concentric with its 40px rows, 6px in */   /* open, it keeps the button's glass fill, blur, outline and color; only its shape and place change */
   box-shadow:0 0 0 1px var(--ring-ctl), 0 2px 4px rgb(0 0 0 / .06), 0 12px 28px -6px rgb(0 0 0 / .16)}   /* the outline, plus a soft lift */
 :root[data-mode="dark"] .pop.open .pop-card{box-shadow:0 0 0 1px var(--ring-ctl), 0 2px 4px rgb(0 0 0 / .3), 0 12px 28px -6px rgb(0 0 0 / .6)}
 
-.pop-in{position:absolute; top:0; right:0; width:var(--pop-w, 176px); padding:0 0 6px}   /* laid out at its open size from the start, so growing never reflows it */
+.pop-in{position:absolute; top:0; right:0; width:var(--pop-w, 216px); padding:0 0 6px}   /* laid out at its open size from the start, so growing never reflows it */
 .pop-top{display:flex; align-items:center; justify-content:space-between; height:var(--h-control-sm)}
-.pop-t{padding-left:16px; font:var(--fs-xs) var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); opacity:0; transition:opacity var(--dur-quick) var(--ease)}
+.pop-t{padding-left:22px; font:var(--fs-sm) var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); opacity:0; transition:opacity var(--dur-quick) var(--ease)}
 .pop.open .pop-t{opacity:1; transition:opacity var(--dur-enter) var(--ease-out) 100ms}
+/* open, the title row comes 6px in from the card's top and its icon 6px in from the right, clear of the round corner;
+   the list moves down to match */
+.pop-top{transition:transform var(--dur-move) var(--ease-in-out)} .pop-g{transition:transform var(--dur-move) var(--ease-in-out)}
+.pop.open .pop-top{transform:translateY(6px)} .pop.open .pop-g{transform:translateX(-6px)}
+.pop.open .pop-list{margin-top:8px}
 .pop-g{flex:none; width:var(--h-control-sm); height:var(--h-control-sm); padding:0; border:0; border-radius:50%; background:transparent; color:inherit; cursor:pointer;
   display:grid; place-items:center}
 .pop-g:active{transition-duration:var(--dur-press)}
@@ -183,15 +188,19 @@ body[data-page="home"] .brand{opacity:0; pointer-events:none}
 .pop:not(.open) .pop-g:focus-visible{outline:none}
 .pop-list{display:grid; gap:2px; padding:0 6px; opacity:0; transform:translateY(-4px); transition:opacity var(--dur-quick) var(--ease), transform var(--dur-quick) var(--ease)}
 .pop.open .pop-list{opacity:1; transform:none; transition:opacity var(--dur-enter) var(--ease-out) 100ms, transform var(--dur-enter) var(--ease-out) 100ms}
-.pop-list > :is(button, a){display:flex; text-decoration:none; align-items:center; justify-content:space-between; gap:var(--space-sm); height:var(--h-control-inner-sm); padding:0 12px 0 10px; border:0; border-radius:15px;
-  background:transparent; color:var(--ink); cursor:pointer; font:500 var(--fs-md)/1 var(--body); font-feature-settings:var(--inter); text-align:left;
+.pop-list > :is(button, a){display:flex; text-decoration:none; align-items:center; justify-content:space-between; gap:var(--space-sm); --btn-h:40px; --rx:20px; --edge-t:calc(var(--rx) * (1 - pi / 4)); height:var(--btn-h); padding:0 calc(14px + var(--edge-t)); border:0; border-radius:var(--rx);
+  background:transparent; color:var(--ink); cursor:pointer; font:500 var(--fs-lg)/1 var(--body); font-feature-settings:var(--inter); text-align:left;
   transition:background-color var(--dur-hover) var(--ease), transform var(--dur-hover) var(--ease)}
-@media (hover:hover) and (pointer:fine){ .pop-list > :is(button, a):hover{background:var(--sunk)} }
+@media (hover:hover) and (pointer:fine){ .pop-list > :is(button, a):hover{background:rgb(0 0 0 / .06)} :root[data-mode="dark"] .pop-list > :is(button, a):hover{background:rgb(255 255 255 / .1)} }   /* see-through: dark in light mode, light in dark mode */
 .pop-list > :is(button, a):active{transform:scale(.98); transition-duration:var(--dur-press)}
 .pop-list > button .sf{opacity:0; transform:scale(.6); transition:opacity var(--dur-quick) var(--ease), transform var(--dur-quick) var(--ease)}
 .pop-list > button[aria-checked="true"] .sf{opacity:1; transform:none}
-.pop-list > a{justify-content:flex-start; gap:var(--space-md); padding-left:12px}   /* a page link: its icon, then its name */
-.pop-tools{--pop-w:190px}
+.pop-list > a{justify-content:flex-start; gap:var(--space-md)}   /* a page link: its icon, then its name */
+/* the buttons' spacing rule: the side with words gets 14px plus the round end's optical allowance; the side with an icon
+   gets the same space as above and below the icon */
+.pop-list > :is(button, a):has(> .sf:first-child){padding-left:calc((var(--btn-h) - var(--icon-size) * var(--icon-k, 1)) / 2)}
+.pop-list > button:has(> .sf:last-child){padding-right:calc((var(--btn-h) - var(--icon-size) * var(--icon-k, 1)) / 2)}
+.pop-tools{--pop-w:240px}
 :is(.pop-g, .pop-list > button, .pop-list > a):focus-visible{outline:2px solid var(--signal); outline-offset:-2px}
 @media (prefers-reduced-motion: reduce){ .pop-card{transition-property:background-color, box-shadow, color, transform} .pop-list{transform:none} }
 :root[data-mode="dark"] :is(.btn, .seg, select, .b-name, .search){box-shadow:0 0 0 1px var(--ring-now, var(--ring-ctl))}
@@ -257,13 +266,13 @@ span.sf{vertical-align:baseline; font-family:"SF Pro","SF Pro Text",system-ui,-a
 .hero-frost{position:absolute; inset:0; z-index:-1; pointer-events:none; display:none; isolation:isolate; border-radius:inherit;
   -webkit-mask-image:var(--frost-mask); mask-image:var(--frost-mask); -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat}
 :root[data-cards="poster"] .hero-frost.on{display:block}
-.hero-frost canvas{position:absolute; inset:-16px; width:calc(100% + 32px); height:calc(100% + 32px); filter:blur(12px); -webkit-filter:blur(12px)}   /* drawn past the card's edges, so the blur doesn't fade there */
+.hero-frost canvas{position:absolute; inset:-16px; width:calc(100% + 32px); height:calc(100% + 32px); filter:blur(10px); -webkit-filter:blur(10px)}   /* drawn past the card's edges, so the blur doesn't fade there */
 .hero-frost i{position:absolute; inset:0; background:var(--tb); mix-blend-mode:overlay}   /* as the overlay copy: black, or white in the dark theme */
 .hero-mesh.live{background:none; overflow:hidden}   /* the drifting colors are drawn on their own canvas (meshDrift), clipped to the card's own corners */
 /* a fine multicolored grain over the gradient: each channel of the noise varies on its own. Blended as overlay it
    shows in the colors and all but vanishes where the box is near white */
-.hero::before{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; mix-blend-mode:overlay; opacity:.08;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2.2 0 0 0 -.6  0 2.2 0 0 -.6  0 0 2.2 0 -.6  0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.hero::before{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; mix-blend-mode:overlay; opacity:.06;   /* a finer grain (baseFrequency 1.4), a little lighter */
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2.2 0 0 0 -.6  0 2.2 0 0 -.6  0 0 2.2 0 -.6  0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
 /* a 1px inside outline: black at 5% blended color burn in light mode, white at 10% blended soft light in dark mode */
 .hero::after{content:""; position:absolute; inset:0; border-radius:inherit; corner-shape:inherit; pointer-events:none;
   box-shadow:inset 0 0 0 1px rgb(var(--hero-line, 0 0 0) / var(--hero-line-a, .05)); mix-blend-mode:color-burn}
@@ -403,13 +412,14 @@ textarea.txt{resize:vertical; min-height:88px}
 .pn-top, .pn-bot, .pn-var, .tile-link > .art-poster{display:none}
 /* with poster cards, Panchang is the display face everywhere on the site, in place of Clash Grotesk */
 :root[data-cards="poster"]{--display:"Panchang","Helvetica Neue",Arial,sans-serif}
-:root[data-cards="poster"] .tile-link:not(.pager > .tile-link){aspect-ratio:1/1; min-height:0; padding:20px; container-type:inline-size; overflow:hidden; gap:0; justify-content:space-between}
+:root[data-cards="poster"] .tile-link:not(.pager > .tile-link){aspect-ratio:1/1.16;   /* 16% taller than wide */ min-height:0; padding:20px; container-type:inline-size; overflow:hidden; gap:0; justify-content:space-between}
 :root[data-cards="poster"] .tile-link > .swatch, :root[data-cards="poster"] .tile-link > .art:not(.art-poster){display:none}
 :root[data-cards="poster"] .tile-link > div:has(> h3){position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}   /* still read out, as the card's name */
 :root[data-cards="poster"] .tile-link > .art-poster{display:block; position:absolute; z-index:2; width:102cqi; height:102cqi; left:50%; top:50%; transform:translate(-50%, -60%); object-fit:contain; pointer-events:none;
   filter:none; opacity:1; transition:none}   /* the umbel keeps its own colors: not brightened on hover, not dimmed when lost */
+:root[data-cards="poster"] .tile-link > .art-poster:not(.on){opacity:0}   /* hidden until it has loaded, then faded in (revealPic): never shown first and faded in again */
 :root[data-cards="poster"] .pn-top, :root[data-cards="poster"] .pn-bot, :root[data-cards="poster"] .pn-var{display:block; position:relative; margin:0; font-family:"Panchang", var(--display); text-transform:uppercase; line-height:1; white-space:nowrap;
-  color:color-mix(in oklch, var(--hue) var(--tm), var(--tb)); transition:color var(--dur-color) var(--ease)}
+  color:color-mix(in oklch, var(--hue) var(--tm), var(--tb)); transition:color var(--dur-color) var(--ease), opacity var(--dur-fade) var(--ease-out)}
 :root[data-cards="poster"] .pn-top{z-index:1; font-weight:500; font-size:7.2cqi}
 :root[data-cards="poster"] .pn-top:empty{display:none}
 :root[data-cards="poster"] .pn-bot{z-index:3; font-weight:700; font-size:7.2cqi; margin-top:auto}
@@ -421,9 +431,19 @@ textarea.txt{resize:vertical; min-height:88px}
 .pt-box{display:block; flex:1; min-width:0}
 :root[data-cards="poster"] .name-var{font-family:"Panchang", var(--display); font-weight:500; line-height:1; margin-top:.35em}
 .pt-lines{display:block}
+/* the hoyas' names in the name box and on the Previous and Next cards: every line trimmed to its capitals, and the same
+   gap (--nl-gap, set with the name's size) between all of them, whatever their sizes */
+:is(.name-tile, .pager) .pn-line > span, .pager .pn-top{text-box:trim-both cap alphabetic}
+.name-tile .pt-lines > .pn-line + .pn-line, .pager .pn-line + .pn-line{margin-top:var(--nl-gap, .1em)}
+:root[data-cards="poster"] .name-tile .name-head{gap:0}
+:root[data-cards="poster"] .name-tile .name-var{margin-top:var(--nl-gap, .1em)}
+:root[data-cards="poster"] .pager a{gap:0}   /* the label sits at the top and the name at the foot, so the card's own gap would only add to the gap between the name's lines */
+:root[data-cards="poster"] .pager .pn-top:not(:empty){margin-top:auto}
+:root[data-cards="poster"] .pager .pn-top:not(:empty) + .pn-bot, :root[data-cards="poster"] .pager .pn-var:not(:empty){margin-top:var(--nl-gap, .1em)}
+.pt-lines > .pt-top{font-weight:500}   /* a name box's top line: every word but the last (posterTitles) */
 .pn-line + .pn-line{margin-top:.06em}
 :root[data-cards="poster"] .tile-link > .meta{--cr:calc(var(--r) * 1.45 - 20px); --lh:16px; --pad:calc(var(--cr) - var(--lh) / 2);
-  position:relative; z-index:3; margin-top:12px; align-items:center; height:calc(var(--cr) * 2); padding:0 var(--pad) 0 calc(var(--pad) + 4px);
+  position:relative; z-index:3; margin-top:12px; align-items:center; height:calc(var(--cr) * 2); padding:0 calc((var(--cr) * 2 - 13px) / 2 + 2px) 0 calc(9px + var(--cr) * (1 - pi / 4));   /* the buttons' spacing rule: the words' side gets 14px plus the round end's optical allowance, the status icon's side the same space as above and below it */
   border-radius:var(--r-pill); corner-shape:round; background:color-mix(in oklch, var(--c, var(--line)) 50%, var(--tile));
   color:color-mix(in oklch, var(--hue) var(--tm), var(--tb)); transition:background-color var(--dur-color) var(--ease), color var(--dur-color) var(--ease)}
 /* the origin is centered on its capitals (text-box), the way the icon beside it is */
@@ -453,8 +473,7 @@ textarea.txt{resize:vertical; min-height:88px}
 .segs{display:flex; gap:3px}
 .segs i{width:10px; height:4px; border-radius:2px; background:var(--line); transition:background-color var(--dur-color) var(--ease), opacity var(--dur-color) var(--ease)}
 .segs i.on{background:var(--ink)}
-.is-dead{background:var(--sunk)}
-.is-dead .art{filter:grayscale(1); opacity:.6}
+/* lost plants look like the rest: only their status icon (a skull) tells them apart */
 .empty{grid-column:1/-1; display:flex; flex-direction:column; align-items:center; text-align:center; color:var(--ink); padding:40px 0; transition:color var(--dur-color) var(--ease)}
 .empty p{margin:0; text-wrap:balance}
 .empty .empty-hint{margin-top:6px; color:var(--muted); transition:color var(--dur-color) var(--ease)}
@@ -472,7 +491,7 @@ textarea.txt{resize:vertical; min-height:88px}
 /* the umbel at three quarters, very large, behind the name; the tile crops it */
 .name-tile > :not(.name-umbel){position:relative; z-index:1}
 .name-umbel{position:absolute; z-index:0; top:50%; right:-12%; width:min(200%, 1000px); aspect-ratio:1; pointer-events:none;
-  transform:translate(calc(var(--hx, 0) * 45%), calc(-68% - var(--hy, 0) * 45%)); transition:transform var(--dur-settle) var(--ease)}   /* Across and Up and down, from the builder */
+  transform:translate(calc(var(--hx, 0) * 45%), calc(-68% - var(--hy, 0) * 45%)); transition:transform var(--dur-settle) var(--ease), opacity var(--dur-fade) var(--ease-out)}   /* Across and Up and down, from the builder */
 .name-umbel .art{display:block; position:relative; width:100%; height:100%}
 /* the umbel is its own layer, so it carries the tile color underneath for the shadows to blend into */
 .name-umbel::before{content:""; position:absolute; inset:0; background:var(--name-bg, var(--acc))}
@@ -587,7 +606,7 @@ textarea.txt{resize:vertical; min-height:88px}
 :root[data-cards="poster"] .bloom-tile h2{position:absolute; left:var(--pt-l, 20px); right:var(--pt-r, 20px); bottom:var(--pt-b, 20px); margin:0; line-height:.8; z-index:0; pointer-events:none}
 @media (max-width:640px){ :root[data-cards="poster"] .bloom-tile .bloom-3d{order:2} }
 /* the big titles carry more of the color and less contrast than other titles: a backdrop for the pictures in front */
-:root[data-cards="poster"] .bloom-tile h2{color:color-mix(in oklch, var(--hue) 74%, var(--tb)); transition:color var(--dur-color) var(--ease)}
+:root[data-cards="poster"] .bloom-tile h2{color:color-mix(in oklch, var(--hue) 74%, var(--tb)); transition:color var(--dur-color) var(--ease), opacity var(--dur-fade) var(--ease-out)}
 /* the leaves' green is dark already: lifted a little instead of darkened, so it isn't near black on its pale card */
 :root[data-cards="poster"] .leaf-tile h2{color:color-mix(in oklch, var(--hue) 80%, #FFFFFF)}
 /* in dark mode the color shows through over the card's own, so a pale flower doesn't come out near white */
@@ -762,9 +781,31 @@ a.hyb-card:focus-visible{outline:2px solid var(--signal); outline-offset:2px}
 .pager{display:flex; gap:var(--gap); margin-top:var(--gap)}
 .pager a{flex:1; text-decoration:none; display:flex; flex-direction:column; gap:var(--space-xs); min-height:auto}
 .pager a.next{text-align:right; align-items:flex-end}
+:root[data-cards="poster"] .pager a > :is(.pn-top, .pn-bot, .pn-var){align-self:stretch; text-align:left}   /* spread across the whole card, as on the home cards */
 .pager .nm{font-family:var(--display); font-weight:700; font-size:clamp(28px,4vw,44px); line-height:1}
 :root[data-cards="poster"] .pager .nm{align-self:stretch}   /* poster names spread across the whole card, so they take its width (the next card's otherwise shrinks to nothing) */
 
+/* corona study */
+.cs-picks{display:flex; flex-wrap:wrap; gap:var(--space-xs); margin-top:var(--space-md)}
+.cs-pick{transition:background-color var(--dur-move) var(--ease), color var(--dur-color) var(--ease), transform var(--dur-hover) var(--ease)}
+.cs-pick[aria-pressed="true"]{background:var(--ink); color:var(--tile)}
+.cs-stage-t{padding:0; overflow:hidden}
+.cs-stage{height:min(72vh, 640px); border:0; border-radius:inherit}
+.cs-ref h2{font:700 clamp(24px,2.4vw,32px)/1.1 var(--display); margin:var(--space-2xs) 0 var(--space-sm)}
+.cs-ref p{line-height:1.5; margin:var(--space-sm) 0 0; max-width:60ch}
+.cs-photo{display:block; width:100%; height:auto; max-height:340px; object-fit:cover; border-radius:calc(var(--r) - 14px)}
+.cs-src, .cs-nophoto{color:var(--muted); font-size:var(--fs-sm)}
+.cs-src b{color:var(--ink); font-weight:600; margin-right:4px}
+.cs-acts{display:flex; gap:var(--space-xs); justify-content:flex-end}
+.cs-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:var(--space-lg) var(--space-xl); margin-top:var(--space-sm)}
+.cs-grp h3{font-size:var(--fs-base); font-weight:600; margin:0 0 4px}
+.cs-cols{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--space-xs); margin-top:12px}
+.cs-col{display:flex; align-items:center; gap:var(--space-xs); font-size:var(--fs-base); font-weight:500; cursor:pointer}
+.cs-col input{-webkit-appearance:none; appearance:none; width:30px; height:30px; padding:0; border:0; border-radius:50%; background:none; cursor:pointer; box-shadow:var(--ring)}
+.cs-col input::-webkit-color-swatch-wrapper{padding:0}
+.cs-col input::-webkit-color-swatch{border:0; border-radius:50%}
+.cs-col input::-moz-color-swatch{border:0; border-radius:50%}
+@media (max-width:900px){ .cs-stage{height:60vh} }
 /* flower builder */
 /* the hoya picker sits in the top right corner at a fixed width, so the name below never moves it */
 /* dropdowns: the browser's arrow is replaced by a small chevron of our own, centered in the space at the right */
@@ -778,9 +819,22 @@ canvas.art3d, img.art3d{display:block}
 /* every flower picture fades in once it has loaded, each time it is shown (even from this browser's store, where it loads at
    once): a keyframe animation rather than a transition, so it plays even when the picture is ready before its first frame */
 img.art-png{opacity:0}
+/* what's ready while the page itself fades in (pictures kept in this browser, titles whose font is in) shows with the
+   page instead of fading in again on its own a moment later */
+#view.no-fade :is(.pt-on, .bloom-tile h2, .pn-top, .pn-bot, .pn-var, img, .hero-mesh){transition:none !important}
+#view.no-fade img.art-png.on{animation:none !important}
+/* titles in the display face stay hidden until the face is in and they've been fitted, then fade in: they never jump */
+.pt-on{transition:opacity var(--dur-fade) var(--ease-out)}
+.pt-on:not(.pt-fit), :root[data-cards="poster"] .bloom-tile h2:not(.pt-fit), .tile-link:not([data-pn-key]) :is(.pn-top, .pn-bot, .pn-var){opacity:0}
+/* every other picture too (the photo reference, the builder's hoya list, the hybrids): hidden until it has fully loaded
+   and decoded, then faded in */
+img:not(.art-png){opacity:0; transition:opacity var(--dur-fade) var(--ease-out)}
+img.img-in:not(.art-png){opacity:1}
 img.art-png.on{opacity:1; animation:picIn var(--dur-fade) var(--ease-out) both}
 img.art-png.on.shown{animation:none}   /* faded in once; a card moved in the grid doesn't fade again */
 @keyframes picIn{from{opacity:0}}
+@keyframes picOut{to{opacity:0}}
+img.art-png.on.pic-old{animation:picOut var(--dur-fade) var(--ease-out) forwards; pointer-events:none}   /* the old picture fading off the new one (swapPictures) */
 img.bloom-canvas{object-fit:contain}
 .art-wait{display:block; aspect-ratio:1}
 .art-in{animation:artIn var(--dur-color) var(--ease-out) both}
@@ -880,13 +934,16 @@ img.bloom-canvas{object-fit:contain}
 .builder.mode-leaf[data-sub="leafStem"] .b-vis{grid-template-columns:5fr 7fr}   /* the single leaf, then the nodes (this part's own view, the wider one), in their usual order */
 .builder.mode-hero .b-vis{grid-template-columns:1fr}
 .b-pane{position:relative; z-index:1; min-width:0; min-height:0; overflow:hidden; border-radius:calc(var(--r) - 14px); border:1px solid rgb(0 0 0 / .1); background:var(--vis-bg); display:grid; place-items:center; transition:background-color var(--dur-color) var(--ease), border-color var(--dur-color) var(--ease)}
-.b-pane canvas{position:absolute; inset:0; width:100%; height:100%; cursor:grab; touch-action:none}
+.b-pane canvas{position:absolute; inset:0; width:100%; height:100%; cursor:grab; touch-action:none; transition:opacity var(--dur-fade) var(--ease-out)}
+/* the builder page shows first; the previews' pictures fade in once they're drawn, all together */
+.builder.b-wait .b-pane :is(canvas, .art, .axes), .builder.b-wait .name-umbel{opacity:0}
+.b-pane .axes, .b-pane > .art{transition:opacity var(--dur-fade) var(--ease-out)}
 .b-pane canvas.grab{cursor:grabbing}
 .b-pane{animation:artIn var(--dur-color) var(--ease-out) both}
 /* which views each part shows */
 .builder:not(.mode-flower) :is(.b-single, .b-umbel), .builder:not(.mode-leaf) :is(.b-lview, .b-leafv), .builder:not(.mode-hero) .b-hero,
 .builder:not(.mode-flower) .b-photo, .builder[data-sub="leafStem"] .b-lview{display:none}
-.b-hero{padding:20px; min-height:0; background:var(--name-bg, var(--acc)); display:flex; align-items:flex-start; justify-content:flex-end}
+.b-hero{padding:20px; min-height:0; background:var(--name-bg, var(--acc)); display:flex; flex-direction:column; align-items:stretch; justify-content:flex-end}   /* as the hoya page: the name across the full width, at the foot */
 .b-hero > .stage-title{position:absolute}
 .b-hero h1{font-size:clamp(40px, 7vw, 112px); align-self:stretch}   /* as wide as the box, so a long name is fitted (fitType) rather than cut off */
 .b-photo{background:var(--sunk)}
@@ -1412,7 +1469,7 @@ input.pk-range:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
 (function(){
   var R = document.documentElement, mq = matchMedia("(prefers-color-scheme: dark)");
   try{ var t = localStorage.getItem("hoya-theme"); if(t) R.setAttribute("data-theme", t); }catch(e){}
-  try{ if(localStorage.getItem("hoya-cards") === "poster") R.setAttribute("data-cards", "poster"); }catch(e){}   /* the card layout chosen in the Tools menu */
+  R.setAttribute("data-cards", "poster");   /* the poster cards are the site's only layout (the classic layout's styles are kept, unused: the doc "Bringing Back the Classic Cards" says how to restore them) */
   var tc = document.getElementById("theme-color");
   var sync = function(){ var t = R.getAttribute("data-theme"), m = t === "dark" || t === "light" ? t : (mq.matches ? "dark" : "light"); if(R.getAttribute("data-mode") !== m) R.setAttribute("data-mode", m);
     /* the phone browser's toolbar takes the page background of the mode shown (--bg) */
@@ -1427,11 +1484,11 @@ input.pk-range:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
    in localStorage when they arrive). The hero umbel goes first */
 (function(){
   try{
-    var id = location.hash.slice(1); if(!id || id.indexOf("build") === 0 || id === "design" || id === "docs") return;
+    var id = location.hash.slice(1); if(!id || id.indexOf("build") === 0 || id === "design" || id === "docs" || id === "corona") return;
     var saved = JSON.parse(localStorage.getItem("hoya-pic-srcs") || "{}")[id];
     var local = JSON.parse(localStorage.getItem("hoya-pics-local") || "[]");
     ["three", "front", "flower", "leaf"].forEach(function(k, i){
-      var src = (saved && saved[k]) || ("renders/" + id + "-" + k + ".webp?v=44");
+      var src = (saved && saved[k]) || ("renders/" + id + "-" + k + ".webp?v=45");
       if(local.indexOf(src) >= 0) return;
       var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = src;
       l.setAttribute("fetchpriority", i === 0 ? "high" : "auto"); document.head.appendChild(l);
@@ -5443,6 +5500,78 @@ const F3D = (() => {
         return pts.filter((p,i) => { const q = pts[(i+pts.length-1)%pts.length]; return Math.hypot(p[0]-q[0], p[1]-q[1]) > 1e-6; }); });
   }
 
+  /* corona, second model (the corona study, sp.cv): every lobe is one solid swept along its own midline, from its inner
+     tip (the inner process, over the anthers) out to its outer tip (the outer process), with an optional spur beyond.
+     The midline bends in its own plane: the inner process rises by its own angle, the outer process by another, curl
+     bends it more towards the tip and the spur turns sharply at its base. Along the midline the lobe has a width (seen
+     from above) and a thickness (seen from the side), both ending in the same tip shapes: a superellipse exponent per
+     end, from acute through round to truncate. Its section is a superellipse too, round to slab, and the top can be
+     scooped or domed, keeled, and the underside grooved (the revolute margins). Lengths are shares of the corona size */
+  const CV = {cvColumn:0, cvColumnW:.18, cvLift:0, cvGap:.1, cvInLen:0, cvInWidth:.6, cvInRise:0, cvInTip:0, cvInThick:1, cvWidth:.3, cvWidest:.4, cvTip:0, cvRise:0, cvCurl:0,
+    cvSpur:0, cvSpurBend:0, cvSpurW:.4, cvThick:.16, cvThickTip:1, cvBox:.3, cvDish:0, cvKeel:0, cvChannel:0, cvLine:0, cvTail:0, cvTailW:.05, cvTailRise:-20, cvTailCurl:0};
+  const cvv = (sp, k) => sp[k] == null || isNaN(+sp[k]) ? CV[k] : +sp[k];
+  /* one swept solid in its own flat frame: a runs outwards from the center, c across, z up. Returns its rings of
+     points (each [a, c, z, rel, top]: rel how far across the top, top whether it's on the upper side), its two end
+     points and how far along each ring sits (0 inner tip, 1 outer tip, above 1 the spur) */
+  function cvSweep(o){
+    const S = 1 + o.spur, NT = 240, TA = new Float32Array(NT+1), TZ = new Float32Array(NT+1), TP = new Float32Array(NT+1);
+    const sm = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0)/((e1 - e0) || 1e-6))); return t*t*(3 - 2*t); };
+    const ph = s => { const out = o.rise + o.curl*Math.PI*Math.pow(Math.max(0, (s - o.inLen)/Math.max(.05, 1 - o.inLen)), 2);
+      let p = o.inLen > .02 ? -o.inRise + (out + o.inRise)*sm(o.inLen*.55, o.inLen*1.25 + .04, s) : out;
+      if(s > 1 && o.spur > 0) p += o.spurBend*sm(0, .45, (s - 1)/o.spur);
+      return p; };
+    { let a = o.r0, z = 0; const ds = S*o.L/NT;
+      for(let i=0;i<=NT;i++){ const s = i/NT*S, p = ph(s); if(i){ const pm = ph(s - S/NT/2); a += Math.cos(pm)*ds; z += Math.sin(pm)*ds; } TA[i] = a; TZ[i] = z; TP[i] = p; } }
+    const at = s => { const f = Math.min(NT, Math.max(0, s/S*NT)), i = Math.min(NT - 1, Math.floor(f)), t = f - i;
+      return [TA[i] + (TA[i+1] - TA[i])*t, TZ[i] + (TZ[i+1] - TZ[i])*t, TP[i] + (TP[i+1] - TP[i])*t]; };
+    const sW = o.inLen + o.widest*(1 - o.inLen);   /* where the lobe is widest */
+    const sEnd = (x, q) => x <= 0 ? 1 : x >= 1 ? 0 : Math.pow(1 - Math.pow(x, q), 1/q);
+    const eIn = s => { const e = o.inLen > .02 ? Math.max(.06, o.inLen*.9) : Math.max(.06, sW*.8); return sEnd(1 - s/e, o.qi); };
+    const eOut = s => { if(s > 1) return o.spurW*Math.pow(Math.max(0, 1 - (s - 1)/o.spur), .85);
+      const v = sEnd((s - sW)/Math.max(.02, 1 - sW), o.q); return o.spur > 0 ? o.spurW + (1 - o.spurW)*v : v; };
+    const wOf = s => o.W*eIn(s)*eOut(s)*(o.inW + (1 - o.inW)*sm(o.inLen*.7, Math.max(o.inLen*.7 + .02, sW), Math.min(1, s)));
+    const tOf = s => o.T*(o.thIn + (o.thTip - o.thIn)*sm(o.inLen*.7, 1, Math.min(1, s)))*eIn(s)*eOut(s);
+    const p = o.p, NS = o.NS, NK = o.NK, rings = [], along = [];
+    const sec = (w, h, th) => { const cs = Math.cos(th), sn = Math.sin(th);
+      const c = w*Math.sign(cs)*Math.pow(Math.abs(cs), 2/p), rel = w > 1e-9 ? c/w : 0, v0 = h/2*Math.sign(sn)*Math.pow(Math.abs(sn), 2/p);
+      let v = v0;
+      if(sn > 0){ const vb = -v0; v -= o.dish*h*.6*(1 - rel*rel); v += o.keel*h*.45*Math.exp(-rel*rel/.08); v = Math.max(v, vb + .15*(v0 - vb)); }
+      else if(sn < 0){ const vt = -v0; v += o.chan*h*.7*(1 - rel*rel); v = Math.min(v, vt - .15*(vt - v0)); }
+      return [c, v, rel, sn > 0]; };
+    for(let j=1;j<NS;j++){
+      /* rings closer together towards both ends, where the shape turns fastest */
+      const u = j/NS, s = S*(1 - Math.cos(Math.PI*u))/2, [a, z, f] = at(s), w = wOf(s), h = tOf(s), ring = [];
+      for(let k=0;k<NK;k++){ const [c, v, rel, top] = sec(w, h, k/NK*Math.PI*2); ring.push([a - v*Math.sin(f), c, z + v*Math.cos(f), rel, top]); }
+      rings.push(ring); along.push(s);
+    }
+    const A0 = at(0), A1 = at(S);
+    return {rings, along, start: [A0[0], 0, A0[1]], end: [A1[0], 0, A1[1]]};
+  }
+  /* the corona's lobe and its anther tails as swept solids, for one size and detail */
+  function cvParts(sp, det){
+    const cs = sp.coronaSize, g = k => cvv(sp, k), rad = d => d*Math.PI/180, L = cs*Math.max(.05, 1 - g("cvGap"));
+    const tipQ = t => Math.pow(2, 1 + 2*Math.max(-1, Math.min(1, t)));
+    const lobe = cvSweep({r0: cs*g("cvGap"), L, inLen: g("cvInLen"), inW: g("cvInWidth"), qi: tipQ(g("cvInTip")), q: tipQ(g("cvTip")), widest: g("cvWidest"),
+      W: cs*g("cvWidth")/2, T: cs*g("cvThick"), thIn: g("cvInThick"), thTip: g("cvThickTip"), inRise: rad(g("cvInRise")), rise: rad(g("cvRise")), curl: g("cvCurl"),
+      spur: g("cvSpur"), spurBend: rad(g("cvSpurBend")), spurW: g("cvSpurW"), p: 2 + 6*Math.pow(g("cvBox"), 1.5), dish: g("cvDish"), keel: g("cvKeel"), chan: g("cvChannel"),
+      NS: Math.max(14, Math.round((30 + 20*g("cvSpur"))*det)), NK: Math.max(12, Math.round(26*det))});
+    /* the lowest point of the lobe sits on its base: the corolla, or the top of the column */
+    let zMin = 1e9, rMax = 0, zMax = -1e9; lobe.rings.forEach(R => R.forEach(q => { zMin = Math.min(zMin, q[2]); }));
+    [lobe.start, lobe.end].forEach(q => { zMin = Math.min(zMin, q[2]); });
+    const lift = cs*(g("cvColumn") + g("cvLift")) - zMin, shift = q => { q[2] += lift; };
+    lobe.rings.forEach(R => R.forEach(shift)); shift(lobe.start); shift(lobe.end);
+    lobe.rings.forEach(R => R.forEach(q => { rMax = Math.max(rMax, Math.hypot(q[0], q[1])); zMax = Math.max(zMax, q[2]); }));
+    let tail = null;
+    if(g("cvTail") > .01){
+      const gh = cs*(sp.gynoHeight == null ? .25 : sp.gynoHeight), tw = cs*g("cvTailW");
+      tail = cvSweep({r0: cs*.06, L: cs*g("cvTail"), inLen: 0, inW: 1, qi: 2, q: .8, widest: .12, W: tw/2, T: tw, thIn: 1, thTip: 1, inRise: 0, rise: rad(g("cvTailRise")), curl: g("cvTailCurl"),
+        spur: 0, spurBend: 0, spurW: 1, p: 2, dish: 0, keel: 0, chan: 0, NS: Math.max(10, Math.round(18*det)), NK: Math.max(8, Math.round(10*det))});
+      const lt = cs*g("cvColumn") + gh*.8; tail.rings.forEach(R => R.forEach(q => { q[2] += lt; rMax = Math.max(rMax, q[0]); zMax = Math.max(zMax, q[2]); })); tail.start[2] += lt; tail.end[2] += lt;
+      zMax = Math.max(zMax, tail.start[2], tail.end[2]); rMax = Math.max(rMax, tail.end[0]);
+    }
+    return {lobe, tail, rMax, zMax};
+  }
+
   /* where the gradients really start and end: the corolla's at the actual lobe tip (inside the corner point when the
      tip is rounded), the corona's at the actual inner and outer ends of a lobe. The builder's stops are shares of these */
   function gradExtents(sp){
@@ -5590,9 +5719,10 @@ const F3D = (() => {
     const bodyPow = 1 / (1 + .7*Math.abs(curl));   /* rows closer together towards the tips when they roll up */
     const nBand = Math.abs(mc) > .001 ? Math.max(4, Math.round((6 + 18*Math.abs(mc)) * detail)) : 0;
     const NR = nBody + nBand;   /* rows per column, not counting the shared center */
-    const hLim = Math.max(rs*.55, sp.coronaSize*(sp.diaDist + sp.diaLength) + .05);
+    const cvE = sp.cv ? cvParts(sp, .4) : null;   /* the second corona model's reach and height */
+    const hLim = Math.max(rs*.55, (cvE ? cvE.rMax : sp.coronaSize*(sp.diaDist + sp.diaLength)) + .05);
     const tubeRise = Math.abs(sp.coronaTube || 0)*.6*Math.max(.01, sp.coronaSize*(sp.diaDist + sp.diaLength));
-    const core = {r: sp.coronaSize*(sp.diaDist + sp.diaLength) + .03,
+    const core = cvE ? {r: cvE.rMax + .03, h: Math.max(.008 + cvE.zMax, sp.dotSize > 0 ? sp.coronaSize*(cvv(sp, "cvColumn") + (sp.gynoHeight == null ? .25 : sp.gynoHeight)) : 0)} : {r: sp.coronaSize*(sp.diaDist + sp.diaLength) + .03,
       h: Math.max(.008 + sp.coronaSize*((sp.coronaLift || 0) + (sp.coronaHeight == null ? .12 : sp.coronaHeight)*Math.max(sp.coronaThickIn == null ? 1 : sp.coronaThickIn, sp.coronaThickOut == null ? 1 : sp.coronaThickOut)
                   + sp.diaLength*.6*(Math.max(0, sp.coronaLobeCurl || 0) + Math.max(0, sp.coronaLobeBend || 0))) + tubeRise,
                   sp.dotSize > 0 ? sp.coronaSize*(sp.gynoHeight == null ? .25 : sp.gynoHeight) + (sp.coronaTube < 0 ? tubeRise : 0) : 0)};
@@ -5809,7 +5939,7 @@ const F3D = (() => {
     /* ---- gynostegium and corona: solid parts standing on the corolla. Their bases are lifted by a little more
        than the flat facets between vertices can sag below the curved surface, so neither cuts into it. Both are
        shaded by the flowers' light in the shader (litShade), so their volume reads without shading the corolla ---- */
-    const cs = sp.coronaSize, cOuter = cs*(sp.diaDist + sp.diaLength) + .02;
+    const cs = sp.coronaSize, cOuter = cs*(sp.cv ? 1 : sp.diaDist + sp.diaLength) + .02;
     const facet = cOuter / Math.max(6, 10*detail), sag = prof.bendRate(0, cOuter + .05) * facet*facet / 8;
     /* the shadows keep their depth but are tinted a little towards a part's own color instead of going plain gray: tint is that color with its brightest channel at 1
        (the corona's from the more colorful of its two colors, the gynostegium's from its own) */
@@ -5837,7 +5967,7 @@ const F3D = (() => {
       gs0 = sp.gynoStop0 || 0, gs1 = sp.gynoStop1 == null ? 1 : sp.gynoStop1;
     if(gr > .002){
       /* when the corona domes, the column grows by the dome's rise, so it still shows through the middle */
-      const H = cs * (sp.gynoHeight == null ? .25 : sp.gynoHeight) + Math.max(0, -(sp.coronaTube || 0))*.6*Math.max(.01, cs*(sp.diaDist + sp.diaLength)), gs = sp.gynoShape || 0, q = gs < 0 ? 1/(1 - gs) : 1 + 1.6*gs, base = .004 + sag;
+      const H = cs * (sp.gynoHeight == null ? .25 : sp.gynoHeight) + (sp.cv ? 0 : Math.max(0, -(sp.coronaTube || 0))*.6*Math.max(.01, cs*(sp.diaDist + sp.diaLength))), gs = sp.gynoShape || 0, q = gs < 0 ? 1/(1 - gs) : 1 + 1.6*gs, base = .004 + sag + (sp.cv ? cs*cvv(sp, "cvColumn") : 0);
       const seg = Math.max(16, Math.round(48*detail));
       const sideR = s => gr * Math.pow(Math.max(0, 1 - Math.pow(s, q)), 1/q);
       /* the profile as a 2D curve (radius, height); a tiny flat cap keeps a pointed tip from collapsing into one vertex */
@@ -5880,6 +6010,46 @@ const F3D = (() => {
     const cn = (x, y) => { const e = Rc*.004, du = sub(sheet(x+e, y), sheet(x-e, y)), dv = sub(sheet(x, y+e), sheet(x, y-e)), up = upAt(x, y, clift);
       let m = nrmz(crs(du, dv)); if(m[0]*up[0] + m[1]*up[1] + m[2]*up[2] < 0) m = m.map(v => -v); return m; };
     const cplace = (x, y, l) => { const b = sheet(x, y), m = cn(x, y), h = l - clift; return [b[0] + m[0]*h, b[1] + m[1]*h, b[2] + m[2]*h]; };
+    if(sp.cv){
+      /* corona, second model: the column, then five swept lobes, then the anther tails between them (see cvSweep) */
+      const cp = cvParts(sp, detail), base0 = .004 + sag, colH = cs*cvv(sp, "cvColumn"), colR = cs*cvv(sp, "cvColumnW");
+      const lineCol = hexRGB(sp.cvLineColor || sp.coronaTip), lineAmt = cvv(sp, "cvLine"), colCol = hexRGB(sp.cvColumnColor || sp.coronaCentre), tailCol = hexRGB(sp.cvTailColor || "#F4F1E8");
+      const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v)*t);
+      if(colH > .002 && colR > .002){
+        const seg = Math.max(14, Math.round(28*detail)), rows = [];
+        for(const [h, rr] of [[0, colR*1.12], [colH*.15, colR], [colH*.85, colR], [colH, colR*1.05]]){ const ids = [];
+          for(let k=0;k<seg;k++){ const a = k/seg*TAU, x = rr*Math.cos(a), y = rr*Math.sin(a), up = upAt(x, y, base0 + h);
+            const o = [Math.cos(a), Math.sin(a), 0], n = nrmz([o[0] + up[0]*.05, o[1] + up[1]*.05, up[2]*.05]);
+            ids.push(vtx(prof.place(x, y, base0 + h), colCol, n, CT)); }
+          rows.push(ids); }
+        for(let j=0;j<rows.length-1;j++){ for(let k=0;k<seg;k++) quad(rows[j][k], rows[j][(k+1)%seg], rows[j+1][k], rows[j+1][(k+1)%seg]); lineLoop(rows[j]); }
+        const top = rows[rows.length-1], cTop = vtx(prof.place(0, 0, base0 + colH), colCol, upAt(0, 0, base0 + colH), CT);
+        for(let k=0;k<seg;k++) face(cTop, top[k], top[(k+1)%seg]); lineLoop(top);
+      }
+      const emit = (part, angle, colOf) => {
+        const ux = Math.cos(angle), uy = Math.sin(angle), W = q => prof.place(q[0]*ux - q[1]*uy, q[0]*uy + q[1]*ux, base0 + q[2]);
+        const R = part.rings, NK = R[0].length, PW = R.map(r => r.map(W)), P0 = W(part.start), P1 = W(part.end);
+        const cen = PW.map(r => { const c = [0, 0, 0]; r.forEach(p => { c[0] += p[0]; c[1] += p[1]; c[2] += p[2]; }); return c.map(v => v/r.length); });
+        const at = (j, k) => j < 0 ? P0 : j >= PW.length ? P1 : PW[j][(k + NK) % NK];
+        const nAt = (j, k) => crs(sub(at(j+1, k), at(j-1, k)), sub(at(j, k+1), at(j, k-1)));
+        /* the surface's own direction decides which way is out, once, at the side of its middle ring (always convex):
+           a scooped top turns back towards the middle, so a point's offset from the ring's middle can't decide it */
+        const jm = PW.length >> 1, n0 = nAt(jm, 0), o0 = sub(PW[jm][0], cen[jm]), sgn = n0[0]*o0[0] + n0[1]*o0[1] + n0[2]*o0[2] < 0 ? -1 : 1;
+        const ids = PW.map((r, j) => r.map((p, k) => {
+          const n = nAt(j, k).map(v => v*sgn);
+          return vtx(p, colOf(part.along[j], R[j][k]), nrmz(n), CT); }));
+        const i0 = vtx(P0, colOf(0, [0, 0, 0, 0, true]), nrmz(sub(P0, cen[0])), CT), i1 = vtx(P1, colOf(9, [0, 0, 0, 0, true]), nrmz(sub(P1, cen[cen.length-1])), CT);
+        for(let k=0;k<NK;k++){ face(i0, ids[0][k], ids[0][(k+1)%NK]); E.push(i0, ids[0][k]); }
+        for(let j=0;j<ids.length-1;j++){ for(let k=0;k<NK;k++) quad(ids[j][k], ids[j][(k+1)%NK], ids[j+1][k], ids[j+1][(k+1)%NK]); lineLoop(ids[j]); }
+        const L = ids[ids.length-1]; lineLoop(L); for(let k=0;k<NK;k++){ face(i1, L[k], L[(k+1)%NK]); E.push(i1, L[k]); }
+      };
+      /* color runs along each lobe from its inner tip (center color) to its outer tip (tip color); the line, if any,
+         runs along the middle of the top */
+      const lobeCol = (s, q) => { const c = pick(rr, stopT(Math.min(1, s), cs0, cs1)); return lineAmt > 0 && q[4] ? mix(c, lineCol, lineAmt*Math.exp(-q[3]*q[3]/.035)) : c; };
+      for(let j=0;j<5;j++){ const ang = ROT + Math.PI + j*LOBE;
+        emit(cp.lobe, ang, lobeCol);
+        if(cp.tail) emit(cp.tail, ang + LOBE/2, () => tailCol); }
+    } else
     for(const poly of coronaOutlines(sp, tol*1.2, maxLen*.5)){
       const n = poly.length; if(n < 3) continue;
       let cx = 0, cy = 0; poly.forEach(p => { cx += p[0]; cy += p[1]; }); cx /= n; cy /= n;
@@ -6502,7 +6672,7 @@ const F3D = (() => {
     const sw = w*(.35 + .65*pk2);
     const norm = v => { const l = Math.hypot(v[0],v[1],v[2]) || 1; return [v[0]/l, v[1]/l, v[2]/l]; };
     const cross = (a,b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
-    function tube(M, pts, rad, alp, sides, slope){
+    function tube(M, pts, rad, alp, sides, slope, cols){
       sides = sides || 10; const o0 = M.P.length/3;
       /* parallel transport: each ring keeps the previous ring's side vector, so the tube never twists */
       let prev = null;
@@ -6520,7 +6690,7 @@ const F3D = (() => {
           /* where the radius changes along the tube (slope: its rate along the path) the surface leans, and so does its normal */
           if(slope){ const g = slope[j], m = norm([nx - t[0]*g, ny - t[1]*g, nz - t[2]*g]); M.N.push(m[0], m[1], m[2]); }
           else M.N.push(nx, ny, nz);
-          M.C.push(...pc); M.A.push(alp ? alp[j] : 1);
+          M.C.push(...(cols ? cols[j] : pc)); M.A.push(alp ? alp[j] : 1);
         }
       });
       for(let j=0;j<pts.length-1;j++) for(let k=0;k<sides;k++){
@@ -6584,7 +6754,10 @@ const F3D = (() => {
       if(len > fl) for(let j = 1; j <= 18; j++) ds.push(capLen + fl + (len - fl)*j/18);
       /* the cone's tip reaches a little past where the pedicels meet, so they all start inside the rachis */
       let q = tipP.slice(), dir = axis.map(v => -v), last = 0;
-      const pts = [], rad = [], alp = [], slope = [];
+      const pts = [], rad = [], alp = [], slope = [], cols = [];
+      /* the peduncle blends two colors, as the petiole does: the pedicels' color at the rachis, where they start, easing
+         into the stem's color toward its base. The rachis itself keeps the pedicels' color */
+      const stc = hexRGB(sp.leafStem || sp.leafPetiole || "#5E7A45");
       ds.forEach(d => {
         const step = d - last; last = d;
         if(d > capLen) dir = norm(lerp3(dir, [0, -1, 0], .035*step/(len/28)));   /* the stalk droops a little, as before; the cone stays straight */
@@ -6592,8 +6765,9 @@ const F3D = (() => {
         rad.push(Math.max(1e-5, radAt(d)));
         const e = Math.max(1e-4, Wd*.02); slope.push((radAt(Math.min(total, d + e)) - radAt(Math.max(0, d - e)))/(Math.min(total, d + e) - Math.max(0, d - e)));
         const t = Math.max(0, (d - capLen)/len); alp.push(pl > .01 ? (t < .4 ? 1 : 1 - Math.pow((t - .4)/.6, .9)) : 1);
+        const f = pl > .01 ? t*t*(3 - 2*t) : 0; cols.push(pc.map((v, a) => v + (stc[a] - v)*f));
       });
-      tube(STEM, pts, rad, alp, 16, slope); }
+      tube(STEM, pts, rad, alp, 16, slope, cols); }
     const pack = M => { const nv = M.P.length/3; return {P: new Float32Array(M.P), C: new Uint8Array(M.C), A: new Float32Array(M.A), I: new Uint16Array(M.I),
       N: new Float32Array(M.N), F: new Float32Array(nv), LS: new Float32Array(nv).fill(3), light: lightOf(sp, false)}; };
     /* fit: the whole structure (every flower, the pedicels and the stalk down to where it has all but faded) goes in
@@ -6630,6 +6804,10 @@ const F3D = (() => {
   /* a viewer can have its own set of named views ([turn, tilt, rotation]); the single leaf's three quarters is turned
      and tilted so the blade's face, curve, thick edge and petiole all show, and laid on a diagonal with the petiole
      down to the right, clear of the view buttons */
+  /* a page with several 3D views (the builder) draws each one's first picture in its own frame, so the page shows at
+     once and the views appear just after, instead of everything waiting for all of them */
+  const firstQ = []; let firstT = 0;
+  const firstDraw = fn => { firstQ.push(fn); if(!firstT) firstT = requestAnimationFrame(function tick(){ const f = firstQ.shift(); if(f) f(); firstT = firstQ.length ? requestAnimationFrame(tick) : 0; }); };
   function mount(canvas, startView, fixed, views){
     const VW = Object.assign({}, VIEWS, views || {});
     const gl = canvas.getContext("webgl", {antialias:true, alpha:true, premultipliedAlpha:true, preserveDrawingBuffer:!!fixed});
@@ -6675,7 +6853,10 @@ const F3D = (() => {
       st.parts.forEach(pt => { ["p","c","a","i","e","r","nb","fb","sb","lb","hb","kb"].forEach(k => pt[k] && gl.deleteBuffer(pt[k])); if(pt.tex) gl.deleteTexture(pt.tex); });
       st.parts = list; draw();
     }
-    function draw(){ drawNow(); if(st.watch) st.watch(st.ty, st.tp, st.tr); }   /* watch: told where the view is heading, every time it draws */
+    let first = !fixed, queued = false;
+    function draw(){
+      if(first){ if(!queued){ queued = true; firstDraw(() => { first = false; if(canvas.isConnected) draw(); }); } return; }
+      drawNow(); if(st.watch) st.watch(st.ty, st.tp, st.tr); }   /* watch: told where the view is heading, every time it draws */
     function drawNow(){
       const dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 1)), w = fixed || Math.round(canvas.clientWidth*dpr), h = fixed || Math.round(canvas.clientHeight*dpr);
       if(canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; }
@@ -7817,7 +7998,7 @@ const F3D = (() => {
       lob.pts.forEach((p, i) => { if(l && !i) return; d += (d ? "L" : "M") + (R*(p[0]*c - p[1]*s)).toFixed(2) + " " + (R*(p[0]*s + p[1]*c)).toFixed(2); }); }
     return d + "Z";
   }
-  return {umbelPedLength, mount, build, stillOf, cached, flowerStill, leafStill, frameTo, shingleScene, leafTexture, leafOutline, peltateLeaf, gradExtents, corollaPath, leafScene, flowerOnly, leafOutline, leafFlat};
+  return {CV, pending: () => firstQ.length + (firstT ? 1 : 0), umbelPedLength, mount, build, stillOf, cached, flowerStill, leafStill, frameTo, shingleScene, leafTexture, leafOutline, peltateLeaf, gradExtents, corollaPath, leafScene, flowerOnly, leafOutline, leafFlat};
 })();
 
 /* Even spacing over the dome (centroidal Voronoi, or Lloyd relaxation). The dome is covered with a fine,
@@ -7945,7 +8126,7 @@ function umbel(p, view){
    A plant with a saved design shows the pictures saved with it (uploaded to the site's assets when the design was
    saved); every other plant shows the pictures that ship with the site, drawn from its photo-based design.
    RENDER_V goes up whenever the 3D drawing itself changes, so older pictures are drawn again */
-const RENDER_V = 42, RENDERS_V = 44, PIC_KINDS = ["front", "three", "flower", "leaf", "thumb"];
+const RENDER_V = 43, RENDERS_V = 45, PIC_KINDS = ["front", "three", "flower", "leaf", "thumb"];
 function picSrc(p, kind, live){
   const o = OVERRIDES[p.name];
   /* a saved single flower drawn before the current framing is drawn here and now, until the background redraw replaces it */
@@ -8023,10 +8204,11 @@ document.addEventListener("animationend", e => {
 }, true);
 function revealPic(el){
   if(el.closest("[data-gate]")) return;   /* on a hoya page the pictures wait for each other (gatePictures) */
-  const go = () => requestAnimationFrame(() => el.classList.add("on"));
+  const go = () => requestAnimationFrame(() => { if(el.closest("#view.no-fade")) el.classList.add("shown"); el.classList.add("on"); });
   if(el.decode) el.decode().then(go, go); else go();
 }
-document.addEventListener("load", e => { const el = e.target; if(el.classList && el.classList.contains("art-png")){ revealPic(el); const src = el.dataset.src; keepPicture(src); } }, true);
+document.addEventListener("load", e => { const el = e.target; if(el.classList && el.classList.contains("art-png")){ revealPic(el); const src = el.dataset.src; keepPicture(src); }
+  else if(el.tagName === "IMG" && !el.classList.contains("img-in")){ const go = () => requestAnimationFrame(() => el.classList.add("img-in")); if(el.decode) el.decode().then(go, go); else go(); } }, true);
 /* a hoya page's pictures (the umbel, the flower, the leaves) fade in together, once every one of them has loaded and
    decoded, rather than each as it arrives. One that can't load doesn't hold the others back; after 10 seconds they show
    whatever is ready */
@@ -8040,19 +8222,29 @@ function gatePictures(root){
     img.addEventListener("load", dec, {once: true}); img.addEventListener("error", res, {once: true});
   });
   const open = () => { if(root.dataset.gate !== String(run)) return; delete root.dataset.gate;
-    requestAnimationFrame(() => imgs.forEach(img => { if(img.isConnected && img.complete && img.naturalWidth) img.classList.add("on"); })); };
+    requestAnimationFrame(() => imgs.forEach(img => { if(img.isConnected && img.complete && img.naturalWidth){ if(img.closest("#view.no-fade")) img.classList.add("shown"); img.classList.add("on"); } })); };
   Promise.race([Promise.all(imgs.map(ready)), new Promise(r => setTimeout(r, 10000))]).then(open);
 }
 /* when saved designs change, only the pictures (and tile colors) of the plants that changed are swapped, in place: the
    new picture is loaded first, so the old one stays until it can be replaced, and nothing else on the page is redrawn */
 function swapPictures(names){
+  HOME_KEEP = null;   /* a kept home page would show the old pictures */
   for(const name of names){
     const p = DATA.find(x => x.name === name); if(!p) continue;
     { const h = "#" + slug(name), c = CARDS.get(h); if(c && !c.isConnected) CARDS.delete(h); }   /* a card set aside is drawn fresh when it returns */
     document.querySelectorAll(`img.art-png[data-pic="${CSS.escape(name)}"]`).forEach(el => {
       const src = picSrc(p, el.dataset.kind, true); if(el.dataset.src === src) return;
       const url = PIC_LOCAL.get(src) || src;
-      const pre = new Image(); pre.onload = () => { el.dataset.src = src; el.classList.remove("on"); el.src = url; }; pre.src = url;   /* the load that follows fades the new picture in */
+      /* the new picture is loaded and decoded first, then put in place under a copy of the old one, which fades out over
+         it: the picture never blinks out. A picture not yet shown (still waiting to fade in) just takes the new one */
+      const pre = new Image(); pre.src = url;
+      (pre.decode ? pre.decode() : new Promise((r, j) => { pre.onload = r; pre.onerror = j; })).then(() => {
+        if(!el.isConnected) return;
+        const showing = el.classList.contains("on") && getComputedStyle(el).position === "absolute";
+        if(showing){ const old = el.cloneNode(); old.classList.remove("shown"); old.classList.add("pic-old"); old.removeAttribute("id"); old.setAttribute("aria-hidden", "true"); old.alt = "";
+          el.after(old); old.addEventListener("animationend", () => old.remove(), {once: true}); setTimeout(() => old.remove(), 1200); }
+        el.dataset.src = src; el.src = url;
+      }).catch(() => {});
     });
     const tile = document.querySelector(`a.tile-link[href="#${slug(name)}"]`), c = accentOf(name);
     if(tile && c){ tile.style.setProperty("--c", c); tile.style.setProperty("--on", lum(c) > .4 ? "#000000" : "#FFFFFF"); tile.style.setProperty("--art-f", lum(c) > .4 ? "brightness(.55) saturate(1.2)" : "brightness(2.4) saturate(.6)"); }
@@ -8583,12 +8775,18 @@ function meshWarp(m, aspect){
     return [s, t]; };
   return {fwd, inv};
 }
-function meshGL(m, P, warp, hold, W, H){
+function meshGL(m, P, warp, hold, W, H, dens = 40){
   const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-  const gl = cv.getContext("webgl", {premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: true}); if(!gl) return null;
+  /* nothing reads this canvas back while it moves (the frost has its own small canvas), so its picture isn't kept
+     between frames, which saves a copy every frame */
+  const gl = cv.getContext("webgl", {premultipliedAlpha: true, preserveDrawingBuffer: false, antialias: true}); if(!gl) return null;
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
   const pr = gl.createProgram();
-  gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p; attribute vec4 c; varying vec4 v; void main(){ v = c; gl_Position = vec4(p, 0., 1.); }"));
+  const NQ = P.length;
+  /* each corner of the net mixes its four color points by its own weights, here on the GPU: changing the colors (the
+     drift) then only sends the points' colors, never the whole net */
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, `attribute vec2 p; attribute vec4 ci; attribute vec4 cw; uniform vec4 u_q[${NQ}]; varying vec4 v;
+    void main(){ v = u_q[int(ci.x)]*cw.x + u_q[int(ci.y)]*cw.y + u_q[int(ci.z)]*cw.z + u_q[int(ci.w)]*cw.w; gl_Position = vec4(p, 0., 1.); }`));
   gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision highp float; varying vec4 v;
     float g(float x){ x = clamp(x, 0., 1.); return x <= .0031308 ? 12.92*x : 1.055*pow(x, 1./2.4) - .055; }
     void main(){ float a = max(v.w, 1e-4); vec3 o = v.xyz/a;
@@ -8597,18 +8795,15 @@ function meshGL(m, P, warp, hold, W, H){
       gl_FragColor = vec4(c*v.w, v.w); }`));
   gl.linkProgram(pr); if(!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null; gl.useProgram(pr);
   /* the net runs past the outer points on every side, so the mesh covers the card wherever the waves carry it */
-  const s0 = -2, s1 = m.NX + 1, t0 = -2, t1 = m.NY + 1, NS = Math.round((s1 - s0)*60), NT = Math.round((t1 - t0)*60);
-  const pos = new Float32Array((NS + 1)*(NT + 1)*2), col = new Float32Array((NS + 1)*(NT + 1)*4);
-  const WI = new Uint16Array((NS + 1)*(NT + 1)*4), WK = new Float32Array((NS + 1)*(NT + 1)*4);   /* each corner's four color points and their weights, kept so the colors can change without rebuilding the net */
+  const s0 = -2, s1 = m.NX + 1, t0 = -2, t1 = m.NY + 1, NS = Math.round((s1 - s0)*dens), NT = Math.round((t1 - t0)*dens);   /* 40 a unit: about 10px a step on the card, smooth and light to draw; the frost, tiny and blurred, needs far fewer */
+  const pos = new Float32Array((NS + 1)*(NT + 1)*2), WI = new Float32Array((NS + 1)*(NT + 1)*4), WK = new Float32Array((NS + 1)*(NT + 1)*4);   /* each corner's four color points and their weights */
   for(let b = 0; b <= NT; b++) for(let a = 0; a <= NS; a++){
     const s = s0 + (s1 - s0)*a/NS, t = t0 + (t1 - t0)*b/NT, n = b*(NS + 1) + a, [x, y] = warp.fwd(s, t);
     pos[n*2] = x/(m.NX - 1)*2 - 1; pos[n*2 + 1] = 1 - y/(m.NY - 1)*2;
     const GX = (m.grid || m).NX, GY = (m.grid || m).NY;   /* the color points may be a finer grid laid over the same mesh */
     const gx = Math.min(Math.max(s, 0), m.NX - 1)*(GX - 1)/(m.NX - 1), gy = Math.min(Math.max(t, 0), m.NY - 1)*(GY - 1)/(m.NY - 1);
     const i0 = Math.min(Math.floor(gx), GX - 2), j0 = Math.min(Math.floor(gy), GY - 2), tx = hold(gx - i0), ty = hold(gy - j0);
-    const A = P[j0*GX + i0], B = P[j0*GX + i0 + 1], C = P[(j0 + 1)*GX + i0], E = P[(j0 + 1)*GX + i0 + 1];
     const k0 = (1 - tx)*(1 - ty), k1 = tx*(1 - ty), k2 = (1 - tx)*ty, k3 = tx*ty;
-    for(let d = 0; d < 4; d++) col[n*4 + d] = A[d]*k0 + B[d]*k1 + C[d]*k2 + E[d]*k3;
     const c4 = j0*GX + i0; WI[n*4] = c4; WI[n*4 + 1] = c4 + 1; WI[n*4 + 2] = c4 + GX; WI[n*4 + 3] = c4 + GX + 1;
     WK[n*4] = k0; WK[n*4 + 1] = k1; WK[n*4 + 2] = k2; WK[n*4 + 3] = k3;
   }
@@ -8617,17 +8812,21 @@ function meshGL(m, P, warp, hold, W, H){
   if(!gl.getExtension("OES_element_index_uint")) return null;
   const buf = (data, name, size) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
     const l = gl.getAttribLocation(pr, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, 0, 0); };
-  buf(pos, "p", 2); buf(col, "c", 4); const cb = gl.getParameter(gl.ARRAY_BUFFER_BINDING);
+  buf(pos, "p", 2); buf(WI, "ci", 4); buf(WK, "cw", 4);
+  const uq = gl.getUniformLocation(pr, "u_q"), setQ = Q => { const f = new Float32Array(NQ*4); Q.forEach((q, i) => f.set(q, i*4)); gl.uniform4fv(uq, f); };
   const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
   const draw = () => { gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_INT, 0); };
-  draw();
-  /* new colors for the points (the same layout): only the colors are worked out again and drawn */
-  cv.recolor = Q => { for(let n = 0, N = col.length/4; n < N; n++){ const o = n*4, a = Q[WI[o]], b = Q[WI[o + 1]], c = Q[WI[o + 2]], e = Q[WI[o + 3]], k0 = WK[o], k1 = WK[o + 1], k2 = WK[o + 2], k3 = WK[o + 3];
-      col[o] = a[0]*k0 + b[0]*k1 + c[0]*k2 + e[0]*k3; col[o + 1] = a[1]*k0 + b[1]*k1 + c[1]*k2 + e[1]*k3; col[o + 2] = a[2]*k0 + b[2]*k1 + c[2]*k2 + e[2]*k3; col[o + 3] = a[3]*k0 + b[3]*k1 + c[3]*k2 + e[3]*k3; }
-    gl.bindBuffer(gl.ARRAY_BUFFER, cb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, col); draw(); };
+  setQ(P); draw();
+  /* new colors for the points (the same layout): only the 16 colors are sent, and the GPU mixes them */
+  cv.recolor = Q => { setQ(Q); draw(); }; cv.setQ = setQ;
+  /* the frost: a solid color first (the card under the gradient), then the gradient drawn over it in each of the given
+     rectangles, blended as layers are */
+  cv.paint = (bg, rects) => { gl.disable(gl.BLEND); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(bg[0]*bg[3], bg[1]*bg[3], bg[2]*bg[3], bg[3]); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    rects.forEach(r => { gl.viewport(...r); gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_INT, 0); }); gl.disable(gl.BLEND); };
   return cv;
 }
-let meshKey = "", meshURL = "", meshSoftURL = "", meshTimer = 0, driftRun = 0;
+let meshKey = "", meshURL = "", meshSoftURL = "", meshTimer = 0, driftRun = 0, meshCache = null;
 /* the colors drift: each point's color moves on to the next point along a loop that visits every point once, stepping
    only between neighbors, so every color travels through the whole mesh and comes back, at a steady pace (6s a step).
    The moving picture is the GPU's own canvas, drawn over the still one; with reduced motion, or without the GPU,
@@ -8638,22 +8837,38 @@ function meshDrift(layer, cv, m, P){
   const loop = [[0,0],[1,0],[2,0],[3,0],[3,1],[2,1],[1,1],[1,2],[2,2],[3,2],[3,3],[2,3],[1,3],[0,3],[0,2],[0,1]].map(([i, j]) => j*4 + i);
   const N = loop.length, STEP = 6000, Q = P.map(v => v.slice()), t0 = performance.now();
   Object.assign(cv.style, {position: "absolute", inset: "0", width: "100%", height: "100%", display: "block"}); layer.append(cv); layer.classList.add("live");
-  let last = 0;
+  let last = 0, seen = true;
+  /* while the card is out of sight (scrolled away, or another page is showing) the colors don't move */
+  if(window.IntersectionObserver){ const io = new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if(!layer.isConnected || run !== driftRun) io.disconnect(); }); io.observe(layer); }
   const frame = now => {
     if(run !== driftRun || !layer.isConnected) return;
-    if(now - last > 33 && !document.hidden){ last = now;
+    if(seen && now - last > 41 && !document.hidden){ last = now;   /* about 24 times a second: plenty for a color moving over 6s */
       const f = (now - t0)/STEP, s = Math.floor(f), e = f - s;   /* steady: time itself, no easing, so the drift never pauses */
       for(let i = 0; i < N; i++){ const a = P[loop[((i - s) % N + N) % N]], b = P[loop[((i - s - 1) % N + N) % N]], q = Q[loop[i]];
         for(let d = 0; d < 4; d++) q[d] = a[d] + (b[d] - a[d])*e; }
-      cv.recolor(Q); frostPaint(cv); }
+      cv.recolor(Q); if(cv.frost) cv.frost.setQ(Q); frostPaint(cv); }
     requestAnimationFrame(frame); };
   requestAnimationFrame(frame);
 }
 function meshHero(){
   const hero = document.querySelector(".hero"), layer = hero && hero.querySelector(".hero-mesh"); if(!layer) return;
-  const dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(hero.clientWidth*dpr), H = Math.round(hero.clientHeight*dpr);
+  /* drawn at one pixel per CSS pixel, also on Retina screens: it's a soft gradient under grain, so the sharper copy only
+     cost four times the work every frame without showing */
+  const dpr = 1, W = Math.round(hero.clientWidth*dpr), H = Math.round(hero.clientHeight*dpr);
   if(!W || !H) return;
-  const key = hero.dataset.mesh + W + "x" + H + document.documentElement.dataset.mode; if(key === meshKey && layer.classList.contains("on")) return;
+  const key = hero.dataset.mesh + W + "x" + H + document.documentElement.dataset.mode;
+  /* the gradient is stretched over the card, so a card a few pixels off the size it was made for keeps it: it's made
+     again only for another day's mesh, the other theme, or a size more than 6% off */
+  const same = c => c && c.mesh === hero.dataset.mesh && c.mode === document.documentElement.dataset.mode && Math.abs(c.W - W) <= c.W*.06 && Math.abs(c.H - H) <= c.H*.06;
+  if(layer.classList.contains("on") && same(meshCache)) return;
+  /* coming back to the home page: the gradient already made today goes straight back in (and carries on drifting),
+     showing with the page rather than the card showing blank while it's made again */
+  if(same(meshCache) && meshURL){
+    clearTimeout(meshTimer); meshKey = key;
+    hero.style.setProperty("--day-bg", `url("${meshURL}")`); if(meshSoftURL) hero.style.setProperty("--day-bg-soft", `url("${meshSoftURL}")`);
+    layer.style.transition = "none"; layer.classList.add("on"); layer.offsetWidth; layer.style.transition = "";
+    meshDrift(layer, meshCache.out, meshCache.m, meshCache.P); frostPaint(meshCache.out); return;
+  }
   clearTimeout(meshTimer);   /* while the box is being resized, it is drawn again once it settles */
   meshTimer = setTimeout(() => {
     meshKey = key;
@@ -8698,6 +8913,10 @@ function meshHero(){
     }
     cx.putImageData(img, 0, 0); return cv;
     })();
+    /* the frost's own small copy of the mesh, drawn by the GPU, so the moving gradient is never copied back from it */
+    frostBg = null;   /* the card under it may have changed with the theme */
+    if(out.recolor){ const fw = Math.round((W + 2*FROST_E)*FROST_K), fh = Math.round((H + 2*FROST_E)*FROST_K); out.frost = meshGL(m, P, warp, hold, fw, fh, 10); }
+    meshCache = {key, out, m, P, W, H, mesh: hero.dataset.mesh, mode: document.documentElement.dataset.mode};
     meshDrift(layer, out, m, P); frostPaint(out);
     out.toBlob(bl => { if(!bl || !hero.isConnected) return; const url = URL.createObjectURL(bl), old = meshURL; meshURL = url;
       hero.style.setProperty("--day-bg", `url("${url}")`); layer.classList.add("on");
@@ -8743,12 +8962,17 @@ function hue(hex){
   return (h+30)%360;
 }
 /* component: plant card (home grid), also shown in the design system page */
+/* the Previous and Next cards' names: in the poster cards set as on the home cards (posterFit), every word but the
+   last on top, the last word large below it, then the color form; otherwise one line */
+const pagerName = p => document.documentElement.dataset.cards === "poster"
+  ? `<div><h3>${esc(nameTitle(p))}</h3>${nameVar(p) ? `<p class="card-var">${esc(nameVar(p))}</p>` : ""}</div><p class="pn-top" aria-hidden="true">${esc(nameTitle(p).trim().split(/\s+/).slice(0, -1).join(" "))}</p><p class="pn-bot" aria-hidden="true"></p><p class="pn-var" aria-hidden="true"></p>`
+  : `<span class="nm">${esc(p.name)}</span>`;
 function plantCard(p){
   const f = filled(p);
   const c = accentOf(p.name), vars = c ? `--c:${c}; --on:${lum(c) > .4 ? "#000000" : "#FFFFFF"}; --art-f:${lum(c) > .4 ? "brightness(.55) saturate(1.2)" : "brightness(2.4) saturate(.6)"}` : "";
   return `<a class="tile tile-link${p.status==="Dead"?" is-dead":""}" href="#${slug(p.name)}" style="${vars}">
     <span class="swatch" aria-hidden="true"></span>
-    ${umbel(p, "thumb")}${picImg(p, "front", "art art3d art-poster", "Umbel of flowers in the colors of " + p.name).replace("<img ", '<img loading="lazy" ')}
+    ${document.documentElement.dataset.cards === "poster" ? "" : umbel(p, "thumb")}${picImg(p, "front", "art art3d art-poster", "Umbel of flowers in the colors of " + p.name).replace("<img ", '<img loading="lazy" ')}
     <div><h3>${esc(nameTitle(p))}</h3>${nameVar(p) ? `<p class="card-var">${esc(nameVar(p))}</p>` : ""}</div>
     <p class="pn-top" aria-hidden="true">${esc(nameTitle(p).trim().split(/\s+/).slice(0, -1).join(" "))}</p><p class="pn-bot" aria-hidden="true"></p><p class="pn-var" aria-hidden="true"></p>
     <div class="meta"><span class="origin-mini">${esc(hybridParents(p) ? "Hybrid" : originShort(p.origin))}</span>${statusIcon(p)}
@@ -8764,8 +8988,7 @@ function fillGrid(){
     (!q || fold([p.name, trAll(p.origin), (hybridParents(p) || []).map(x => "hybrid " + x.name + " " + trAll(x.origin)).join(" "), trAll(p.bloom), trAll(p.scent || ""), trAll((scent(p)||{}).word || "")].join(" ")).includes(q)));
   if(state.sort==="az") list.sort((a,b)=>a.name.localeCompare(b.name));
   if(state.sort==="color") list.sort((a,b)=>hue(accentOf(a.name))-hue(accentOf(b.name)));
-  /* lost plants go together at the end, in the same order */
-  const alive = list.filter(p => p.status !== "Dead"), lost = list.filter(p => p.status === "Dead");
+  /* lost plants stay in place among the rest: one list, in the chosen order */
   const grid = document.getElementById("grid");
   if(list.length){
     /* the cards already drawn are kept and only reordered (or set aside and brought back), so their pictures never reload,
@@ -8773,7 +8996,7 @@ function fillGrid(){
     const tmp = document.createElement("div");
     grid.querySelectorAll(":scope > a.tile-link").forEach(a => CARDS.set(a.getAttribute("href"), a));
     grid.querySelector(":scope > .empty")?.remove();
-    const want = alive.concat(lost).map(p => { const h = "#" + slug(p.name);
+    const want = list.map(p => { const h = "#" + slug(p.name);
       let el = CARDS.get(h); if(!el){ tmp.innerHTML = plantCard(p); el = tmp.firstElementChild; CARDS.set(h, el); } return el; });
     const keep = new Set(want);
     [...grid.children].forEach(el => { if(!keep.has(el)) el.remove(); });
@@ -8963,6 +9186,7 @@ function soilPot(){
     <defs>${boxes.join("")}</defs>${out.join("")}</svg>`;
   return SOIL_SVG;
 }
+idle().then(() => { try{ soilPot(); }catch(e){} });   /* worked out while the home page is idle, so opening a hoya doesn't wait for it */
 function soilKey(){
   return `<ul class="soil-key">${SOIL.slice().reverse().map(L => `<li><i style="background:${L.color}"></i>${L.label}<span>${Math.round(L.share*100)}%</span></li>`).join("")}</ul>`;
 }
@@ -9133,8 +9357,8 @@ function renderPlant(p){
     <div class="tile s12"><p class="label">${icon("sources")}Sources</p><div class="links">${links.join("") || `<p class="none notes">No source linked</p>`}</div></div>
   </section>
   <nav class="pager" aria-label="More Hoyas">
-    <a class="tile tile-link" href="#${slug(prev.name)}" style="--c:${accentOf(prev.name)}; --on:${lum(accentOf(prev.name))>.4?"#000000":"#FFFFFF"}"><span class="label">← Previous</span><span class="nm">${esc(prev.name)}</span></a>
-    <a class="tile tile-link next" href="#${slug(next.name)}" style="--c:${accentOf(next.name)}; --on:${lum(accentOf(next.name))>.4?"#000000":"#FFFFFF"}"><span class="label">Next →</span><span class="nm">${esc(next.name)}</span></a>
+    <a class="tile tile-link" href="#${slug(prev.name)}" style="--c:${accentOf(prev.name)}; --on:${lum(accentOf(prev.name))>.4?"#000000":"#FFFFFF"}"><span class="label">← Previous</span>${pagerName(prev)}</a>
+    <a class="tile tile-link next" href="#${slug(next.name)}" style="--c:${accentOf(next.name)}; --on:${lum(accentOf(next.name))>.4?"#000000":"#FFFFFF"}"><span class="label">Next →</span>${pagerName(next)}</a>
   </nav>`;
 }
 
@@ -10485,7 +10709,7 @@ let titleEn = document.title;
 function trTitle(){ const t = document.title, pt = LANG === "pt" && trPT(t); if(pt && t !== pt){ titleEn = t; document.title = pt; } else if(LANG === "en" && t !== titleEn && trPT(titleEn) === t) document.title = titleEn; }
 new MutationObserver(trTitle).observe(document.querySelector("title"), {childList: true, characterData: true, subtree: true});
 function setLang(l){
-  LANG = l; try{ localStorage.setItem("hoya-lang", l); }catch(e){}
+  HOME_KEEP = null; LANG = l; try{ localStorage.setItem("hoya-lang", l); }catch(e){}
   document.documentElement.lang = l === "pt" ? "pt-BR" : "en";
   trTree(document.body); trTitle(); syncLangButton();
   requestAnimationFrame(() => { fitType(); moveSegThumb(true); });   /* the words changed length: the big type is fitted again and the segmented controls' thumbs resized */
@@ -10560,12 +10784,8 @@ function headerLang(l){
 })();
 /* the pages button: the same circle, growing into a card with the design system and the flower builder */
 (() => { const w = document.getElementById("tools"); if(!w) return;
-  /* the card layout: the classic cards or the poster cards, kept in this browser */
+  /* (the Classic Cards and Poster Cards choice is gone: the poster cards are the only layout) */
   const list = w.querySelector(".pop-list");
-  list.insertAdjacentHTML("beforeend", `<div class="pop-sep" role="separator"></div>
-      <button type="button" role="menuitemradio" data-cards="classic"><span>Classic Cards</span>${sf("check")}</button>
-      <button type="button" role="menuitemradio" data-cards="poster"><span>Poster Cards</span>${sf("check")}</button>`);
-  syncCardsButton();
   bindPop(w);
   list.addEventListener("click", e => { if(e.target.closest("a")) popOpen(w, false);
     const b = e.target.closest("[data-cards]"); if(!b) return;
@@ -10934,6 +11154,7 @@ function showSection(k, first){
   document.querySelectorAll("#b-seg1 [data-level]").forEach(x => { const on = x.dataset.level === level.k; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; });
   document.querySelectorAll(".b-seg2 > [data-sec]").forEach(x => { const on = x.dataset.sec === sec.k; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; });
   ["flower", "leaf", "hero", "info"].forEach(m => b.classList.toggle("mode-" + m, level.k === m));
+  if(level.k === "hero" && B.heroDirty && !B.wait) drawHero(B.spec);
   b.dataset.sub = sec.k;
   /* phones: the row of views starts again at its first view when what it shows changes */
   if(first || prevLevel !== level.k || sec.k === "leafStem" || B.prevSub === "leafStem"){ const v = document.getElementById("b-vis"); requestAnimationFrame(() => { v.scrollLeft = 0; }); }
@@ -11148,7 +11369,7 @@ function syncPicker(){
 }
 let drawPending = false;
 function drawBuilder(){
-  if(drawPending) return; drawPending = true;
+  if(B.wait || drawPending) return; drawPending = true;
   requestAnimationFrame(() => {
     drawPending = false;
     const sp = B.spec, el = document.getElementById("b-cluster"); if(!el) return;
@@ -11185,10 +11406,13 @@ function drawHero(sp){
   u.style.setProperty("--hx", sp.heroX || 0); u.style.setProperty("--hy", sp.heroY || 0);
   const n = nameColors(B.plant, sp.accent); tile.style.setProperty("--name-bg", n.bg); tile.style.setProperty("--on", n.on); tile.style.setProperty("--name-ink", n.ink);
   clearTimeout(heroTimer);
+  /* the picture behind the name is made only while the Name Box tab is open; opening the tab makes it then */
+  if(!tile.clientWidth){ B.heroDirty = true; return; } B.heroDirty = false;
   heroTimer = setTimeout(() => {
     if(!document.body.contains(u)) return;
     const src = F3D.stillOf(sp, B.plant.name, "three", true); if(!src) return;   /* without hairs here only: the saved picture on the hoya page keeps them */
-    const make = cls => { const c = document.createElement("canvas"); c.width = c.height = src.width; c.className = cls; c.getContext("2d").drawImage(src, 0, 0); return c; };
+    const fresh = !u.querySelector("canvas");   /* the first picture fades in; later ones just replace it */
+    const make = cls => { const c = document.createElement("canvas"); c.width = c.height = src.width; c.className = cls + (fresh ? " art-in" : ""); c.getContext("2d").drawImage(src, 0, 0); return c; };
     u.replaceChildren(make("nu-sh nu-mul"), make("nu-sh nu-ovl"), make("art art3d"));
   }, 160);
 }
@@ -11599,6 +11823,7 @@ async function deleteHoya(){
 /* after hoya info changes: the open page shows it. The builder updates only its name row and name preview in place (so
    unsaved design changes stay); a hoya page is drawn again if it's the hoya that changed; home is drawn again */
 function plantsChanged(changed){
+  HOME_KEEP = null;   /* a kept home page would show the old details */
   if(!changed || !changed.size) return;
   const id = location.hash.slice(1);
   if(id === "build" || id.startsWith("build-")){
@@ -11612,7 +11837,7 @@ function plantsChanged(changed){
     const vh = document.querySelector("#builder > h1.vh"); if(vh) vh.textContent = "Flower builder: " + p.name;
     document.title = "Flower builder · " + p.name; updateStatus(); return;
   }
-  if(id === "design" || id === "docs") return;
+  if(id === "design" || id === "docs" || id === "corona") return;
   const p = DATA.find(x => slug(x.name) === id) || DATA.find(x => x._key === id);
   if(!id || !p || changed.has(p._key)) route(true);
 }
@@ -11672,6 +11897,14 @@ function bindHoyaMenu(p, wrap, onPick){
   list.addEventListener("pointermove", e => { const li = e.target.closest("li"); if(li && li !== act) setAct(li); });
 }
 function bindBuilder(p){
+  /* the page shows first: the previews are drawn only once it has faded in, and their pictures then fade in together */
+  B.wait = true; { const bd = document.getElementById("builder"); if(bd) bd.classList.add("b-wait"); }
+  requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => {
+    B.wait = false; drawBuilder();
+    const bd = document.getElementById("builder"), reveal = () => { if(!bd || !bd.isConnected) return;
+      if(drawPending || F3D.pending()) return requestAnimationFrame(reveal); requestAnimationFrame(() => bd.classList.remove("b-wait")); };
+    requestAnimationFrame(reveal);
+  }, (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--dur-enter")) || .24)*1000)));
   B.plant = p; B.saved = specOf(p); B.spec = Object.assign({}, B.saved); B.msg = ""; B.lastFlower = null;
   B.infoSaved = infoOf(p); B.info = JSON.parse(JSON.stringify(B.infoSaved)); B.infoBad = false;
   if(B.next){ B.msg = B.next.msg; B.msgAction = B.next.action; B.next = null; }   /* a message left for the hoya opened next (after a delete) */
@@ -11679,6 +11912,9 @@ function bindBuilder(p){
   B.u3d = F3D.mount(document.getElementById("b-u3d"), "front");
   B.l3d = F3D.mount(document.getElementById("b-l3d"), "three", 0, {three: [.45, -.5, .45]}); B.l3d2 = F3D.mount(document.getElementById("b-l3d2"), "three");
   B.l3dz = F3D.mount(document.getElementById("b-l3dz"), "front"); B.lvKey = null;   /* the surface close-up */
+  /* the name box preview is hidden until its tab opens, so its title can't be fitted when the page is drawn: it's
+     fitted (like the hoya page's) whenever the preview gets its size or changes it */
+  { const hb = document.getElementById("b-hero"); if(hb && window.ResizeObserver) new ResizeObserver(() => { if(document.body.contains(hb) && hb.clientWidth) posterTitles(); }).observe(hb); }
   { const l2d = document.getElementById("b-l2d"); if(window.ResizeObserver) new ResizeObserver(() => { if(document.body.contains(l2d)) leafVisual(B.spec); }).observe(l2d); }
   if(B.l3d2){ B.leafView = leafViewOf(B.spec); B.l3d2.angle(...B.leafView); }   /* the Nodes preview starts at the angle of the picture on the hoya page (leafStill) */
   if(p._draft){ B.section = "info"; setTimeout(() => { const n = document.querySelector('#b-info [name="name"]'); if(n) n.focus({preventScroll: true}); }, 80); }   /* a new hoya starts with its details, at its name */
@@ -12258,7 +12494,7 @@ function renderDesign(){
         `<div class="ds-empty"><div class="empty"><p>No Hoyas match “zzz”.</p><p class="empty-hint">Try a shorter search, or clear it to see every Hoya.</p><button type="button" class="btn">Clear search</button></div></div>`)}
     `)}
 
-    ${dsSection("Plant cards", "<code>.tile.tile-link</code> · the home grid. Each card takes its plant's flower color on hover; lost plants are dimmed.", "")}
+    ${dsSection("Plant cards", "<code>.tile.tile-link</code> · the home grid. Each card takes its plant's flower color on hover; lost plants look the same, marked only by their status icon.", "")}
   </section>
   <section class="grid ds-cards" aria-label="Example plant cards">${cards.map(plantCard).join("")}</section>
   ${sec && stats ? `<section class="bento ds-stats" style="${sec.getAttribute("style") || ""}" data-no-tr><div class="tile s12 ds-sec"><h2>Stat tiles</h2><p class="ds-intro"><code>.stats .tile</code> · temperature and humidity ranges, and the scent and origin cards that flip open (<code>.origin-tile</code>). Shown with ${esc(p.name)}'s colors.</p></div>${stats.outerHTML}</section>` : ""}`;
@@ -12410,6 +12646,63 @@ const DOCS = [
       `Where WebGL isn't available it falls back to plain glass: a 2px blur with more vivid color, a 20% tint and a bright rim. Chrome also bends the background through an SVG lens; Safari gets the same glass without the bend.`,
       `The back link no longer pins in the flower builder.`,
       `All 87 hoyas' pictures were reused.`]],
+    ["Version 23", "Dec 3", "Back link", [
+      `The liquid glass on the back link is taken out again: the link is back to its usual look. It still pins 4px from the top, and still not in the flower builder.`,
+      `All 87 hoyas' pictures were reused.`]],
+    ["Version 24", "Dec 4", "Performance pass", [
+      `The hero gradient is drawn at one pixel per CSS pixel on every screen (a quarter of the work on Retina), and its picture is no longer kept between frames.`,
+      `The frosted title has its own small GPU copy of the gradient instead of copying the big one back every frame, so the frost now follows every frame of the drift. The drift pauses while the card is out of sight.`,
+      `Home no longer downloads the classic cards' hidden thumbnails (84 pictures, about 1MB).`,
+      `The builder's 3D views draw their first picture one per frame, so the page shows at once; the soil drawing is prepared while home is idle.`,
+      `All 87 hoyas' pictures were reused.`]],
+    ["Version 25", "Dec 4", "Name box preview", [
+      `The builder's Name Box Preview shows the hoya's name again, set across the full width at the foot as on the hoya page. It's fitted when the tab opens and whenever the preview changes size.`,
+      `All 87 hoyas' pictures were reused.`]],
+    ["Version 26", "Dec 4", "Builder loading", [
+      `The flower builder page shows in full first; its previews are drawn once it has faded in, and their pictures then fade in together. The picture behind the name in the Name Box Preview is only made while that tab is open.`,
+      `All 87 hoyas' pictures were reused.`]],
+    ["Version 27", "Dec 4", "Card entrance", [
+      `On the home page and each hoya's page, the cards on screen come in one after another in reading order, 30ms apart: each fades in, rises 8px and comes into focus. Never more than ten steps, so the last starts by 300ms; with reduced motion they only fade.`,
+      `All 87 hoyas' pictures were reused.`]],
+    ["Version 28", "Dec 4", "Peduncle colors", [
+      `The umbel's peduncle blends two colors, as the petiole does: the pedicels' color at the rachis, where they start, easing smoothly into the stem's color toward its base. The rachis keeps the pedicels' color.`,
+      `Every hoya's umbel pictures (front, three-quarter and thumbnail) were drawn again; the single flower and leaf pictures were reused.`]],
+    ["Version 29", "Dec 4", "Cards on scroll, taller cards", [
+      `Cards further down the home page and each hoya's page come in as they scroll into view, very gently: a short fade and a 4px rise, 30ms apart among the cards arriving together. With reduced motion they only fade.`,
+      `The hoya cards on the home page are 16% taller than they are wide.`,
+      `All 87 hoyas' pictures were reused.`]],
+    ["Version 30", "Dec 4", "Card entrance removed", [
+      `The cards' staggered entrance is taken out, both when a page opens and on scroll: the home page and each hoya's page show their cards together again, as the page fades in.`,
+      `All 87 hoyas' pictures were reused.`]],
+    ["Version 31", "Dec 4", "Picture swaps", [
+      `When a hoya's picture is replaced while the page is open (a saved design's pictures redrawn in the background), the new picture is decoded first and the old one fades off over it, instead of the picture blinking out and fading back in.`,
+      `All 87 hoyas' pictures were reused.`]],
+    ["Version 32", "Dec 4", "Pictures fade in when loaded", [
+      `Every picture on the site, not just the hoyas' own, stays hidden until it has fully loaded and decoded, then fades in: the builder's photo reference and hoya list, and the hybrid pictures, never draw in part.`,
+      `All 87 hoyas' pictures were reused.`]],
+    ["Version 33", "Dec 4", "Titles wait for their font", [
+      `Every title set in the display face (Panchang), including the home cards' names, stays hidden until the face has loaded and the title has been fitted, then fades in. They were sized first with another font's measurements and jumped when Panchang arrived. If the face hasn't come in after 3 seconds, the titles are set anyway.`,
+      `All 87 hoyas' pictures were reused.`]],
+    ["Version 34", "Dec 4", "Bloom and Leaves titles", [
+      `The Bloom and Leaves titles are fitted until they settle before they show: the padding that lines their letters up with the card's edges changes the width they have, and they used to be fitted again a frame later, shifting every letter. They also fade in once fitted.`,
+      `All 87 hoyas' pictures were reused.`]],
+    ["Version 35", "Dec 4", "Back to the home page", [
+      `The home page is kept while a hoya's page is open, and going back puts the same page back: the gradient, the title, the card names and the pictures all show with it, already made, instead of the card going blank and everything fading in again. It's made fresh when the pictures, the hoyas' details or the language have changed.`,
+      `The home cards' pictures no longer show before they've loaded and then fade in again; anything ready while a page fades in shows with the page.`,
+      `All 87 hoyas' pictures were reused.`]],
+    ["Version 36", "Dec 4", "Previous and Next names", [
+      `The Previous and Next cards at the foot of each hoya's page set the names as the home cards do: every word but the last on top in medium weight, filling the width; the last word large and bold below, spread across the card and broken into even lines when it's too long; then the color form. Their sizes keep the home cards' proportions to the card's width.`,
+      `All 87 hoyas' pictures were reused.`]],
+    ["Version 37", "Dec 4", "Name box structure and line spacing", [
+      `A hoya's name box sets a name of more than one word as its card does: every word but the last on one line in medium weight, filling the width, and the last word large and bold below (no larger than a 9-letter name would be, so a short one is spread across the width), then the color form. Single-word names are unchanged.`,
+      `In the name box and on the Previous and Next cards, every line of a hoya's name is trimmed to its capitals and the same gap separates all of them (16% of the last word's size), whatever their sizes; the names sit on the card's padding at the foot.`,
+      `All 87 hoyas' pictures were reused.`]],
+    ["Version 38", "Dec 4", "Corona study", [
+      `A new Corona Study page (#corona) tries a second corona model on fourteen hoyas with very different coronas: multiflora, curtisii, archboldiana, elliptica, praetorii, imperialis, mindorensis, caudata, platycaulis, campanulata, siariae, Patricia, pauciflora and camphorifolia.`,
+      `Each lobe is a solid swept along its own midline: an inner process with its own length, width, rise and tip; an outer process with its width, widest point, tip (acute to truncate), rise and curl; an optional spur with its own turn; a section from round to slab that can be scooped or domed, keeled and rolled under; and thickness that can swell into a knob at the tip.`,
+      `A column can lift the corona (the gynostegium rides on it), anther appendages can reach out between the lobes as tails or filaments, and a midline color can run along each lobe. Every preset comes with a reference photo, notes and sources, and its values can be copied.`,
+      `The study changes nothing on the hoyas' flowers yet: the current corona controls stay as they are until the new ones are chosen.`,
+      `All 87 hoyas' pictures were reused.`]],
   ]},
 
   {id: "recent", nav: "Recent Work", title: "Recent Work", intro: "The latest round of changes, newest last.", list: [
@@ -12477,23 +12770,206 @@ function bindDocs(){
     window.scrollTo({top: t.getBoundingClientRect().top + window.scrollY - 16, behavior: reduce ? "auto" : "smooth"});
   }));
 }
+/* corona study (#corona): one set of controls for every corona shape, the second corona model (cvSweep), tried
+   against fourteen hoyas whose coronas differ the most. Each preset starts from that hoya's own flower and sets only
+   the corona; nothing here changes the hoya's saved design */
+const CV_GROUPS = [
+  ["Placement", [
+    ["coronaSize", "Corona Size", .15, .7, .01, "The corona's reach, as a share of the corolla"],
+    ["cvColumn", "Column Height", 0, 1.2, .01, "The stalk the corona stands on (the staminal column), as a share of the corona size"],
+    ["cvColumnW", "Column Width", .04, .6, .01, "How wide the stalk is"],
+    ["cvLift", "Lift", -.1, .6, .01, "How far the lobes' lowest point stands above the corolla, or above the column"],
+    ["cvGap", "Center Gap", 0, .6, .01, "How far from the center the lobes' inner tips start: 0 meets over the anthers, more opens a star"]]],
+  ["Inner Process", [
+    ["cvInLen", "Length", 0, .6, .01, "The tooth over the anthers, as a share of the lobe; 0 has none"],
+    ["cvInWidth", "Width", .1, 1, .01, "Its width, as a share of the lobe's widest part"],
+    ["cvInRise", "Rise", -30, 90, 1, "How steeply it stands up, in degrees: 90 is erect"],
+    ["cvInTip", "Tip", -1, 1, .01, "Its inner end: sharp (below 0), round (0) or square (above 0)"],
+    ["cvInThick", "Thickness", .2, 3, .01, "Its thickness, as a share of the lobe's"]]],
+  ["Outer Process", [
+    ["cvWidth", "Width", .04, .7, .01, "The lobe's widest part, as a share of the corona size"],
+    ["cvWidest", "Widest Point", .05, .95, .01, "Where along the outer part it is widest"],
+    ["cvTip", "Tip", -1, 1, .01, "Its outer end: acute (below 0), round (0) or truncate (above 0)"],
+    ["cvRise", "Rise", -60, 90, 1, "How steeply it rises outwards, in degrees: below 0 it turns down"],
+    ["cvCurl", "Curl", -1, 1, .01, "A bend that grows towards the tip: up (above 0) or down"]]],
+  ["Spur", [
+    ["cvSpur", "Length", 0, .8, .01, "A horn beyond the outer tip, as a share of the lobe; 0 has none"],
+    ["cvSpurBend", "Turn", -90, 120, 1, "How sharply it turns at its base, in degrees: above 0 up"],
+    ["cvSpurW", "Width", .1, 1, .01, "How wide it starts, as a share of the lobe"]]],
+  ["Volume", [
+    ["cvThick", "Thickness", .02, .8, .01, "The lobe's height, as a share of the corona size: above its width it is laterally compressed"],
+    ["cvThickTip", "Thickness at Tip", .2, 3, .01, "The thickness at the outer end, as a share: above 1 the tip swells into a knob"],
+    ["cvBox", "Section", 0, 1, .01, "Its cross section: round (0) to a flat slab (1)"],
+    ["cvDish", "Dish", -1, 1, .01, "The top: domed (below 0) or scooped like a spoon or boat (above 0)"],
+    ["cvKeel", "Keel", 0, 1, .01, "A ridge along the middle of the top"],
+    ["cvChannel", "Revolute Margins", 0, 1, .01, "The groove underneath, where the margins roll under (the anther skirt)"]]],
+  ["Anther Appendages", [
+    ["cvTail", "Length", 0, 1.2, .01, "Appendages between the lobes, as a share of the corona size; 0 has none"],
+    ["cvTailW", "Width", .01, .2, .005, "Their thickness"],
+    ["cvTailRise", "Rise", -90, 90, 1, "Their angle, in degrees: below 0 they turn down over the corolla"],
+    ["cvTailCurl", "Curl", -1, 1, .01, "A bend along them"]]],
+  ["Color", [
+    ["coronaStop0", "Center Color Until", 0, 1, .01, "Where along the lobe the center color starts to blend"],
+    ["coronaStop1", "Tip Color From", 0, 1, .01, "Where along the lobe the tip color is reached"],
+    ["cvLine", "Midline", 0, 1, .01, "A line of its own color along the top of each lobe"]]]];
+const CV_COLORS = [["coronaCentre", "Center"], ["coronaTip", "Tip"], ["cvLineColor", "Midline"], ["cvColumnColor", "Column"], ["cvTailColor", "Appendages"], ["dot", "Anthers"]];
+const CORONA_STUDY = [
+  {name: "Multiflora Javanica Thai", label: "Multiflora", photo: "multiflora-javanica-thai",
+   cv: {coronaSize:.5, cvColumn:.9, cvColumnW:.12, cvLift:0, cvGap:.03, cvInLen:.32, cvInWidth:.35, cvInRise:62, cvInTip:-.8, cvInThick:1, cvWidth:.2, cvWidest:.3, cvTip:-.5, cvRise:4, cvCurl:0, cvSpur:.45, cvSpurBend:80, cvSpurW:.35, cvThick:.1, cvThickTip:1, cvBox:.5, cvDish:.2, cvKeel:.2, cvChannel:.3, coronaCentre:"#F3D23A", coronaTip:"#F7DE5C", cvColumnColor:"#F4F1E6", dot:"#7A4A2A", dotTip:"#7A4A2A", dotSize:.1, gynoHeight:.14},
+   note: "A white column thrusts the corona forward from a fully reflexed corolla. Each narrow lobe has an acuminate inner tooth that rises over the anthers and an outer angle drawn into a spur that turns sharply up.",
+   src: "Flora of China, Hoya multiflora: corona on a distinct stalk, lobes narrowly lanceolate, outer angles extended into acuminate spurs, inner angles acuminate and higher than the stigma head. Photo survey of grower close-ups."},
+  {name: "Curtisii", label: "Curtisii", photo: "curtisii",
+   cv: {coronaSize:.32, cvColumn:.1, cvColumnW:.3, cvGap:.28, cvInLen:0, cvInWidth:.75, cvInTip:.4, cvWidth:.5, cvWidest:.55, cvTip:.3, cvRise:35, cvCurl:0, cvThick:.46, cvThickTip:1.2, cvBox:.05, cvDish:-.25, cvKeel:0, cvChannel:.1, coronaCentre:"#C8336E", coronaTip:"#FBF4F2", coronaStop0:.2, coronaStop1:.75, dot:"#F2C94A", dotTip:"#F2C94A"},
+   note: "A compact raised head of five plump, almost globular lobes like pearls, magenta at the center and white at the outer end, around a yellow center.",
+   src: "Photo survey of grower close-ups."},
+  {name: "Archboldiana", label: "Archboldiana", photo: "archboldiana",
+   cv: {coronaSize:.36, cvGap:.12, cvInLen:0, cvInWidth:1, cvInTip:.4, cvWidth:.1, cvWidest:.5, cvTip:.1, cvRise:0, cvThick:.09, cvThickTip:1, cvBox:0, cvDish:-.3, cvTail:.2, cvTailW:.025, cvTailRise:40, cvTailColor:"#F2C14A", coronaCentre:"#6E1020", coronaTip:"#5A0C18"},
+   note: "Long, even, rod-like lobes with blunt ends lie flat in a radiating star deep in the bell of the corolla; their backs are convex. The anther appendages are drawn out into yellow filaments at the center.",
+   src: "Photo survey of grower close-ups; species descriptions of the anther appendages."},
+  {name: "Elliptica", label: "Elliptica", photo: "elliptica",
+   cv: {coronaSize:.46, cvGap:.1, cvInLen:.12, cvInWidth:.5, cvInRise:25, cvWidth:.46, cvWidest:.55, cvTip:.15, cvRise:18, cvCurl:.15, cvThick:.1, cvThickTip:1, cvBox:.5, cvDish:.75, cvChannel:.3, coronaCentre:"#7A1530", coronaTip:"#F8F6F0", coronaStop0:0, coronaStop1:.3, dotSize:.18},
+   note: "Glossy, translucent white lobes, broad and ovate, scooped like spoons and tilted up, with rounded tips and a maroon patch at their inner base.",
+   src: "Photo survey of grower close-ups."},
+  {name: "Praetorii", label: "Praetorii", photo: "praetorii",
+   cv: {coronaSize:.46, cvGap:.18, cvInLen:.15, cvInWidth:.5, cvInRise:20, cvInTip:-.3, cvWidth:.2, cvWidest:.8, cvTip:.3, cvRise:12, cvThick:.3, cvThickTip:1.8, cvBox:.2, cvChannel:.2, cvLine:.75, cvLineColor:"#5B1A4A", cvTail:.24, cvTailW:.09, cvTailRise:-4, cvTailColor:"#F6F2EE", coronaCentre:"#C56FA6", coronaTip:"#D98CBF", dot:"#F2D34A", dotTip:"#F2D34A"},
+   note: "Large, laterally compressed mauve lobes swell into rounded knobs at the outer end, with a dark purple line along the top. The white anther appendages make a star at the center, with yellow between the lobes.",
+   src: "Photo survey of grower close-ups (lasiantha group)."},
+  {name: "Imperialis Red", label: "Imperialis", photo: "imperialis-red",
+   cv: {coronaSize:.42, cvGap:.1, cvInLen:.15, cvInWidth:.6, cvInRise:35, cvWidth:.34, cvWidest:.55, cvTip:.3, cvRise:25, cvCurl:.35, cvThick:.32, cvThickTip:1.4, cvBox:.55, cvDish:.55, cvChannel:.5, coronaCentre:"#F3EEDD", coronaTip:"#FBF8EE", dot:"#4A2A1A", dotTip:"#4A2A1A"},
+   note: "Large, fleshy, cream white lobes, each folded like a thick boat, with a blunt outer end that turns up and the side margins rolled under.",
+   src: "Photo survey of grower close-ups."},
+  {name: "Mindorensis Purple", label: "Mindorensis", photo: "mindorensis-purple",
+   cv: {coronaSize:.42, cvGap:.14, cvInLen:.1, cvInWidth:.6, cvInRise:10, cvInTip:-.4, cvInThick:1.5, cvWidth:.12, cvWidest:.35, cvTip:-.7, cvRise:8, cvThick:.2, cvThickTip:.5, cvBox:.5, cvKeel:.5, coronaCentre:"#5A0E2A", coronaTip:"#6E1534"},
+   note: "Very narrow lobes, laterally compressed and three to four times as long as broad, ridged above, triangular from the side and acute at the outer end, in an open, flat, dark star.",
+   src: "Photo survey of grower close-ups."},
+  {name: "Caudata", label: "Caudata", photo: "",
+   cv: {coronaSize:.45, cvColumn:.35, cvColumnW:.22, cvGap:.05, cvInLen:.1, cvInWidth:.6, cvInRise:30, cvWidth:.4, cvWidest:.5, cvTip:.2, cvRise:15, cvCurl:.1, cvThick:.12, cvBox:.4, cvDish:.25, cvKeel:.1, cvChannel:.2, cvTail:1, cvTailW:.06, cvTailRise:-12, cvTailCurl:-.35, cvTailColor:"#F2EEE6", cvColumnColor:"#7A0A1E", coronaCentre:"#7A0A1E", coronaTip:"#A3122B"},
+   note: "Deep red, glossy, broad and rounded lobes like a small five-petaled flower on a short tube, pagoda-like. Long, clear white anther appendages, 4 to 5 mm, stick out between the lobes and turn down.",
+   src: "Species descriptions (pagoda-shaped corona, long hyaline anther appendages) and photo survey. No reference photo in the collection yet."},
+  {name: "Platycaulis", label: "Platycaulis", photo: "platycaulis",
+   cv: {coronaSize:.5, cvGap:.04, cvInLen:.2, cvInWidth:.7, cvInRise:30, cvInTip:.2, cvWidth:.48, cvWidest:.5, cvTip:.3, cvRise:12, cvThick:.2, cvThickTip:1.2, cvBox:.35, cvDish:.25, cvChannel:.3, coronaCentre:"#F2E6B8", coronaTip:"#F7EDC8"},
+   note: "A large, pale cream corona of broad, plump ovate lobes with rounded ends and slightly scooped tops, packed into a rounded star.",
+   src: "Photo survey of grower close-ups (section Hoya)."},
+  {name: "Campanulata", label: "Campanulata", photo: "campanulata",
+   cv: {coronaSize:.5, cvGap:.12, cvInLen:0, cvInWidth:.5, cvWidth:.1, cvWidest:.35, cvTip:-.3, cvRise:-5, cvThick:.06, cvThickTip:.7, cvBox:.4, cvKeel:.3, dot:"#B8322A", dotTip:"#B8322A"},
+   note: "A low corona the same cream as the corolla, with narrow, almost linear lobes spread like faint ribs, small red dots at the center, deep in the bell.",
+   src: "Photo survey of grower close-ups."},
+  {name: "Blashernaezii ssp. Siariae Red", label: "Siariae", photo: "blashernaezii-ssp-siariae-red",
+   cv: {coronaSize:.4, cvGap:.32, cvInLen:.08, cvInWidth:.6, cvInRise:15, cvWidth:.16, cvWidest:.4, cvTip:-.6, cvRise:30, cvCurl:.1, cvThick:.2, cvThickTip:.8, cvBox:.5, cvKeel:.7, coronaCentre:"#8A0035", coronaTip:"#B3003A"},
+   note: "Narrow, keeled, dark red lobes. The outer angle is narrow, acute and raised above the anther head, and the inner ends sit far back from the center, so the yellow anthers show.",
+   src: "Photo survey of grower close-ups (blashernaezii complex)."},
+  {name: "Patricia", label: "Patricia", photo: "patricia",
+   cv: {coronaSize:.42, cvColumn:.08, cvColumnW:.25, cvGap:.04, cvInLen:.15, cvInWidth:.6, cvInRise:40, cvWidth:.32, cvWidest:.4, cvTip:-.5, cvRise:38, cvCurl:.2, cvThick:.16, cvThickTip:1.3, cvBox:.4, cvDish:.3, cvKeel:.5, cvChannel:.3, cvLine:.25, cvLineColor:"#E07AAE", coronaCentre:"#B0145E", coronaTip:"#C81E6E", dotSize:.14},
+   note: "A magenta crown: erect, pointed lobes with a keel along the middle and raised outer tips, on a very short column, the inner ends meeting at the center. Its parent darwinii has erect, swollen outer processes.",
+   src: "Photo survey of grower close-ups (side and top views); descriptions of H. darwinii."},
+  {name: "Pauciflora", label: "Pauciflora", photo: "pauciflora",
+   cv: {coronaSize:.36, cvGap:.18, cvInLen:0, cvInWidth:.8, cvInTip:.4, cvWidth:.36, cvWidest:.6, cvTip:.25, cvRise:55, cvCurl:.15, cvThick:.34, cvThickTip:1.4, cvBox:.05, cvDish:-.25, cvChannel:.15, coronaCentre:"#5E0B1A", coronaTip:"#7E1626", dot:"#F3EFE6", dotTip:"#F3EFE6", gynoHeight:.45},
+   note: "Swollen, rounded pouches standing up into a tulip-like cup around a white central column; dark maroon, glossy as beads from above, the lobes rounded at the apex. About 4 mm across.",
+   src: "Species descriptions (lobes rounded at apex, corona about 4 mm) and photo survey."},
+  {name: "Camphorifolia", label: "Camphorifolia", photo: "camphorifolia",
+   cv: {coronaSize:.36, cvGap:.08, cvInLen:.15, cvInWidth:.5, cvInRise:35, cvInTip:-.6, cvWidth:.34, cvWidest:.55, cvTip:.25, cvRise:30, cvCurl:.1, cvThick:.2, cvThickTip:1.6, cvBox:.3, cvDish:.45, cvLine:.35, cvLineColor:"#F4D58A", coronaCentre:"#E9A21F", coronaTip:"#B5122E", coronaStop0:.15, coronaStop1:.45, dot:"#F2B636", dotTip:"#F2B636"},
+   note: "A small, glossy crimson star. Each lobe is ovate from above with a concave middle; the outer end is raised higher than the inner and obtuse, the inner end erect and acute. A pale line runs along each lobe to an orange yellow center.",
+   src: "Kloppenburg: outer apex higher than inner and obtuse, inner apex erect, acute. Photo survey of grower close-ups."}];
+const CS = {i: 0, sp: null, r: null, q: false, view: "three"};
+function csSpec(i){
+  const st = CORONA_STUDY[i], p = DATA.find(x => x.name === st.name) || DATA.find(x => slug(x.name) === slug(st.name));
+  const sp = Object.assign({}, p ? specOf(p) : Object.assign({}, DESIGN_COMMON), {cv: 1, petalMidOn: false}, st.cv);
+  /* the study shows the corona plainly: no translucency or blur, which read differently in every view */
+  sp.coronaTranslucency = 0; sp.dotSize = sp.dotSize || .3;
+  return sp;
+}
+function renderCorona(){
+  const chips = CORONA_STUDY.map((s, i) => `<button type="button" class="btn cs-pick" data-i="${i}" aria-pressed="${i === CS.i}">${s.label}</button>`).join("");
+  const grp = ([t, fs]) => `<div class="cs-grp"><h3>${t}</h3>${fs.map(([k, l, mn, mx, st, h]) => `<div class="ctl" title="${h}"><div class="ctl-top"><label for="cs-${k}">${l}</label><output id="cso-${k}" for="cs-${k}"></output></div>
+    <input type="range" id="cs-${k}" data-k="${k}" min="${mn}" max="${mx}" step="${st}" aria-describedby="csh-${k}"><span class="vh" id="csh-${k}">${h}</span></div>`).join("")}</div>`;
+  const cols = `<div class="cs-grp"><h3>Colors</h3><div class="cs-cols">${CV_COLORS.map(([k, l]) => `<label class="cs-col"><input type="color" data-c="${k}" id="csc-${k}"><span>${l}</span></label>`).join("")}</div></div>`;
+  return `<section class="bento ds cstudy" data-no-tr>
+    <div class="tile s12 ds-head">
+      <p class="label">Hoya Collection</p>
+      <h1>Corona Study</h1>
+      <p class="ds-intro">One set of controls for every corona. Each lobe is a solid swept along its own midline: an inner process that can rise over the anthers, an outer process with its own angle, curl and tip, an optional spur, and a section that can be round or flat, scooped, keeled or rolled under. A column can lift it, and anther appendages can reach out between the lobes. The fourteen presets start from each hoya's own flower and change only the corona; nothing here is saved to the hoyas.</p>
+      <div class="cs-picks" role="group" aria-label="Hoya">${chips}</div>
+    </div>
+    <div class="tile s8 cs-stage-t"><div class="b-pane b-stage cs-stage"><canvas id="cs-3d" data-wide=".72" data-lift="0" aria-label="The flower in 3D with the corona being studied. Drag to turn it."></canvas>
+      <div class="v3d-bar"><div class="seg seg-slide v3d-views" role="group" aria-label="View" id="cs-seg"><span class="seg-thumb" aria-hidden="true"></span>
+        <button type="button" data-view="front" aria-pressed="false">Front</button><button type="button" data-view="three" aria-pressed="true">¾</button><button type="button" data-view="side" aria-pressed="false">Side</button></div>
+        <button type="button" class="btn v3d-wire" id="cs-wire" aria-pressed="false">Mesh</button></div>
+      <p class="label stage-title" id="cs-title"></p></div></div>
+    <div class="tile s4 cs-ref" id="cs-ref"></div>
+    <div class="tile s12 cs-ctls">
+      <div class="cs-acts"><button type="button" class="btn" id="cs-reset">Reset to Preset</button><button type="button" class="btn" id="cs-copy">Copy Values</button></div>
+      <div class="cs-grid">${CV_GROUPS.map(grp).join("")}${cols}</div>
+    </div>
+  </section>`;
+}
+function csRef(){
+  const st = CORONA_STUDY[CS.i], el = document.getElementById("cs-ref"); if(!el) return;
+  el.innerHTML = `<p class="label">Reference</p><h2>${esc(st.label)}</h2>
+    ${st.photo ? `<img class="cs-photo" src="photos/${st.photo}.jpg" alt="Hoya ${esc(st.name)} in flower" decoding="async">` : `<p class="cs-nophoto">No reference photo in the collection yet.</p>`}
+    <p>${st.note}</p><p class="cs-src"><b>Sources</b> ${st.src}</p>`;
+  document.getElementById("cs-title").textContent = st.name;
+}
+function csSync(){
+  const sp = CS.sp;
+  view.querySelectorAll(".cstudy input[type=range]").forEach(i => { const k = i.dataset.k, v = sp[k] == null ? (k in F3D.CV ? F3D.CV[k] : 0) : +sp[k];
+    i.value = v; i.style.setProperty("--p", ((v - +i.min)/(+i.max - +i.min)*100).toFixed(2) + "%"); csOut(i); });
+  view.querySelectorAll(".cstudy input[type=color]").forEach(i => { const k = i.dataset.c, d = {cvLineColor: sp.coronaTip, cvColumnColor: sp.coronaCentre, cvTailColor: "#F4F1E8"}[k]; i.value = (sp[k] || d || "#888888").toUpperCase(); });
+}
+function csOut(i){ const o = document.getElementById("cso-" + i.dataset.k); if(o) o.textContent = Math.abs(+i.step) >= 1 ? Math.round(+i.value) + "°" : (+i.value).toFixed(2); }
+function csDraw(){ if(CS.q) return; CS.q = true; requestAnimationFrame(() => { CS.q = false; if(CS.r && document.getElementById("cs-3d")) CS.r.update(CS.sp); }); }
+function csPick(i){
+  CS.i = i; CS.sp = csSpec(i);
+  view.querySelectorAll(".cs-pick").forEach(b => b.setAttribute("aria-pressed", +b.dataset.i === i));
+  document.querySelector(".cstudy").style.setProperty("--acc", CS.sp.accent || "var(--ink)");
+  csSync(); csRef(); csDraw();
+}
+function bindCorona(){
+  CS.r = F3D.mount(document.getElementById("cs-3d"), "three");
+  view.querySelectorAll(".cs-pick").forEach(b => b.addEventListener("click", () => csPick(+b.dataset.i)));
+  view.querySelectorAll(".cstudy input[type=range]").forEach(i => i.addEventListener("input", () => { CS.sp[i.dataset.k] = +i.value; if(i.dataset.k === "dot") CS.sp.dotTip = i.value; csOut(i); csDraw(); }));
+  view.querySelectorAll(".cstudy input[type=color]").forEach(i => i.addEventListener("input", () => { const v = i.value.toUpperCase(); CS.sp[i.dataset.c] = v; if(i.dataset.c === "dot") CS.sp.dotTip = v; csDraw(); }));
+  const seg = document.getElementById("cs-seg");
+  seg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); slideSeg(seg); if(CS.r) CS.r.view(b.dataset.view); }));
+  requestAnimationFrame(() => slideSeg(seg, true));
+  const wire = document.getElementById("cs-wire");
+  wire.addEventListener("click", () => { const on = wire.getAttribute("aria-pressed") !== "true"; wire.setAttribute("aria-pressed", on); if(CS.r && CS.r.wire) CS.r.wire(on); });
+  document.getElementById("cs-reset").addEventListener("click", () => csPick(CS.i));
+  const copy = document.getElementById("cs-copy");
+  copy.addEventListener("click", () => {
+    const out = {}; CV_GROUPS.forEach(([, fs]) => fs.forEach(([k]) => out[k] = CS.sp[k] == null ? F3D.CV[k] : CS.sp[k])); CV_COLORS.forEach(([k]) => { if(CS.sp[k]) out[k] = CS.sp[k]; });
+    const txt = JSON.stringify({hoya: CORONA_STUDY[CS.i].name, corona: out}, null, 1);
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { copy.textContent = "Copied"; setTimeout(() => copy.textContent = "Copy Values", 1400); }, () => {});
+  });
+  csPick(CS.i);
+}
 /* hoyas whose names were corrected: their old addresses still lead to them */
 const RENAMED = {"enduaensis": "endauensis", "macgilivrayii": "macgillivrayi"};
+/* the home page, kept as it was while a hoya's page (or another) is open: going back puts the same page back, pictures
+   already decoded and the gradient still made, so nothing on it loads or fades in again. Dropped when the pictures, the
+   hoyas' details or the language change, or the page is redrawn in place */
+let HOME_KEEP = null;
 function route(instant){
+  if(instant) HOME_KEEP = null;
   { const h = location.hash.slice(1), m = h.match(/^(build-)?(.*)$/); if(m && RENAMED[m[2]]) history.replaceState(null, "", "#" + (m[1] || "") + RENAMED[m[2]]); }
-  { const h = location.hash.slice(1), m = h.match(/^(build-)?(.+)$/), q = m && !["design", "docs", "build"].includes(h) && !DATA.some(x => slug(x.name) === m[2]) && DATA.find(x => x._key === m[2]);
+  { const h = location.hash.slice(1), m = h.match(/^(build-)?(.+)$/), q = m && !["design", "docs", "build", "corona"].includes(h) && !DATA.some(x => slug(x.name) === m[2]) && DATA.find(x => x._key === m[2]);
     if(q) history.replaceState(null, "", "#" + (m[1] || "") + slug(q.name)); }   /* a hoya renamed in the builder: its old address still leads to it */
   const id = location.hash.slice(1), p = DATA.find(x => slug(x.name) === id);
   requestAnimationFrame(fitType); setTimeout(fitType, 300);   /* refit the big type once the page has drawn */
   const draw = () => {
-    delete view.dataset.gate; gateRun++;   /* a page left before its pictures were ready doesn't hold the next one's */
+    /* leaving the home page: it's kept (see HOME_KEEP) */
+    if(document.body.dataset.page === "home" && id && !instant && view.querySelector(".hero")) HOME_KEEP = {nodes: [...view.childNodes], lang: LANG};
+    delete view.dataset.gate; gateRun++;
+    view.classList.add("no-fade"); clearTimeout(view._nf); view._nf = setTimeout(() => view.classList.remove("no-fade"), 360);   /* until the page's own fade has played */   /* a page left before its pictures were ready doesn't hold the next one's */
     if(id === "design"){ B.plant = null; view.innerHTML = renderDesign(); bindDesign(); document.title = "Design system · Hoya Collection"; }
     else if(id === "docs"){ B.plant = null; view.innerHTML = renderDocs(); bindDocs(); document.title = "Documentation · Hoya Collection"; }
+    else if(id === "corona"){ B.plant = null; view.innerHTML = renderCorona(); bindCorona(); document.title = "Corona Study · Hoya Collection"; }
     else if(id === "build" || id.startsWith("build-")){ const bp = builderPlant(id); view.innerHTML = renderBuilder(bp); bindBuilder(bp); document.title = "Flower builder · " + bp.name; }
     else if(p){ B.plant = null; view.innerHTML = renderPlant(p); fitSoil(); fitLightArc(); mountBloom(p); mountLeaves(p); matchBloomLeaf(); gatePictures(view); document.title = "Hoya " + p.name;
       idle().then(() => { const b = view.querySelector(".sr-back"), sc = scent(p); if(b && sc) scentPicture(b, p, sc, "translateY(-22.00%) scale(2.500)"); }); }   /* the open scent card's picture, drawn before it's needed */
+    else if(HOME_KEEP && HOME_KEEP.lang === LANG){ B.plant = null; view.replaceChildren(...HOME_KEEP.nodes); HOME_KEEP = null; document.title = "Hoya Collection";
+      const layer = view.querySelector(".hero-mesh"); if(layer && meshCache && layer.classList.contains("on")){ meshDrift(layer, meshCache.out, meshCache.m, meshCache.P); frostPaint(meshCache.out); } }
     else { B.plant = null; CARDS.clear(); view.innerHTML = renderHome(); bindHome(); document.title = "Hoya Collection"; }
-    document.body.dataset.page = id === "design" ? "design" : id === "docs" ? "docs" : (id === "build" || id.startsWith("build-")) ? "build" : p ? "plant" : "home";
+    document.body.dataset.page = id === "design" ? "design" : id === "docs" ? "docs" : id === "corona" ? "corona" : (id === "build" || id.startsWith("build-")) ? "build" : p ? "plant" : "home";
     { const hl = document.getElementById("home-link"), home = document.body.dataset.page === "home"; hl.tabIndex = home ? -1 : 0; hl.toggleAttribute("aria-hidden", home); }
     /* on a hoya's page the Flower builder button opens that hoya's flower */
     document.getElementById("builder-link").setAttribute("href", p ? "#build-" + slug(p.name) : "#build");
@@ -12511,22 +12987,28 @@ function route(instant){
    show regardless */
 /* poster cards: fit the names (see the poster cards styles). Sizes come from the font's own measurements, so they
    are the same for every card, whatever the grid shows */
+/* the display face is waited for, so nothing set in it shows at a size worked out from another font; if it hasn't come in
+   after 3 seconds the titles are set anyway */
+let PT_GIVEUP = false; setTimeout(() => { if(!ptFontIn()){ PT_GIVEUP = true; fitType(); } }, 3000);
+function ptFontIn(){ return PT_GIVEUP || !document.fonts || document.fonts.check('700 40px "Panchang"'); }
 function posterFit(){
   if(document.documentElement.dataset.cards !== "poster") return;
-  const cards = [...document.querySelectorAll("#grid > .tile-link")]; if(!cards.length) return;
+  /* the home cards and the Previous and Next cards at the foot of a hoya's page: their names set the same way */
+  const cards = [...document.querySelectorAll("#grid > .tile-link, .pager > .tile-link")].filter(a => a.querySelector(".pn-bot")); if(!cards.length) return;
+  if(!ptFontIn()) return;   /* measured once the face is in (the font-load hook runs this again), so the names never resize */
   const ctx = (posterFit.c ||= document.createElement("canvas").getContext("2d"));
   const wd = (t, w) => { ctx.font = `${w} 40px Panchang`; return ctx.measureText(t.toUpperCase()).width; };
   const lastOf = p => nameTitle(p).trim().split(/\s+/).pop();
-  const avail = cards[0].querySelector(".pn-bot").clientWidth; if(!avail) return;
-  /* the bottom size: the median of the sizes at which the 9-letter last words fill the line */
-  const nine = DATA.map(lastOf).filter(w => w.replace(/[^A-Za-z]/g, "").length === 9).map(w => 40 * avail / wd(w, 700)).sort((a, b) => a - b);
-  const S = nine.length ? nine[nine.length >> 1] : 40 * avail / wd("AUSTRALIS", 700);
+  /* sizes per pixel of width, so each card's names keep the same proportions whatever its width.
+     The bottom size: the median of the sizes at which the 9-letter last words fill the line */
+  const nine = DATA.map(lastOf).filter(w => w.replace(/[^A-Za-z]/g, "").length === 9).map(w => 40 / wd(w, 700)).sort((a, b) => a - b);
+  const kS = nine.length ? nine[nine.length >> 1] : 40 / wd("AUSTRALIS", 700);
   /* the color forms: one size, the one at which the longest fills the line */
-  const vars = DATA.map(nameVar).filter(Boolean), V = vars.length ? Math.min(...vars.map(v => 40 * avail / wd(v, 500))) : S;
+  const vars = DATA.map(nameVar).filter(Boolean), kV = vars.length ? Math.min(...vars.map(v => 40 / wd(v, 500))) : kS;
   /* a word too wide breaks at its hyphen, or into the fewest lines that fit, as even as they can be */
-  const lines = w => {
+  const lines = (w, S, avail) => {
     if(wd(w, 700) * S / 40 <= avail) return [w];
-    if(w.includes("-")){ const [a, ...b] = w.split("-"); return [...lines(a + "-"), ...lines(b.join("-"))]; }
+    if(w.includes("-")){ const [a, ...b] = w.split("-"); return [...lines(a + "-", S, avail), ...lines(b.join("-"), S, avail)]; }
     for(let k = 2; k <= w.length; k++){
       let best = null;
       const go = (rest, n, acc) => { if(n === 1){ const all = [...acc, rest]; if(all.every(x => wd(x, 700) * S / 40 <= avail)){ const ws = all.map(x => wd(x, 700)), d = Math.max(...ws) - Math.min(...ws); if(!best || d < best.d) best = {all, d}; } return; }
@@ -12539,10 +13021,13 @@ function posterFit(){
   cards.forEach(a => {
     const p = DATA.find(x => "#" + slug(x.name) === a.getAttribute("href")); if(!p) return;
     const top = a.querySelector(".pn-top"), bot = a.querySelector(".pn-bot"), pv = a.querySelector(".pn-var");
+    const avail = bot.clientWidth; if(!avail) return;
+    const S = kS*avail, V = kV*avail;
     const cv = a.querySelector(".card-var"), vt = cv ? cv.textContent.trim() : "";
     const key = [avail, S, V, vt].join("|"); if(a.dataset.pnKey === key) return; a.dataset.pnKey = key;
     if(top.textContent.trim()){ top.style.fontSize = ""; top.style.fontSize = (40 * avail / wd(top.textContent.trim(), 500) * .995).toFixed(2) + "px"; }
-    bot.style.fontSize = S.toFixed(2) + "px"; bot.innerHTML = lines(lastOf(p)).map(spread).join("");
+    bot.style.fontSize = S.toFixed(2) + "px"; bot.innerHTML = lines(lastOf(p), S, avail).map(spread).join("");
+    a.style.setProperty("--nl-gap", (S*.16).toFixed(2) + "px");   /* the gap between the name's lines (used on the Previous and Next cards) */
     pv.style.fontSize = (vt ? Math.min(V, 40 * avail / wd(vt, 500)) : V).toFixed(2) + "px"; pv.innerHTML = vt ? spread(vt) : "";
   });
 }
@@ -12561,7 +13046,7 @@ function posterTitles(){
   const wd = (s, w) => { ctx.font = `${w} 40px Panchang`; return [...s.toUpperCase()].reduce((a, c) => a + ctx.measureText(c).width, 0); };
   const spread = s => `<span class="pn-line">${[...s.toUpperCase()].map(c => `<span>${c === " " ? "&nbsp;" : esc(c)}</span>`).join("")}</span>`;
   const vr = Math.min(...DATA.map(nameVar).filter(Boolean).map(v => 40 / wd(v, 500)), Infinity);   /* the color forms' size per pixel of width */
-  document.querySelectorAll(PT_FILL + ", " + PT_KEEP + ", " + PT_VAR).forEach(el => {
+  document.querySelectorAll(PT_FILL + ", " + PT_KEEP + ", " + PT_VAR).forEach(function fit(el){
     let box = el.querySelector(":scope > .pt-box");
     if(!on){ if(box){ box.replaceWith(document.createTextNode(box.dataset.src)); el.classList.remove("pt-on"); el.style.fontSize = ""; } return; }
     if(!box){   /* the title's own words (beside any icon) go in a box that takes the rest of the line */
@@ -12571,12 +13056,24 @@ function posterTitles(){
       tn[0].replaceWith(box); tn.slice(1).forEach(n => n.remove()); el.classList.add("pt-on");
     }
     const src = box.dataset.src, avail = box.clientWidth; if(!avail) return;
-    if(!document.fonts.check('700 40px "Panchang"')) return;   /* measured once the face is in; the font-load hook runs this again */
+    if(!ptFontIn()) return;   /* measured once the face is in; the font-load hook runs this again */
     const key = src + "|" + avail; if(box.dataset.key === key) return; box.dataset.key = key;
     const w = parseFloat(getComputedStyle(el).fontWeight) >= 600 ? 700 : 500, words = src.split(" ");
     if(el.matches(PT_VAR)){
       el.style.fontSize = Math.min(vr * avail, 40*avail/wd(src, 500)*.99).toFixed(2) + "px";
-      box.innerHTML = `<span class="vh">${esc(src)}</span><span class="pt-lines" aria-hidden="true">${spread(src)}</span>`; return;
+      box.innerHTML = `<span class="vh">${esc(src)}</span><span class="pt-lines" aria-hidden="true">${spread(src)}</span>`; el.classList.add("pt-fit"); return;
+    }
+    /* a hoya's name box with more than one word is set like its card (posterFit): every word but the last on one line
+       in medium weight, filling the width; the last word large and bold below, filling the width too, but never larger
+       than a 9-letter name would be (a short last word is spread across the width instead) */
+    if(el.matches(".name-tile h1") && words.length > 1){
+      const last = words[words.length - 1], top = words.slice(0, -1).join(" ");
+      const nine = DATA.map(p => nameTitle(p).trim().split(/\s+/).pop()).filter(x => x.replace(/[^A-Za-z]/g, "").length === 9).map(x => 40/wd(x, 700)).sort((a, b) => a - b);
+      const cap = (nine.length ? nine[nine.length >> 1] : 40/wd("AUSTRALIS", 700))*avail;
+      el.style.fontSize = Math.min(40*avail/wd(last, 700)*.99, cap).toFixed(2) + "px";
+      const ts = 40*avail/wd(top, 500)*.99;
+      box.innerHTML = `<span class="vh">${esc(src)}</span><span class="pt-lines" aria-hidden="true">${spread(top).replace('class="pn-line"', `class="pn-line pt-top" style="font-size:${ts.toFixed(2)}px"`)}${spread(last)}</span>`;
+      el.classList.add("pt-fit"); return;
     }
     const longest = Math.max(...words.map(x => wd(x, w)));
     let size = el.matches(PT_FILL) ? 40*avail/longest*.99 : Math.min(parseFloat(getComputedStyle(el).fontSize), 40*avail/longest*.99);
@@ -12585,7 +13082,7 @@ function posterTitles(){
     /* words go on a line together while they fit; each line is then spread across the width */
     const sp = wd(" ", w), lines = [];
     words.forEach(x => { const last = lines[lines.length - 1]; if(last && (wd(last, w) + sp + wd(x, w))*size/40 <= avail) lines[lines.length - 1] = last + " " + x; else lines.push(x); });
-    box.innerHTML = `<span class="vh">${esc(src)}</span><span class="pt-lines" aria-hidden="true">${lines.map(spread).join("")}</span>`;
+    box.innerHTML = `<span class="vh">${esc(src)}</span><span class="pt-lines" aria-hidden="true">${lines.map(spread).join("")}</span>`; el.classList.add("pt-fit");
     if(el.matches(".hero h1")){   /* the frosted fill lines up with the box behind it */
       const L = box.querySelector(".pt-lines"), h = el.closest(".hero").getBoundingClientRect(), r = L.getBoundingClientRect();
       L.style.setProperty("--bgw", h.width + "px"); L.style.setProperty("--bgh", h.height + "px");
@@ -12596,8 +13093,14 @@ function posterTitles(){
       const gl = Math.min(...lines.map(l => -m(l[0]).actualBoundingBoxLeft)), gr = Math.min(...lines.map(l => { const x = m(l[l.length - 1]); return x.width - x.actualBoundingBoxRight; }));
       const f = m("H"), gb = (.8*40 - f.fontBoundingBoxAscent + f.fontBoundingBoxDescent)/2;   /* to the baseline: round letters dip just past it, as they should */
       el.style.setProperty("--pt-l", (20 - gl*k).toFixed(2) + "px"); el.style.setProperty("--pt-r", (20 - gr*k).toFixed(2) + "px"); el.style.setProperty("--pt-b", (20 - gb*k).toFixed(2) + "px");
+      /* that padding changes the width the title has, so it's fitted again at once, until it settles, rather than a frame later */
+      if(box.clientWidth !== avail && (el._ptN = (el._ptN || 0) + 1) < 5) return fit(el);
+      el._ptN = 0;
     }
   });
+  /* the gap between the lines of a hoya's name in its name box, from the size of its (last) word */
+  document.querySelectorAll(".name-tile h1.pt-fit").forEach(h => { const head = h.closest(".name-head"), f = parseFloat(h.style.fontSize);
+    if(head && f) head.style.setProperty("--nl-gap", (f*.16).toFixed(2) + "px"); });
 }
 /* poster cards: the umbel and the single flower trade places, the umbel going into the Bloom card (at its own size, in
    front of the title) and the flower into the tile beside it. The pictures themselves are moved, so nothing loads again */
@@ -12661,11 +13164,24 @@ function heroGlow(){
    it changes (frostPaint), so the frost drifts with the colors; the letters' shape is a mask drawn from the title.
    (The browser's own background blur can't be held to the letters' shapes, so the blur is made here.) Poster cards only */
 let frostSrc = null;
+/* the frost is blurred anyway, so it is drawn at a quarter of the size (the browser scales it up), only while the
+   title's frost is showing, and at most about 12 times a second: the moving gradient stays smooth and the page isn't
+   kept busy copying a full-size picture every frame */
+let frostLast = 0, frostBg = null;
+const FROST_K = .25, FROST_E = 16;
 function frostPaint(src){
-  if(src) frostSrc = src; const hero = document.querySelector(".hero"), f = hero && hero.querySelector(":scope > .hero-frost"); if(!f || !frostSrc) return;
+  if(src) frostSrc = src; const hero = document.querySelector(".hero"), f = hero && hero.querySelector(":scope > .hero-frost"); if(!f || !frostSrc || !f.classList.contains("on")) return;
+  const fg = frostSrc.frost;
+  if(fg){   /* the GPU's own small copy: cheap, so it follows every frame of the drift */
+    const c = f.querySelector("canvas"); if(c !== fg){ fg.removeAttribute("style"); c ? c.replaceWith(fg) : f.prepend(fg); }
+    if(!src || !frostBg){ const t = document.createElement("canvas").getContext("2d"); t.fillStyle = getComputedStyle(hero).backgroundColor; t.fillRect(0, 0, 1, 1);
+      const d = t.getImageData(0, 0, 1, 1).data; frostBg = [d[0]/255, d[1]/255, d[2]/255, d[3]/255]; }
+    const W = (fg.width/FROST_K - 2*FROST_E), H = (fg.height/FROST_K - 2*FROST_E), k = FROST_K, E = FROST_E;
+    fg.paint(frostBg, [[0, 0, fg.width, fg.height], [Math.round(E*k), Math.round(E*k), Math.round(W*k), Math.round(H*k)]]); return; }
+  const now = performance.now(); if(src && now - frostLast < 80) return; frostLast = now;   /* a frame of the moving gradient: at most every 80ms; any other call paints at once */
   const c = f.querySelector("canvas"), W = hero.clientWidth, H = hero.clientHeight; if(!W || !H) return;
-  const E = 16; if(c.width !== W + 2*E || c.height !== H + 2*E){ c.width = W + 2*E; c.height = H + 2*E; }
-  const g = c.getContext("2d"); g.fillStyle = getComputedStyle(hero).backgroundColor; g.fillRect(0, 0, W + 2*E, H + 2*E);   /* the card under the gradient, as it is seen */
+  const k = FROST_K, E = FROST_E, cw = Math.round((W + 2*E)*k), ch = Math.round((H + 2*E)*k); if(c.width !== cw || c.height !== ch){ c.width = cw; c.height = ch; }
+  const g = c.getContext("2d"); g.setTransform(k, 0, 0, k, 0, 0); g.fillStyle = getComputedStyle(hero).backgroundColor; g.fillRect(0, 0, W + 2*E, H + 2*E);   /* the card under the gradient, as it is seen */
   g.drawImage(frostSrc, 0, 0, W + 2*E, H + 2*E); g.drawImage(frostSrc, E, E, W, H);   /* stretched a little behind, so the edge is filled */
 }
 function heroFrost(){

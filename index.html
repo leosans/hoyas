@@ -164,14 +164,19 @@ body[data-page="home"] .brand{opacity:0; pointer-events:none}
   transition:width var(--dur-move) var(--ease-in-out), height var(--dur-move) var(--ease-in-out), border-radius var(--dur-move) var(--ease-in-out), transform var(--dur-move) var(--ease-in-out),
     background-color var(--dur-move) var(--ease), box-shadow var(--dur-move) var(--ease), color var(--dur-color) var(--ease)}
 @media (hover:hover) and (pointer:fine){ .pop:not(.open) .pop-card:hover{--ring-now:var(--ring-ctl-hover)} }
-.pop.open .pop-card{transform:translateY(4px); border-radius:21px;   /* open, it keeps the button's glass fill, blur, outline and color; only its shape and place change */
+.pop.open .pop-card{transform:translateY(4px); border-radius:26px;   /* concentric with its 40px rows, 6px in */   /* open, it keeps the button's glass fill, blur, outline and color; only its shape and place change */
   box-shadow:0 0 0 1px var(--ring-ctl), 0 2px 4px rgb(0 0 0 / .06), 0 12px 28px -6px rgb(0 0 0 / .16)}   /* the outline, plus a soft lift */
 :root[data-mode="dark"] .pop.open .pop-card{box-shadow:0 0 0 1px var(--ring-ctl), 0 2px 4px rgb(0 0 0 / .3), 0 12px 28px -6px rgb(0 0 0 / .6)}
 
-.pop-in{position:absolute; top:0; right:0; width:var(--pop-w, 176px); padding:0 0 6px}   /* laid out at its open size from the start, so growing never reflows it */
+.pop-in{position:absolute; top:0; right:0; width:var(--pop-w, 216px); padding:0 0 6px}   /* laid out at its open size from the start, so growing never reflows it */
 .pop-top{display:flex; align-items:center; justify-content:space-between; height:var(--h-control-sm)}
-.pop-t{padding-left:16px; font:var(--fs-xs) var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); opacity:0; transition:opacity var(--dur-quick) var(--ease)}
+.pop-t{padding-left:22px; font:var(--fs-sm) var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); opacity:0; transition:opacity var(--dur-quick) var(--ease)}
 .pop.open .pop-t{opacity:1; transition:opacity var(--dur-enter) var(--ease-out) 100ms}
+/* open, the title row comes 6px in from the card's top and its icon 6px in from the right, clear of the round corner;
+   the list moves down to match */
+.pop-top{transition:transform var(--dur-move) var(--ease-in-out)} .pop-g{transition:transform var(--dur-move) var(--ease-in-out)}
+.pop.open .pop-top{transform:translateY(6px)} .pop.open .pop-g{transform:translateX(-6px)}
+.pop.open .pop-list{margin-top:8px}
 .pop-g{flex:none; width:var(--h-control-sm); height:var(--h-control-sm); padding:0; border:0; border-radius:50%; background:transparent; color:inherit; cursor:pointer;
   display:grid; place-items:center}
 .pop-g:active{transition-duration:var(--dur-press)}
@@ -183,15 +188,19 @@ body[data-page="home"] .brand{opacity:0; pointer-events:none}
 .pop:not(.open) .pop-g:focus-visible{outline:none}
 .pop-list{display:grid; gap:2px; padding:0 6px; opacity:0; transform:translateY(-4px); transition:opacity var(--dur-quick) var(--ease), transform var(--dur-quick) var(--ease)}
 .pop.open .pop-list{opacity:1; transform:none; transition:opacity var(--dur-enter) var(--ease-out) 100ms, transform var(--dur-enter) var(--ease-out) 100ms}
-.pop-list > :is(button, a){display:flex; text-decoration:none; align-items:center; justify-content:space-between; gap:var(--space-sm); height:var(--h-control-inner-sm); padding:0 12px 0 10px; border:0; border-radius:15px;
-  background:transparent; color:var(--ink); cursor:pointer; font:500 var(--fs-md)/1 var(--body); font-feature-settings:var(--inter); text-align:left;
+.pop-list > :is(button, a){display:flex; text-decoration:none; align-items:center; justify-content:space-between; gap:var(--space-sm); --btn-h:40px; --rx:20px; --edge-t:calc(var(--rx) * (1 - pi / 4)); height:var(--btn-h); padding:0 calc(14px + var(--edge-t)); border:0; border-radius:var(--rx);
+  background:transparent; color:var(--ink); cursor:pointer; font:500 var(--fs-lg)/1 var(--body); font-feature-settings:var(--inter); text-align:left;
   transition:background-color var(--dur-hover) var(--ease), transform var(--dur-hover) var(--ease)}
-@media (hover:hover) and (pointer:fine){ .pop-list > :is(button, a):hover{background:var(--sunk)} }
+@media (hover:hover) and (pointer:fine){ .pop-list > :is(button, a):hover{background:rgb(0 0 0 / .06)} :root[data-mode="dark"] .pop-list > :is(button, a):hover{background:rgb(255 255 255 / .1)} }   /* see-through: dark in light mode, light in dark mode */
 .pop-list > :is(button, a):active{transform:scale(.98); transition-duration:var(--dur-press)}
 .pop-list > button .sf{opacity:0; transform:scale(.6); transition:opacity var(--dur-quick) var(--ease), transform var(--dur-quick) var(--ease)}
 .pop-list > button[aria-checked="true"] .sf{opacity:1; transform:none}
-.pop-list > a{justify-content:flex-start; gap:var(--space-md); padding-left:12px}   /* a page link: its icon, then its name */
-.pop-tools{--pop-w:190px}
+.pop-list > a{justify-content:flex-start; gap:var(--space-md)}   /* a page link: its icon, then its name */
+/* the buttons' spacing rule: the side with words gets 14px plus the round end's optical allowance; the side with an icon
+   gets the same space as above and below the icon */
+.pop-list > :is(button, a):has(> .sf:first-child){padding-left:calc((var(--btn-h) - var(--icon-size) * var(--icon-k, 1)) / 2)}
+.pop-list > button:has(> .sf:last-child){padding-right:calc((var(--btn-h) - var(--icon-size) * var(--icon-k, 1)) / 2)}
+.pop-tools{--pop-w:240px}
 :is(.pop-g, .pop-list > button, .pop-list > a):focus-visible{outline:2px solid var(--signal); outline-offset:-2px}
 @media (prefers-reduced-motion: reduce){ .pop-card{transition-property:background-color, box-shadow, color, transform} .pop-list{transform:none} }
 :root[data-mode="dark"] :is(.btn, .seg, select, .b-name, .search){box-shadow:0 0 0 1px var(--ring-now, var(--ring-ctl))}
@@ -257,13 +266,13 @@ span.sf{vertical-align:baseline; font-family:"SF Pro","SF Pro Text",system-ui,-a
 .hero-frost{position:absolute; inset:0; z-index:-1; pointer-events:none; display:none; isolation:isolate; border-radius:inherit;
   -webkit-mask-image:var(--frost-mask); mask-image:var(--frost-mask); -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat}
 :root[data-cards="poster"] .hero-frost.on{display:block}
-.hero-frost canvas{position:absolute; inset:-16px; width:calc(100% + 32px); height:calc(100% + 32px); filter:blur(12px); -webkit-filter:blur(12px)}   /* drawn past the card's edges, so the blur doesn't fade there */
+.hero-frost canvas{position:absolute; inset:-16px; width:calc(100% + 32px); height:calc(100% + 32px); filter:blur(10px); -webkit-filter:blur(10px)}   /* drawn past the card's edges, so the blur doesn't fade there */
 .hero-frost i{position:absolute; inset:0; background:var(--tb); mix-blend-mode:overlay}   /* as the overlay copy: black, or white in the dark theme */
 .hero-mesh.live{background:none; overflow:hidden}   /* the drifting colors are drawn on their own canvas (meshDrift), clipped to the card's own corners */
 /* a fine multicolored grain over the gradient: each channel of the noise varies on its own. Blended as overlay it
    shows in the colors and all but vanishes where the box is near white */
-.hero::before{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; mix-blend-mode:overlay; opacity:.08;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2.2 0 0 0 -.6  0 2.2 0 0 -.6  0 0 2.2 0 -.6  0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.hero::before{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; mix-blend-mode:overlay; opacity:.06;   /* a finer grain (baseFrequency 1.4), a little lighter */
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2.2 0 0 0 -.6  0 2.2 0 0 -.6  0 0 2.2 0 -.6  0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
 /* a 1px inside outline: black at 5% blended color burn in light mode, white at 10% blended soft light in dark mode */
 .hero::after{content:""; position:absolute; inset:0; border-radius:inherit; corner-shape:inherit; pointer-events:none;
   box-shadow:inset 0 0 0 1px rgb(var(--hero-line, 0 0 0) / var(--hero-line-a, .05)); mix-blend-mode:color-burn}
@@ -403,13 +412,14 @@ textarea.txt{resize:vertical; min-height:88px}
 .pn-top, .pn-bot, .pn-var, .tile-link > .art-poster{display:none}
 /* with poster cards, Panchang is the display face everywhere on the site, in place of Clash Grotesk */
 :root[data-cards="poster"]{--display:"Panchang","Helvetica Neue",Arial,sans-serif}
-:root[data-cards="poster"] .tile-link:not(.pager > .tile-link){aspect-ratio:1/1; min-height:0; padding:20px; container-type:inline-size; overflow:hidden; gap:0; justify-content:space-between}
+:root[data-cards="poster"] .tile-link:not(.pager > .tile-link){aspect-ratio:1/1.16;   /* 16% taller than wide */ min-height:0; padding:20px; container-type:inline-size; overflow:hidden; gap:0; justify-content:space-between}
 :root[data-cards="poster"] .tile-link > .swatch, :root[data-cards="poster"] .tile-link > .art:not(.art-poster){display:none}
 :root[data-cards="poster"] .tile-link > div:has(> h3){position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}   /* still read out, as the card's name */
 :root[data-cards="poster"] .tile-link > .art-poster{display:block; position:absolute; z-index:2; width:102cqi; height:102cqi; left:50%; top:50%; transform:translate(-50%, -60%); object-fit:contain; pointer-events:none;
   filter:none; opacity:1; transition:none}   /* the umbel keeps its own colors: not brightened on hover, not dimmed when lost */
+:root[data-cards="poster"] .tile-link > .art-poster:not(.on){opacity:0}   /* hidden until it has loaded, then faded in (revealPic): never shown first and faded in again */
 :root[data-cards="poster"] .pn-top, :root[data-cards="poster"] .pn-bot, :root[data-cards="poster"] .pn-var{display:block; position:relative; margin:0; font-family:"Panchang", var(--display); text-transform:uppercase; line-height:1; white-space:nowrap;
-  color:color-mix(in oklch, var(--hue) var(--tm), var(--tb)); transition:color var(--dur-color) var(--ease)}
+  color:color-mix(in oklch, var(--hue) var(--tm), var(--tb)); transition:color var(--dur-color) var(--ease), opacity var(--dur-fade) var(--ease-out)}
 :root[data-cards="poster"] .pn-top{z-index:1; font-weight:500; font-size:7.2cqi}
 :root[data-cards="poster"] .pn-top:empty{display:none}
 :root[data-cards="poster"] .pn-bot{z-index:3; font-weight:700; font-size:7.2cqi; margin-top:auto}
@@ -421,9 +431,19 @@ textarea.txt{resize:vertical; min-height:88px}
 .pt-box{display:block; flex:1; min-width:0}
 :root[data-cards="poster"] .name-var{font-family:"Panchang", var(--display); font-weight:500; line-height:1; margin-top:.35em}
 .pt-lines{display:block}
+/* the hoyas' names in the name box and on the Previous and Next cards: every line trimmed to its capitals, and the same
+   gap (--nl-gap, set with the name's size) between all of them, whatever their sizes */
+:is(.name-tile, .pager) .pn-line > span, .pager .pn-top{text-box:trim-both cap alphabetic}
+.name-tile .pt-lines > .pn-line + .pn-line, .pager .pn-line + .pn-line{margin-top:var(--nl-gap, .1em)}
+:root[data-cards="poster"] .name-tile .name-head{gap:0}
+:root[data-cards="poster"] .name-tile .name-var{margin-top:var(--nl-gap, .1em)}
+:root[data-cards="poster"] .pager a{gap:0}   /* the label sits at the top and the name at the foot, so the card's own gap would only add to the gap between the name's lines */
+:root[data-cards="poster"] .pager .pn-top:not(:empty){margin-top:auto}
+:root[data-cards="poster"] .pager .pn-top:not(:empty) + .pn-bot, :root[data-cards="poster"] .pager .pn-var:not(:empty){margin-top:var(--nl-gap, .1em)}
+.pt-lines > .pt-top{font-weight:500}   /* a name box's top line: every word but the last (posterTitles) */
 .pn-line + .pn-line{margin-top:.06em}
 :root[data-cards="poster"] .tile-link > .meta{--cr:calc(var(--r) * 1.45 - 20px); --lh:16px; --pad:calc(var(--cr) - var(--lh) / 2);
-  position:relative; z-index:3; margin-top:12px; align-items:center; height:calc(var(--cr) * 2); padding:0 var(--pad) 0 calc(var(--pad) + 4px);
+  position:relative; z-index:3; margin-top:12px; align-items:center; height:calc(var(--cr) * 2); padding:0 calc((var(--cr) * 2 - 13px) / 2 + 2px) 0 calc(9px + var(--cr) * (1 - pi / 4));   /* the buttons' spacing rule: the words' side gets 14px plus the round end's optical allowance, the status icon's side the same space as above and below it */
   border-radius:var(--r-pill); corner-shape:round; background:color-mix(in oklch, var(--c, var(--line)) 50%, var(--tile));
   color:color-mix(in oklch, var(--hue) var(--tm), var(--tb)); transition:background-color var(--dur-color) var(--ease), color var(--dur-color) var(--ease)}
 /* the origin is centered on its capitals (text-box), the way the icon beside it is */
@@ -453,8 +473,7 @@ textarea.txt{resize:vertical; min-height:88px}
 .segs{display:flex; gap:3px}
 .segs i{width:10px; height:4px; border-radius:2px; background:var(--line); transition:background-color var(--dur-color) var(--ease), opacity var(--dur-color) var(--ease)}
 .segs i.on{background:var(--ink)}
-.is-dead{background:var(--sunk)}
-.is-dead .art{filter:grayscale(1); opacity:.6}
+/* lost plants look like the rest: only their status icon (a skull) tells them apart */
 .empty{grid-column:1/-1; display:flex; flex-direction:column; align-items:center; text-align:center; color:var(--ink); padding:40px 0; transition:color var(--dur-color) var(--ease)}
 .empty p{margin:0; text-wrap:balance}
 .empty .empty-hint{margin-top:6px; color:var(--muted); transition:color var(--dur-color) var(--ease)}
@@ -472,14 +491,14 @@ textarea.txt{resize:vertical; min-height:88px}
 /* the umbel at three quarters, very large, behind the name; the tile crops it */
 .name-tile > :not(.name-umbel){position:relative; z-index:1}
 .name-umbel{position:absolute; z-index:0; top:50%; right:-12%; width:min(200%, 1000px); aspect-ratio:1; pointer-events:none;
-  transform:translate(calc(var(--hx, 0) * 45%), calc(-68% - var(--hy, 0) * 45%)); transition:transform var(--dur-settle) var(--ease)}   /* Across and Up and down, from the builder */
+  transform:translate(calc(var(--hx, 0) * 45%), calc(-68% - var(--hy, 0) * 45%)); transition:transform var(--dur-settle) var(--ease), opacity var(--dur-fade) var(--ease-out)}   /* Across and Up and down, from the builder */
 .name-umbel .art{display:block; position:relative; width:100%; height:100%}
 /* the umbel is its own layer, so it carries the tile color underneath for the shadows to blend into */
 .name-umbel::before{content:""; position:absolute; inset:0; background:var(--name-bg, var(--acc))}
 .nu-sh{position:absolute; inset:0; width:100%; height:100%; translate:1.5% 20%; scale:.8}   /* shape, blur, strength and grain all in the SVG filter (see body); the offset is in translate, since the fade-in animates opacity and transform */
 .nu-sh{opacity:0; transition:opacity .25s var(--ease)}
 .name-umbel:has(img.art.on) .nu-sh{opacity:1}
-.nu-sh b{position:absolute; inset:-25%; opacity:.1; background:url(renders/grain.png?v=2b0271e7) 0 0/128px 128px; -webkit-mask:var(--m) center/100% 100% no-repeat; mask:var(--m) center/100% 100% no-repeat}
+.nu-sh b{position:absolute; inset:-25%; opacity:.1; background:url(renders/grain.png?v=acc274c5) 0 0/128px 128px; -webkit-mask:var(--m) center/100% 100% no-repeat; mask:var(--m) center/100% 100% no-repeat}
 .nu-mul{mix-blend-mode:multiply}
 .nu-ovl{mix-blend-mode:overlay}
 .hero h1, .name-tile h1{opacity:0; transition:opacity var(--dur-fade) var(--ease-out)}   /* shown once its font has loaded and it fits (fitType) */
@@ -590,7 +609,7 @@ textarea.txt{resize:vertical; min-height:88px}
 :root[data-cards="poster"] .bloom-tile h2{position:absolute; left:var(--pt-l, 20px); right:var(--pt-r, 20px); bottom:var(--pt-b, 20px); margin:0; line-height:.8; z-index:0; pointer-events:none}
 @media (max-width:640px){ :root[data-cards="poster"] .bloom-tile .bloom-3d{order:2} }
 /* the big titles carry more of the color and less contrast than other titles: a backdrop for the pictures in front */
-:root[data-cards="poster"] .bloom-tile h2{color:color-mix(in oklch, var(--hue) 74%, var(--tb)); transition:color var(--dur-color) var(--ease)}
+:root[data-cards="poster"] .bloom-tile h2{color:color-mix(in oklch, var(--hue) 74%, var(--tb)); transition:color var(--dur-color) var(--ease), opacity var(--dur-fade) var(--ease-out)}
 /* the leaves' green is dark already: lifted a little instead of darkened, so it isn't near black on its pale card */
 :root[data-cards="poster"] .leaf-tile h2{color:color-mix(in oklch, var(--hue) 80%, #FFFFFF)}
 /* in dark mode the color shows through over the card's own, so a pale flower doesn't come out near white */
@@ -765,9 +784,31 @@ a.hyb-card:focus-visible{outline:2px solid var(--signal); outline-offset:2px}
 .pager{display:flex; gap:var(--gap); margin-top:var(--gap)}
 .pager a{flex:1; text-decoration:none; display:flex; flex-direction:column; gap:var(--space-xs); min-height:auto}
 .pager a.next{text-align:right; align-items:flex-end}
+:root[data-cards="poster"] .pager a > :is(.pn-top, .pn-bot, .pn-var){align-self:stretch; text-align:left}   /* spread across the whole card, as on the home cards */
 .pager .nm{font-family:var(--display); font-weight:700; font-size:clamp(28px,4vw,44px); line-height:1}
 :root[data-cards="poster"] .pager .nm{align-self:stretch}   /* poster names spread across the whole card, so they take its width (the next card's otherwise shrinks to nothing) */
 
+/* corona study */
+.cs-picks{display:flex; flex-wrap:wrap; gap:var(--space-xs); margin-top:var(--space-md)}
+.cs-pick{transition:background-color var(--dur-move) var(--ease), color var(--dur-color) var(--ease), transform var(--dur-hover) var(--ease)}
+.cs-pick[aria-pressed="true"]{background:var(--ink); color:var(--tile)}
+.cs-stage-t{padding:0; overflow:hidden}
+.cs-stage{height:min(72vh, 640px); border:0; border-radius:inherit}
+.cs-ref h2{font:700 clamp(24px,2.4vw,32px)/1.1 var(--display); margin:var(--space-2xs) 0 var(--space-sm)}
+.cs-ref p{line-height:1.5; margin:var(--space-sm) 0 0; max-width:60ch}
+.cs-photo{display:block; width:100%; height:auto; max-height:340px; object-fit:cover; border-radius:calc(var(--r) - 14px)}
+.cs-src, .cs-nophoto{color:var(--muted); font-size:var(--fs-sm)}
+.cs-src b{color:var(--ink); font-weight:600; margin-right:4px}
+.cs-acts{display:flex; gap:var(--space-xs); justify-content:flex-end}
+.cs-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:var(--space-lg) var(--space-xl); margin-top:var(--space-sm)}
+.cs-grp h3{font-size:var(--fs-base); font-weight:600; margin:0 0 4px}
+.cs-cols{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--space-xs); margin-top:12px}
+.cs-col{display:flex; align-items:center; gap:var(--space-xs); font-size:var(--fs-base); font-weight:500; cursor:pointer}
+.cs-col input{-webkit-appearance:none; appearance:none; width:30px; height:30px; padding:0; border:0; border-radius:50%; background:none; cursor:pointer; box-shadow:var(--ring)}
+.cs-col input::-webkit-color-swatch-wrapper{padding:0}
+.cs-col input::-webkit-color-swatch{border:0; border-radius:50%}
+.cs-col input::-moz-color-swatch{border:0; border-radius:50%}
+@media (max-width:900px){ .cs-stage{height:60vh} }
 /* flower builder */
 /* the hoya picker sits in the top right corner at a fixed width, so the name below never moves it */
 /* dropdowns: the browser's arrow is replaced by a small chevron of our own, centered in the space at the right */
@@ -781,9 +822,22 @@ canvas.art3d, img.art3d{display:block}
 /* every flower picture fades in once it has loaded, each time it is shown (even from this browser's store, where it loads at
    once): a keyframe animation rather than a transition, so it plays even when the picture is ready before its first frame */
 img.art-png{opacity:0}
+/* what's ready while the page itself fades in (pictures kept in this browser, titles whose font is in) shows with the
+   page instead of fading in again on its own a moment later */
+#view.no-fade :is(.pt-on, .bloom-tile h2, .pn-top, .pn-bot, .pn-var, img, .hero-mesh){transition:none !important}
+#view.no-fade img.art-png.on{animation:none !important}
+/* titles in the display face stay hidden until the face is in and they've been fitted, then fade in: they never jump */
+.pt-on{transition:opacity var(--dur-fade) var(--ease-out)}
+.pt-on:not(.pt-fit), :root[data-cards="poster"] .bloom-tile h2:not(.pt-fit), .tile-link:not([data-pn-key]) :is(.pn-top, .pn-bot, .pn-var){opacity:0}
+/* every other picture too (the photo reference, the builder's hoya list, the hybrids): hidden until it has fully loaded
+   and decoded, then faded in */
+img:not(.art-png){opacity:0; transition:opacity var(--dur-fade) var(--ease-out)}
+img.img-in:not(.art-png){opacity:1}
 img.art-png.on{opacity:1; animation:picIn var(--dur-fade) var(--ease-out) both}
 img.art-png.on.shown{animation:none}   /* faded in once; a card moved in the grid doesn't fade again */
 @keyframes picIn{from{opacity:0}}
+@keyframes picOut{to{opacity:0}}
+img.art-png.on.pic-old{animation:picOut var(--dur-fade) var(--ease-out) forwards; pointer-events:none}   /* the old picture fading off the new one (swapPictures) */
 img.bloom-canvas{object-fit:contain}
 .art-wait{display:block; aspect-ratio:1}
 .art-in{animation:artIn var(--dur-color) var(--ease-out) both}
@@ -883,13 +937,16 @@ img.bloom-canvas{object-fit:contain}
 .builder.mode-leaf[data-sub="leafStem"] .b-vis{grid-template-columns:5fr 7fr}   /* the single leaf, then the nodes (this part's own view, the wider one), in their usual order */
 .builder.mode-hero .b-vis{grid-template-columns:1fr}
 .b-pane{position:relative; z-index:1; min-width:0; min-height:0; overflow:hidden; border-radius:calc(var(--r) - 14px); border:1px solid rgb(0 0 0 / .1); background:var(--vis-bg); display:grid; place-items:center; transition:background-color var(--dur-color) var(--ease), border-color var(--dur-color) var(--ease)}
-.b-pane canvas{position:absolute; inset:0; width:100%; height:100%; cursor:grab; touch-action:none}
+.b-pane canvas{position:absolute; inset:0; width:100%; height:100%; cursor:grab; touch-action:none; transition:opacity var(--dur-fade) var(--ease-out)}
+/* the builder page shows first; the previews' pictures fade in once they're drawn, all together */
+.builder.b-wait .b-pane :is(canvas, .art, .axes), .builder.b-wait .name-umbel{opacity:0}
+.b-pane .axes, .b-pane > .art{transition:opacity var(--dur-fade) var(--ease-out)}
 .b-pane canvas.grab{cursor:grabbing}
 .b-pane{animation:artIn var(--dur-color) var(--ease-out) both}
 /* which views each part shows */
 .builder:not(.mode-flower) :is(.b-single, .b-umbel), .builder:not(.mode-leaf) :is(.b-lview, .b-leafv), .builder:not(.mode-hero) .b-hero,
 .builder:not(.mode-flower) .b-photo, .builder[data-sub="leafStem"] .b-lview{display:none}
-.b-hero{padding:20px; min-height:0; background:var(--name-bg, var(--acc)); display:flex; align-items:flex-start; justify-content:flex-end}
+.b-hero{padding:20px; min-height:0; background:var(--name-bg, var(--acc)); display:flex; flex-direction:column; align-items:stretch; justify-content:flex-end}   /* as the hoya page: the name across the full width, at the foot */
 .b-hero > .stage-title{position:absolute}
 .b-hero h1{font-size:clamp(40px, 7vw, 112px); align-self:stretch}   /* as wide as the box, so a long name is fitted (fitType) rather than cut off */
 .b-photo{background:var(--sunk)}
@@ -1315,7 +1372,7 @@ input.pk-range:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
 (function(){
   var R = document.documentElement, mq = matchMedia("(prefers-color-scheme: dark)");
   try{ var t = localStorage.getItem("hoya-theme"); if(t) R.setAttribute("data-theme", t); }catch(e){}
-  try{ if(localStorage.getItem("hoya-cards") === "poster") R.setAttribute("data-cards", "poster"); }catch(e){}   /* the card layout chosen in the Tools menu */
+  R.setAttribute("data-cards", "poster");   /* the poster cards are the site's only layout (the classic layout's styles are kept, unused: the doc "Bringing Back the Classic Cards" says how to restore them) */
   var tc = document.getElementById("theme-color");
   var sync = function(){ var t = R.getAttribute("data-theme"), m = t === "dark" || t === "light" ? t : (mq.matches ? "dark" : "light"); if(R.getAttribute("data-mode") !== m) R.setAttribute("data-mode", m);
     /* the phone browser's toolbar takes the page background of the mode shown (--bg) */
@@ -1330,11 +1387,11 @@ input.pk-range:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
    in localStorage when they arrive). The hero umbel goes first */
 (function(){
   try{
-    var id = location.hash.slice(1); id = ({"enduaensis": "endauensis", "macgilivrayii": "macgillivrayi"})[id] || id; if(!id || id.indexOf("build") === 0 || id === "design" || id === "docs") return;
+    var id = location.hash.slice(1); id = ({"enduaensis": "endauensis", "macgilivrayii": "macgillivrayi"})[id] || id; if(!id || id.indexOf("build") === 0 || id === "design" || id === "docs" || id === "corona") return;
     var saved = JSON.parse(localStorage.getItem("hoya-pic-srcs") || "{}")[id];
     var local = JSON.parse(localStorage.getItem("hoya-pics-local") || "[]");
     ["three", "front", "flower", "leaf"].forEach(function(k, i){
-      var src = (saved && saved[k]) || ("renders/" + id + "-" + k + ".webp?v=2b0271e7");
+      var src = (saved && saved[k]) || ("renders/" + id + "-" + k + ".webp?v=acc274c5");
       if(local.indexOf(src) >= 0) return;
       var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = src;
       l.setAttribute("fetchpriority", i === 0 ? "high" : "auto"); document.head.appendChild(l);
@@ -1362,12 +1419,6 @@ input.pk-range:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
   <header class="bar">
     <a class="brand btn compact" href="#" id="home-link"><svg class="sf back" data-icon="back" viewBox="0 0 2367 2048" width="1.1558em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M1015 1788Q979 1788 950 1760L286 1097Q255 1068 255 1030Q255 992 286 963L948 302Q964 286 980.5 279Q997 272 1015 272Q1052 272 1077.5 296.5Q1103 321 1103 358Q1103 376 1096.5 392.5Q1090 409 1078 421L854 649L437 1030L854 1411L1078 1639Q1090 1651 1096.5 1667.5Q1103 1684 1103 1702Q1103 1739 1077.5 1763.5Q1052 1788 1015 1788ZM759 1119 437 1099Q407 1099 387.5 1079.5Q368 1060 368 1030Q368 999 387.5 980Q407 961 437 961L759 941H2024Q2063 941 2087.5 966Q2112 991 2112 1030Q2112 1069 2087.5 1094Q2063 1119 2024 1119Z"/></svg><span id="home-label">Hoya Collection</span></a>
     <div class="bar-actions">
-      <div class="pop pop-tools" id="tools">
-        <div class="pop-card"><div class="pop-in">
-          <div class="pop-top"><span class="pop-t" aria-hidden="true">Tools</span><button type="button" class="pop-g" aria-expanded="false" aria-haspopup="true" aria-label="Card layout" title="Card layout"><svg class="sf" data-icon="tools" viewBox="0 0 2418 2048" width="1.1807em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M552 1340Q407 1340 331 1266.5Q255 1193 255 1047V372Q255 226 334.5 152.5Q414 79 552 79H1865Q2011 79 2087 152.5Q2163 226 2163 372V1047Q2163 1193 2087 1266.5Q2011 1340 1865 1340ZM550 1189H1867Q1934 1189 1968 1155Q2002 1121 2002 1055V364Q2002 298 1968 264Q1934 230 1867 230H550Q484 230 450 264Q416 298 416 364V1055Q416 1121 450 1155Q484 1189 550 1189ZM335 1983Q302 1983 278.5 1959.5Q255 1936 255 1902Q255 1868 278.5 1845Q302 1822 335 1822H1298V1983ZM1478 2137Q1409 2137 1356 2107Q1303 2077 1272.5 2024Q1242 1971 1242 1902Q1242 1833 1272.5 1780Q1303 1727 1356 1697Q1409 1667 1478 1667H1670Q1739 1667 1792 1697Q1845 1727 1875 1780Q1905 1833 1905 1902Q1905 1971 1875 2024Q1845 2077 1792 2107Q1739 2137 1670 2137ZM1478 2016H1670Q1720 2016 1752 1984.5Q1784 1953 1784 1902Q1784 1852 1752 1820Q1720 1788 1670 1788H1478Q1427 1788 1395 1820Q1363 1852 1363 1902Q1363 1953 1395 1984.5Q1427 2016 1478 2016ZM1850 1983V1822H2086Q2117 1822 2140 1845Q2163 1868 2163 1902Q2163 1936 2140 1959.5Q2117 1983 2086 1983Z"/></svg></button></div>
-          <div class="pop-list" role="menu" aria-label="Pages" inert>
-          </div></div></div>
-      </div>
       <button class="btn icon theme-sw" id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode">
         <svg class="sf tsw-sun" data-icon="sun" viewBox="0 0 2521 2048" width="1.231em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M1261 334Q1225 334 1199.5 308.5Q1174 283 1174 247V32Q1174 -4 1199.5 -29.5Q1225 -55 1261 -55Q1296 -55 1321.5 -29.5Q1347 -4 1347 32V247Q1347 283 1321.5 308.5Q1296 334 1261 334ZM1751 539Q1726 514 1726 478Q1726 442 1751 417L1905 263Q1930 238 1966 238Q2002 238 2027 263Q2052 288 2052 324.5Q2052 361 2027 386L1874 539Q1849 565 1812.5 564.5Q1776 564 1751 539ZM1954 1030Q1954 994 1979.5 968.5Q2005 943 2041 943H2256Q2291 943 2316.5 968.5Q2342 994 2342 1030Q2342 1065 2316.5 1090.5Q2291 1116 2256 1116H2041Q2005 1116 1979.5 1090.5Q1954 1065 1954 1030ZM1751 1521Q1776 1497 1812 1497Q1848 1497 1873 1521L2027 1675Q2052 1699 2052 1735Q2052 1771 2027 1797Q2002 1821 1966 1821.5Q1930 1822 1905 1798L1751 1643Q1726 1619 1726 1583Q1726 1547 1751 1521ZM1261 1726Q1296 1726 1321.5 1751.5Q1347 1777 1347 1812V2028Q1347 2063 1321.5 2088.5Q1296 2114 1261 2114Q1225 2114 1199.5 2088.5Q1174 2063 1174 2028V1812Q1174 1777 1199.5 1751.5Q1225 1726 1261 1726ZM770 1521Q794 1547 794 1583Q794 1619 769 1643L616 1797Q591 1821 554.5 1820.5Q518 1820 493 1796Q469 1770 469 1734Q469 1698 494 1674L647 1521Q672 1497 708.5 1497Q745 1497 770 1521ZM567 1030Q567 1065 541.5 1090.5Q516 1116 480 1116H265Q230 1116 204.5 1090.5Q179 1065 179 1030Q179 994 204.5 968.5Q230 943 265 943H480Q516 943 541.5 968.5Q567 994 567 1030ZM769 539Q744 564 708 564Q672 564 647 539L494 385Q470 361 470 324.5Q470 288 495 263Q520 238 556.5 238.5Q593 239 617 263L770 417Q794 441 794 478Q794 515 769 539ZM1260 1539Q1155 1539 1062.5 1499.5Q970 1460 900 1390Q830 1320 790.5 1227.5Q751 1135 751 1030Q751 924 790.5 832Q830 740 900 670Q970 600 1062.5 560Q1155 520 1260 520Q1365 520 1457.5 560Q1550 600 1620 670Q1690 740 1729.5 832Q1769 924 1769 1030Q1769 1135 1729.5 1227.5Q1690 1320 1620 1390Q1550 1460 1457.5 1499.5Q1365 1539 1260 1539Z"/></svg><svg class="sf tsw-moon" data-icon="moon" viewBox="0 0 2363 2048" width="1.1538em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M1227 2039Q1010 2039 820 1957.5Q630 1876 486 1732Q342 1588 260.5 1398Q179 1208 179 991Q179 827 226.5 678.5Q274 530 360 405Q446 280 560.5 184.5Q675 89 810 30Q845 14 871.5 22Q898 30 907.5 55.5Q917 81 903 118Q876 186 859 275.5Q842 365 842 449Q842 749 953 960.5Q1064 1172 1275 1283Q1486 1394 1786 1394Q1871 1394 1955.5 1379Q2040 1364 2095 1345Q2129 1334 2152.5 1344.5Q2176 1355 2183 1380.5Q2190 1406 2173 1441Q2095 1609 1955.5 1744.5Q1816 1880 1630.5 1959.5Q1445 2039 1227 2039Z"/></svg>
       </button>
@@ -5270,7 +5321,7 @@ function coronaShadeOf(sp){
 function umbel(p, view){
   const label = "Umbel of flowers in the colors of " + p.name;
   if(view === "thumb") return picImg(p, "thumb", "art art3d", label);
-  if(view === "three"){ const sh = k => `<i class="nu-sh ${k}" aria-hidden="true"><b style="--m:url(renders/${(typeof baseName === "function" && !p._base ? p._key : slug(typeof baseName === "function" ? baseName(p) : p.name))}-shade.png?v=2b0271e7)"></b></i>`;
+  if(view === "three"){ const sh = k => `<i class="nu-sh ${k}" aria-hidden="true"><b style="--m:url(renders/${(typeof baseName === "function" && !p._base ? p._key : slug(typeof baseName === "function" ? baseName(p) : p.name))}-shade.png?v=acc274c5)"></b></i>`;
     return sh("nu-mul") + sh("nu-ovl") + picImg(p, "three", "art art3d", label); }
   return picImg(p, "front", "art art3d", label);
 }
@@ -5279,7 +5330,7 @@ function umbel(p, view){
    A plant with a saved design shows the pictures saved with it (uploaded to the site's assets when the design was
    saved); every other plant shows the pictures that ship with the site, drawn from its photo-based design.
    RENDER_V goes up whenever the 3D drawing itself changes, so older pictures are drawn again */
-const RENDER_V = 42, RENDERS_V = "2b0271e7", PIC_KINDS = ["front", "three", "flower", "leaf", "thumb"];
+const RENDER_V = 43, RENDERS_V = "acc274c5", PIC_KINDS = ["front", "three", "flower", "leaf", "thumb"];
 function picSrc(p, kind){
   return "renders/" + (typeof baseName === "function" && !p._base ? p._key : slug(typeof baseName === "function" ? baseName(p) : p.name)) + "-" + kind + ".webp?v=" + RENDERS_V;
 }
@@ -5345,10 +5396,11 @@ document.addEventListener("animationend", e => {
 }, true);
 function revealPic(el){
   if(el.closest("[data-gate]")) return;   /* on a hoya page the pictures wait for each other (gatePictures) */
-  const go = () => requestAnimationFrame(() => el.classList.add("on"));
+  const go = () => requestAnimationFrame(() => { if(el.closest("#view.no-fade")) el.classList.add("shown"); el.classList.add("on"); });
   if(el.decode) el.decode().then(go, go); else go();
 }
-document.addEventListener("load", e => { const el = e.target; if(el.classList && el.classList.contains("art-png")){ revealPic(el); const src = el.dataset.src; keepPicture(src); } }, true);
+document.addEventListener("load", e => { const el = e.target; if(el.classList && el.classList.contains("art-png")){ revealPic(el); const src = el.dataset.src; keepPicture(src); }
+  else if(el.tagName === "IMG" && !el.classList.contains("img-in")){ const go = () => requestAnimationFrame(() => el.classList.add("img-in")); if(el.decode) el.decode().then(go, go); else go(); } }, true);
 /* a hoya page's pictures (the umbel, the flower, the leaves) fade in together, once every one of them has loaded and
    decoded, rather than each as it arrives. One that can't load doesn't hold the others back; after 10 seconds they show
    whatever is ready */
@@ -5362,19 +5414,29 @@ function gatePictures(root){
     img.addEventListener("load", dec, {once: true}); img.addEventListener("error", res, {once: true});
   });
   const open = () => { if(root.dataset.gate !== String(run)) return; delete root.dataset.gate;
-    requestAnimationFrame(() => imgs.forEach(img => { if(img.isConnected && img.complete && img.naturalWidth) img.classList.add("on"); })); };
+    requestAnimationFrame(() => imgs.forEach(img => { if(img.isConnected && img.complete && img.naturalWidth){ if(img.closest("#view.no-fade")) img.classList.add("shown"); img.classList.add("on"); } })); };
   Promise.race([Promise.all(imgs.map(ready)), new Promise(r => setTimeout(r, 10000))]).then(open);
 }
 /* when saved designs change, only the pictures (and tile colors) of the plants that changed are swapped, in place: the
    new picture is loaded first, so the old one stays until it can be replaced, and nothing else on the page is redrawn */
 function swapPictures(names){
+  HOME_KEEP = null;   /* a kept home page would show the old pictures */
   for(const name of names){
     const p = DATA.find(x => x.name === name); if(!p) continue;
     { const h = "#" + slug(name), c = CARDS.get(h); if(c && !c.isConnected) CARDS.delete(h); }   /* a card set aside is drawn fresh when it returns */
     document.querySelectorAll(`img.art-png[data-pic="${CSS.escape(name)}"]`).forEach(el => {
       const src = picSrc(p, el.dataset.kind, true); if(el.dataset.src === src) return;
       const url = PIC_LOCAL.get(src) || src;
-      const pre = new Image(); pre.onload = () => { el.dataset.src = src; el.classList.remove("on"); el.src = url; }; pre.src = url;   /* the load that follows fades the new picture in */
+      /* the new picture is loaded and decoded first, then put in place under a copy of the old one, which fades out over
+         it: the picture never blinks out. A picture not yet shown (still waiting to fade in) just takes the new one */
+      const pre = new Image(); pre.src = url;
+      (pre.decode ? pre.decode() : new Promise((r, j) => { pre.onload = r; pre.onerror = j; })).then(() => {
+        if(!el.isConnected) return;
+        const showing = el.classList.contains("on") && getComputedStyle(el).position === "absolute";
+        if(showing){ const old = el.cloneNode(); old.classList.remove("shown"); old.classList.add("pic-old"); old.removeAttribute("id"); old.setAttribute("aria-hidden", "true"); old.alt = "";
+          el.after(old); old.addEventListener("animationend", () => old.remove(), {once: true}); setTimeout(() => old.remove(), 1200); }
+        el.dataset.src = src; el.src = url;
+      }).catch(() => {});
     });
     const tile = document.querySelector(`a.tile-link[href="#${slug(name)}"]`), c = accentOf(name);
     if(tile && c){ tile.style.setProperty("--c", c); tile.style.setProperty("--on", lum(c) > .4 ? "#000000" : "#FFFFFF"); tile.style.setProperty("--art-f", lum(c) > .4 ? "brightness(.55) saturate(1.2)" : "brightness(2.4) saturate(.6)"); }
@@ -5630,7 +5692,7 @@ function hybridPicKey(p){
 }
 function hybridPicOf(p, mode){
   const h = p && HYBRID_PICS[p._key];
-  return p && p.hybrid ? "renders/hybrid-" + p._key + "-" + mode + ".webp?v=2b0271e7" : null;
+  return p && p.hybrid ? "renders/hybrid-" + p._key + "-" + mode + ".webp?v=acc274c5" : null;
 }
 function hybridVisual(p, mode){
   const src = hybridPicOf(p, mode), cls = mode === "full" ? "hyb-full" : "hyb-pin";
@@ -5875,12 +5937,18 @@ function meshWarp(m, aspect){
     return [s, t]; };
   return {fwd, inv};
 }
-function meshGL(m, P, warp, hold, W, H){
+function meshGL(m, P, warp, hold, W, H, dens = 40){
   const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-  const gl = cv.getContext("webgl", {premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: true}); if(!gl) return null;
+  /* nothing reads this canvas back while it moves (the frost has its own small canvas), so its picture isn't kept
+     between frames, which saves a copy every frame */
+  const gl = cv.getContext("webgl", {premultipliedAlpha: true, preserveDrawingBuffer: false, antialias: true}); if(!gl) return null;
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
   const pr = gl.createProgram();
-  gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p; attribute vec4 c; varying vec4 v; void main(){ v = c; gl_Position = vec4(p, 0., 1.); }"));
+  const NQ = P.length;
+  /* each corner of the net mixes its four color points by its own weights, here on the GPU: changing the colors (the
+     drift) then only sends the points' colors, never the whole net */
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, `attribute vec2 p; attribute vec4 ci; attribute vec4 cw; uniform vec4 u_q[${NQ}]; varying vec4 v;
+    void main(){ v = u_q[int(ci.x)]*cw.x + u_q[int(ci.y)]*cw.y + u_q[int(ci.z)]*cw.z + u_q[int(ci.w)]*cw.w; gl_Position = vec4(p, 0., 1.); }`));
   gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision highp float; varying vec4 v;
     float g(float x){ x = clamp(x, 0., 1.); return x <= .0031308 ? 12.92*x : 1.055*pow(x, 1./2.4) - .055; }
     void main(){ float a = max(v.w, 1e-4); vec3 o = v.xyz/a;
@@ -5889,18 +5957,15 @@ function meshGL(m, P, warp, hold, W, H){
       gl_FragColor = vec4(c*v.w, v.w); }`));
   gl.linkProgram(pr); if(!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null; gl.useProgram(pr);
   /* the net runs past the outer points on every side, so the mesh covers the card wherever the waves carry it */
-  const s0 = -2, s1 = m.NX + 1, t0 = -2, t1 = m.NY + 1, NS = Math.round((s1 - s0)*60), NT = Math.round((t1 - t0)*60);
-  const pos = new Float32Array((NS + 1)*(NT + 1)*2), col = new Float32Array((NS + 1)*(NT + 1)*4);
-  const WI = new Uint16Array((NS + 1)*(NT + 1)*4), WK = new Float32Array((NS + 1)*(NT + 1)*4);   /* each corner's four color points and their weights, kept so the colors can change without rebuilding the net */
+  const s0 = -2, s1 = m.NX + 1, t0 = -2, t1 = m.NY + 1, NS = Math.round((s1 - s0)*dens), NT = Math.round((t1 - t0)*dens);   /* 40 a unit: about 10px a step on the card, smooth and light to draw; the frost, tiny and blurred, needs far fewer */
+  const pos = new Float32Array((NS + 1)*(NT + 1)*2), WI = new Float32Array((NS + 1)*(NT + 1)*4), WK = new Float32Array((NS + 1)*(NT + 1)*4);   /* each corner's four color points and their weights */
   for(let b = 0; b <= NT; b++) for(let a = 0; a <= NS; a++){
     const s = s0 + (s1 - s0)*a/NS, t = t0 + (t1 - t0)*b/NT, n = b*(NS + 1) + a, [x, y] = warp.fwd(s, t);
     pos[n*2] = x/(m.NX - 1)*2 - 1; pos[n*2 + 1] = 1 - y/(m.NY - 1)*2;
     const GX = (m.grid || m).NX, GY = (m.grid || m).NY;   /* the color points may be a finer grid laid over the same mesh */
     const gx = Math.min(Math.max(s, 0), m.NX - 1)*(GX - 1)/(m.NX - 1), gy = Math.min(Math.max(t, 0), m.NY - 1)*(GY - 1)/(m.NY - 1);
     const i0 = Math.min(Math.floor(gx), GX - 2), j0 = Math.min(Math.floor(gy), GY - 2), tx = hold(gx - i0), ty = hold(gy - j0);
-    const A = P[j0*GX + i0], B = P[j0*GX + i0 + 1], C = P[(j0 + 1)*GX + i0], E = P[(j0 + 1)*GX + i0 + 1];
     const k0 = (1 - tx)*(1 - ty), k1 = tx*(1 - ty), k2 = (1 - tx)*ty, k3 = tx*ty;
-    for(let d = 0; d < 4; d++) col[n*4 + d] = A[d]*k0 + B[d]*k1 + C[d]*k2 + E[d]*k3;
     const c4 = j0*GX + i0; WI[n*4] = c4; WI[n*4 + 1] = c4 + 1; WI[n*4 + 2] = c4 + GX; WI[n*4 + 3] = c4 + GX + 1;
     WK[n*4] = k0; WK[n*4 + 1] = k1; WK[n*4 + 2] = k2; WK[n*4 + 3] = k3;
   }
@@ -5909,17 +5974,21 @@ function meshGL(m, P, warp, hold, W, H){
   if(!gl.getExtension("OES_element_index_uint")) return null;
   const buf = (data, name, size) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
     const l = gl.getAttribLocation(pr, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, 0, 0); };
-  buf(pos, "p", 2); buf(col, "c", 4); const cb = gl.getParameter(gl.ARRAY_BUFFER_BINDING);
+  buf(pos, "p", 2); buf(WI, "ci", 4); buf(WK, "cw", 4);
+  const uq = gl.getUniformLocation(pr, "u_q"), setQ = Q => { const f = new Float32Array(NQ*4); Q.forEach((q, i) => f.set(q, i*4)); gl.uniform4fv(uq, f); };
   const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
   const draw = () => { gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_INT, 0); };
-  draw();
-  /* new colors for the points (the same layout): only the colors are worked out again and drawn */
-  cv.recolor = Q => { for(let n = 0, N = col.length/4; n < N; n++){ const o = n*4, a = Q[WI[o]], b = Q[WI[o + 1]], c = Q[WI[o + 2]], e = Q[WI[o + 3]], k0 = WK[o], k1 = WK[o + 1], k2 = WK[o + 2], k3 = WK[o + 3];
-      col[o] = a[0]*k0 + b[0]*k1 + c[0]*k2 + e[0]*k3; col[o + 1] = a[1]*k0 + b[1]*k1 + c[1]*k2 + e[1]*k3; col[o + 2] = a[2]*k0 + b[2]*k1 + c[2]*k2 + e[2]*k3; col[o + 3] = a[3]*k0 + b[3]*k1 + c[3]*k2 + e[3]*k3; }
-    gl.bindBuffer(gl.ARRAY_BUFFER, cb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, col); draw(); };
+  setQ(P); draw();
+  /* new colors for the points (the same layout): only the 16 colors are sent, and the GPU mixes them */
+  cv.recolor = Q => { setQ(Q); draw(); }; cv.setQ = setQ;
+  /* the frost: a solid color first (the card under the gradient), then the gradient drawn over it in each of the given
+     rectangles, blended as layers are */
+  cv.paint = (bg, rects) => { gl.disable(gl.BLEND); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(bg[0]*bg[3], bg[1]*bg[3], bg[2]*bg[3], bg[3]); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    rects.forEach(r => { gl.viewport(...r); gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_INT, 0); }); gl.disable(gl.BLEND); };
   return cv;
 }
-let meshKey = "", meshURL = "", meshSoftURL = "", meshTimer = 0, driftRun = 0;
+let meshKey = "", meshURL = "", meshSoftURL = "", meshTimer = 0, driftRun = 0, meshCache = null;
 /* the colors drift: each point's color moves on to the next point along a loop that visits every point once, stepping
    only between neighbors, so every color travels through the whole mesh and comes back, at a steady pace (6s a step).
    The moving picture is the GPU's own canvas, drawn over the still one; with reduced motion, or without the GPU,
@@ -5930,22 +5999,38 @@ function meshDrift(layer, cv, m, P){
   const loop = [[0,0],[1,0],[2,0],[3,0],[3,1],[2,1],[1,1],[1,2],[2,2],[3,2],[3,3],[2,3],[1,3],[0,3],[0,2],[0,1]].map(([i, j]) => j*4 + i);
   const N = loop.length, STEP = 6000, Q = P.map(v => v.slice()), t0 = performance.now();
   Object.assign(cv.style, {position: "absolute", inset: "0", width: "100%", height: "100%", display: "block"}); layer.append(cv); layer.classList.add("live");
-  let last = 0;
+  let last = 0, seen = true;
+  /* while the card is out of sight (scrolled away, or another page is showing) the colors don't move */
+  if(window.IntersectionObserver){ const io = new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if(!layer.isConnected || run !== driftRun) io.disconnect(); }); io.observe(layer); }
   const frame = now => {
     if(run !== driftRun || !layer.isConnected) return;
-    if(now - last > 33 && !document.hidden){ last = now;
+    if(seen && now - last > 41 && !document.hidden){ last = now;   /* about 24 times a second: plenty for a color moving over 6s */
       const f = (now - t0)/STEP, s = Math.floor(f), e = f - s;   /* steady: time itself, no easing, so the drift never pauses */
       for(let i = 0; i < N; i++){ const a = P[loop[((i - s) % N + N) % N]], b = P[loop[((i - s - 1) % N + N) % N]], q = Q[loop[i]];
         for(let d = 0; d < 4; d++) q[d] = a[d] + (b[d] - a[d])*e; }
-      cv.recolor(Q); frostPaint(cv); }
+      cv.recolor(Q); if(cv.frost) cv.frost.setQ(Q); frostPaint(cv); }
     requestAnimationFrame(frame); };
   requestAnimationFrame(frame);
 }
 function meshHero(){
   const hero = document.querySelector(".hero"), layer = hero && hero.querySelector(".hero-mesh"); if(!layer) return;
-  const dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(hero.clientWidth*dpr), H = Math.round(hero.clientHeight*dpr);
+  /* drawn at one pixel per CSS pixel, also on Retina screens: it's a soft gradient under grain, so the sharper copy only
+     cost four times the work every frame without showing */
+  const dpr = 1, W = Math.round(hero.clientWidth*dpr), H = Math.round(hero.clientHeight*dpr);
   if(!W || !H) return;
-  const key = hero.dataset.mesh + W + "x" + H + document.documentElement.dataset.mode; if(key === meshKey && layer.classList.contains("on")) return;
+  const key = hero.dataset.mesh + W + "x" + H + document.documentElement.dataset.mode;
+  /* the gradient is stretched over the card, so a card a few pixels off the size it was made for keeps it: it's made
+     again only for another day's mesh, the other theme, or a size more than 6% off */
+  const same = c => c && c.mesh === hero.dataset.mesh && c.mode === document.documentElement.dataset.mode && Math.abs(c.W - W) <= c.W*.06 && Math.abs(c.H - H) <= c.H*.06;
+  if(layer.classList.contains("on") && same(meshCache)) return;
+  /* coming back to the home page: the gradient already made today goes straight back in (and carries on drifting),
+     showing with the page rather than the card showing blank while it's made again */
+  if(same(meshCache) && meshURL){
+    clearTimeout(meshTimer); meshKey = key;
+    hero.style.setProperty("--day-bg", `url("${meshURL}")`); if(meshSoftURL) hero.style.setProperty("--day-bg-soft", `url("${meshSoftURL}")`);
+    layer.style.transition = "none"; layer.classList.add("on"); layer.offsetWidth; layer.style.transition = "";
+    meshDrift(layer, meshCache.out, meshCache.m, meshCache.P); frostPaint(meshCache.out); return;
+  }
   clearTimeout(meshTimer);   /* while the box is being resized, it is drawn again once it settles */
   meshTimer = setTimeout(() => {
     meshKey = key;
@@ -5990,6 +6075,10 @@ function meshHero(){
     }
     cx.putImageData(img, 0, 0); return cv;
     })();
+    /* the frost's own small copy of the mesh, drawn by the GPU, so the moving gradient is never copied back from it */
+    frostBg = null;   /* the card under it may have changed with the theme */
+    if(out.recolor){ const fw = Math.round((W + 2*FROST_E)*FROST_K), fh = Math.round((H + 2*FROST_E)*FROST_K); out.frost = meshGL(m, P, warp, hold, fw, fh, 10); }
+    meshCache = {key, out, m, P, W, H, mesh: hero.dataset.mesh, mode: document.documentElement.dataset.mode};
     meshDrift(layer, out, m, P); frostPaint(out);
     out.toBlob(bl => { if(!bl || !hero.isConnected) return; const url = URL.createObjectURL(bl), old = meshURL; meshURL = url;
       hero.style.setProperty("--day-bg", `url("${url}")`); layer.classList.add("on");
@@ -6035,12 +6124,17 @@ function hue(hex){
   return (h+30)%360;
 }
 /* component: plant card (home grid), also shown in the design system page */
+/* the Previous and Next cards' names: in the poster cards set as on the home cards (posterFit), every word but the
+   last on top, the last word large below it, then the color form; otherwise one line */
+const pagerName = p => document.documentElement.dataset.cards === "poster"
+  ? `<div><h3>${esc(nameTitle(p))}</h3>${nameVar(p) ? `<p class="card-var">${esc(nameVar(p))}</p>` : ""}</div><p class="pn-top" aria-hidden="true">${esc(nameTitle(p).trim().split(/\s+/).slice(0, -1).join(" "))}</p><p class="pn-bot" aria-hidden="true"></p><p class="pn-var" aria-hidden="true"></p>`
+  : `<span class="nm">${esc(p.name)}</span>`;
 function plantCard(p){
   const f = filled(p);
   const c = accentOf(p.name), vars = c ? `--c:${c}; --on:${lum(c) > .4 ? "#000000" : "#FFFFFF"}; --art-f:${lum(c) > .4 ? "brightness(.55) saturate(1.2)" : "brightness(2.4) saturate(.6)"}` : "";
   return `<a class="tile tile-link${p.status==="Dead"?" is-dead":""}" href="#${slug(p.name)}" style="${vars}">
     <span class="swatch" aria-hidden="true"></span>
-    ${umbel(p, "thumb")}${picImg(p, "front", "art art3d art-poster", "Umbel of flowers in the colors of " + p.name).replace("<img ", '<img loading="lazy" ')}
+    ${document.documentElement.dataset.cards === "poster" ? "" : umbel(p, "thumb")}${picImg(p, "front", "art art3d art-poster", "Umbel of flowers in the colors of " + p.name).replace("<img ", '<img loading="lazy" ')}
     <div><h3>${esc(nameTitle(p))}</h3>${nameVar(p) ? `<p class="card-var">${esc(nameVar(p))}</p>` : ""}</div>
     <p class="pn-top" aria-hidden="true">${esc(nameTitle(p).trim().split(/\s+/).slice(0, -1).join(" "))}</p><p class="pn-bot" aria-hidden="true"></p><p class="pn-var" aria-hidden="true"></p>
     <div class="meta"><span class="origin-mini">${esc(hybridParents(p) ? "Hybrid" : originShort(p.origin))}</span>${statusIcon(p)}
@@ -6056,8 +6150,7 @@ function fillGrid(){
     (!q || fold([p.name, trAll(p.origin), (hybridParents(p) || []).map(x => "hybrid " + x.name + " " + trAll(x.origin)).join(" "), trAll(p.bloom), trAll(p.scent || ""), trAll((scent(p)||{}).word || "")].join(" ")).includes(q)));
   if(state.sort==="az") list.sort((a,b)=>a.name.localeCompare(b.name));
   if(state.sort==="color") list.sort((a,b)=>hue(accentOf(a.name))-hue(accentOf(b.name)));
-  /* lost plants go together at the end, in the same order */
-  const alive = list.filter(p => p.status !== "Dead"), lost = list.filter(p => p.status === "Dead");
+  /* lost plants stay in place among the rest: one list, in the chosen order */
   const grid = document.getElementById("grid");
   if(list.length){
     /* the cards already drawn are kept and only reordered (or set aside and brought back), so their pictures never reload,
@@ -6065,7 +6158,7 @@ function fillGrid(){
     const tmp = document.createElement("div");
     grid.querySelectorAll(":scope > a.tile-link").forEach(a => CARDS.set(a.getAttribute("href"), a));
     grid.querySelector(":scope > .empty")?.remove();
-    const want = alive.concat(lost).map(p => { const h = "#" + slug(p.name);
+    const want = list.map(p => { const h = "#" + slug(p.name);
       let el = CARDS.get(h); if(!el){ tmp.innerHTML = plantCard(p); el = tmp.firstElementChild; CARDS.set(h, el); } return el; });
     const keep = new Set(want);
     [...grid.children].forEach(el => { if(!keep.has(el)) el.remove(); });
@@ -6255,6 +6348,7 @@ function soilPot(){
     <defs>${boxes.join("")}</defs>${out.join("")}</svg>`;
   return SOIL_SVG;
 }
+idle().then(() => { try{ soilPot(); }catch(e){} });   /* worked out while the home page is idle, so opening a hoya doesn't wait for it */
 function soilKey(){
   return `<ul class="soil-key">${SOIL.slice().reverse().map(L => `<li><i style="background:${L.color}"></i>${L.label}<span>${Math.round(L.share*100)}%</span></li>`).join("")}</ul>`;
 }
@@ -6425,8 +6519,8 @@ function renderPlant(p){
     <div class="tile s12"><p class="label">${icon("sources")}Sources</p><div class="links">${links.join("") || `<p class="none notes">No source linked</p>`}</div></div>
   </section>
   <nav class="pager" aria-label="More Hoyas">
-    <a class="tile tile-link" href="#${slug(prev.name)}" style="--c:${accentOf(prev.name)}; --on:${lum(accentOf(prev.name))>.4?"#000000":"#FFFFFF"}"><span class="label">← Previous</span><span class="nm">${esc(prev.name)}</span></a>
-    <a class="tile tile-link next" href="#${slug(next.name)}" style="--c:${accentOf(next.name)}; --on:${lum(accentOf(next.name))>.4?"#000000":"#FFFFFF"}"><span class="label">Next →</span><span class="nm">${esc(next.name)}</span></a>
+    <a class="tile tile-link" href="#${slug(prev.name)}" style="--c:${accentOf(prev.name)}; --on:${lum(accentOf(prev.name))>.4?"#000000":"#FFFFFF"}"><span class="label">← Previous</span>${pagerName(prev)}</a>
+    <a class="tile tile-link next" href="#${slug(next.name)}" style="--c:${accentOf(next.name)}; --on:${lum(accentOf(next.name))>.4?"#000000":"#FFFFFF"}"><span class="label">Next →</span>${pagerName(next)}</a>
   </nav>`;
 }
 
@@ -7777,7 +7871,7 @@ let titleEn = document.title;
 function trTitle(){ const t = document.title, pt = LANG === "pt" && trPT(t); if(pt && t !== pt){ titleEn = t; document.title = pt; } else if(LANG === "en" && t !== titleEn && trPT(titleEn) === t) document.title = titleEn; }
 new MutationObserver(trTitle).observe(document.querySelector("title"), {childList: true, characterData: true, subtree: true});
 function setLang(l){
-  LANG = l; try{ localStorage.setItem("hoya-lang", l); }catch(e){}
+  HOME_KEEP = null; LANG = l; try{ localStorage.setItem("hoya-lang", l); }catch(e){}
   document.documentElement.lang = l === "pt" ? "pt-BR" : "en";
   trTree(document.body); trTitle(); syncLangButton();
   requestAnimationFrame(() => { fitType(); moveSegThumb(true); });   /* the words changed length: the big type is fitted again and the segmented controls' thumbs resized */
@@ -7852,11 +7946,8 @@ function headerLang(l){
 })();
 /* the pages button: the same circle, growing into a card with the design system and the flower builder */
 (() => { const w = document.getElementById("tools"); if(!w) return;
-  /* the card layout: the classic cards or the poster cards, kept in this browser */
+  /* (the Classic Cards and Poster Cards choice is gone: the poster cards are the only layout) */
   const list = w.querySelector(".pop-list");
-  list.insertAdjacentHTML("beforeend", `<button type="button" role="menuitemradio" data-cards="classic"><span>Classic Cards</span>${sf("check")}</button>
-      <button type="button" role="menuitemradio" data-cards="poster"><span>Poster Cards</span>${sf("check")}</button>`);
-  syncCardsButton();
   bindPop(w);
   list.addEventListener("click", e => { if(e.target.closest("a")) popOpen(w, false);
     const b = e.target.closest("[data-cards]"); if(!b) return;
@@ -8225,6 +8316,7 @@ function showSection(k, first){
   document.querySelectorAll("#b-seg1 [data-level]").forEach(x => { const on = x.dataset.level === level.k; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; });
   document.querySelectorAll(".b-seg2 > [data-sec]").forEach(x => { const on = x.dataset.sec === sec.k; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; });
   ["flower", "leaf", "hero", "info"].forEach(m => b.classList.toggle("mode-" + m, level.k === m));
+  if(level.k === "hero" && B.heroDirty && !B.wait) drawHero(B.spec);
   b.dataset.sub = sec.k;
   /* phones: the row of views starts again at its first view when what it shows changes */
   if(first || prevLevel !== level.k || sec.k === "leafStem" || B.prevSub === "leafStem"){ const v = document.getElementById("b-vis"); requestAnimationFrame(() => { v.scrollLeft = 0; }); }
@@ -8439,7 +8531,7 @@ function syncPicker(){
 }
 let drawPending = false;
 function drawBuilder(){
-  if(drawPending) return; drawPending = true;
+  if(B.wait || drawPending) return; drawPending = true;
   requestAnimationFrame(() => {
     drawPending = false;
     const sp = B.spec, el = document.getElementById("b-cluster"); if(!el) return;
@@ -8476,10 +8568,13 @@ function drawHero(sp){
   u.style.setProperty("--hx", sp.heroX || 0); u.style.setProperty("--hy", sp.heroY || 0);
   const n = nameColors(B.plant, sp.accent); tile.style.setProperty("--name-bg", n.bg); tile.style.setProperty("--on", n.on); tile.style.setProperty("--name-ink", n.ink);
   clearTimeout(heroTimer);
+  /* the picture behind the name is made only while the Name Box tab is open; opening the tab makes it then */
+  if(!tile.clientWidth){ B.heroDirty = true; return; } B.heroDirty = false;
   heroTimer = setTimeout(() => {
     if(!document.body.contains(u)) return;
     const src = F3D.stillOf(sp, B.plant.name, "three", true); if(!src) return;   /* without hairs here only: the saved picture on the hoya page keeps them */
-    const make = cls => { const c = document.createElement("canvas"); c.width = c.height = src.width; c.className = cls; c.getContext("2d").drawImage(src, 0, 0); return c; };
+    const fresh = !u.querySelector("canvas");   /* the first picture fades in; later ones just replace it */
+    const make = cls => { const c = document.createElement("canvas"); c.width = c.height = src.width; c.className = cls + (fresh ? " art-in" : ""); c.getContext("2d").drawImage(src, 0, 0); return c; };
     u.replaceChildren(make("nu-sh nu-mul"), make("nu-sh nu-ovl"), make("art art3d"));
   }, 160);
 }
@@ -8890,6 +8985,7 @@ async function deleteHoya(){
 /* after hoya info changes: the open page shows it. The builder updates only its name row and name preview in place (so
    unsaved design changes stay); a hoya page is drawn again if it's the hoya that changed; home is drawn again */
 function plantsChanged(changed){
+  HOME_KEEP = null;   /* a kept home page would show the old details */
   if(!changed || !changed.size) return;
   const id = location.hash.slice(1);
   if(id === "build" || id.startsWith("build-")){
@@ -8903,7 +8999,7 @@ function plantsChanged(changed){
     const vh = document.querySelector("#builder > h1.vh"); if(vh) vh.textContent = "Flower builder: " + p.name;
     document.title = "Flower builder · " + p.name; updateStatus(); return;
   }
-  if(id === "design" || id === "docs") return;
+  if(id === "design" || id === "docs" || id === "corona") return;
   const p = DATA.find(x => slug(x.name) === id) || DATA.find(x => x._key === id);
   if(!id || !p || changed.has(p._key)) route(true);
 }
@@ -8963,6 +9059,14 @@ function bindHoyaMenu(p, wrap, onPick){
   list.addEventListener("pointermove", e => { const li = e.target.closest("li"); if(li && li !== act) setAct(li); });
 }
 function bindBuilder(p){
+  /* the page shows first: the previews are drawn only once it has faded in, and their pictures then fade in together */
+  B.wait = true; { const bd = document.getElementById("builder"); if(bd) bd.classList.add("b-wait"); }
+  requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => {
+    B.wait = false; drawBuilder();
+    const bd = document.getElementById("builder"), reveal = () => { if(!bd || !bd.isConnected) return;
+      if(drawPending || F3D.pending()) return requestAnimationFrame(reveal); requestAnimationFrame(() => bd.classList.remove("b-wait")); };
+    requestAnimationFrame(reveal);
+  }, (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--dur-enter")) || .24)*1000)));
   B.plant = p; B.saved = specOf(p); B.spec = Object.assign({}, B.saved); B.msg = ""; B.lastFlower = null;
   B.infoSaved = infoOf(p); B.info = JSON.parse(JSON.stringify(B.infoSaved)); B.infoBad = false;
   if(B.next){ B.msg = B.next.msg; B.msgAction = B.next.action; B.next = null; }   /* a message left for the hoya opened next (after a delete) */
@@ -8970,6 +9074,9 @@ function bindBuilder(p){
   B.u3d = F3D.mount(document.getElementById("b-u3d"), "front");
   B.l3d = F3D.mount(document.getElementById("b-l3d"), "three", 0, {three: [.45, -.5, .45]}); B.l3d2 = F3D.mount(document.getElementById("b-l3d2"), "three");
   B.l3dz = F3D.mount(document.getElementById("b-l3dz"), "front"); B.lvKey = null;   /* the surface close-up */
+  /* the name box preview is hidden until its tab opens, so its title can't be fitted when the page is drawn: it's
+     fitted (like the hoya page's) whenever the preview gets its size or changes it */
+  { const hb = document.getElementById("b-hero"); if(hb && window.ResizeObserver) new ResizeObserver(() => { if(document.body.contains(hb) && hb.clientWidth) posterTitles(); }).observe(hb); }
   { const l2d = document.getElementById("b-l2d"); if(window.ResizeObserver) new ResizeObserver(() => { if(document.body.contains(l2d)) leafVisual(B.spec); }).observe(l2d); }
   if(B.l3d2){ B.leafView = leafViewOf(B.spec); B.l3d2.angle(...B.leafView); }   /* the Nodes preview starts at the angle of the picture on the hoya page (leafStill) */
   if(p._draft){ B.section = "info"; setTimeout(() => { const n = document.querySelector('#b-info [name="name"]'); if(n) n.focus({preventScroll: true}); }, 80); }   /* a new hoya starts with its details, at its name */
@@ -9444,17 +9551,27 @@ function mountLeaves(p){
 }
 /* hoyas whose names were corrected: their old addresses still lead to them */
 const RENAMED = {"enduaensis": "endauensis", "macgilivrayii": "macgillivrayi"};
+/* the home page, kept as it was while a hoya's page (or another) is open: going back puts the same page back, pictures
+   already decoded and the gradient still made, so nothing on it loads or fades in again. Dropped when the pictures, the
+   hoyas' details or the language change, or the page is redrawn in place */
+let HOME_KEEP = null;
 function route(instant){
+  if(instant) HOME_KEEP = null;
   { const h = location.hash.slice(1), m = h.match(/^(build-)?(.*)$/); if(m && RENAMED[m[2]]) history.replaceState(null, "", "#" + (m[1] || "") + RENAMED[m[2]]); }
-  { const h = location.hash.slice(1), m = h.match(/^(build-)?(.+)$/), q = m && !["design", "docs", "build"].includes(h) && !DATA.some(x => slug(x.name) === m[2]) && DATA.find(x => x._key === m[2]);
+  { const h = location.hash.slice(1), m = h.match(/^(build-)?(.+)$/), q = m && !["design", "docs", "build", "corona"].includes(h) && !DATA.some(x => slug(x.name) === m[2]) && DATA.find(x => x._key === m[2]);
     if(q) history.replaceState(null, "", "#" + (m[1] || "") + slug(q.name)); }   /* a hoya renamed in the builder: its old address still leads to it */
   if(/^#build/.test(location.hash)){ history.replaceState(null, "", "#" + location.hash.slice(1).replace(/^build-?/, "")); }
   const id = location.hash.slice(1), p = DATA.find(x => slug(x.name) === id);
   requestAnimationFrame(fitType); setTimeout(fitType, 300);   /* refit the big type once the page has drawn */
   const draw = () => {
-    delete view.dataset.gate; gateRun++;   /* a page left before its pictures were ready doesn't hold the next one's */
+    /* leaving the home page: it's kept (see HOME_KEEP) */
+    if(document.body.dataset.page === "home" && id && !instant && view.querySelector(".hero")) HOME_KEEP = {nodes: [...view.childNodes], lang: LANG};
+    delete view.dataset.gate; gateRun++;
+    view.classList.add("no-fade"); clearTimeout(view._nf); view._nf = setTimeout(() => view.classList.remove("no-fade"), 360);   /* until the page's own fade has played */   /* a page left before its pictures were ready doesn't hold the next one's */
     if(p){ B.plant = null; view.innerHTML = renderPlant(p); fitSoil(); fitLightArc(); mountBloom(p); mountLeaves(p); matchBloomLeaf(); gatePictures(view); document.title = "Hoya " + p.name;
       idle().then(() => { const b = view.querySelector(".sr-back"), sc = scent(p); if(b && sc) scentPicture(b, p, sc, "translateY(-22.00%) scale(2.500)"); }); }   /* the open scent card's picture, drawn before it's needed */
+    else if(HOME_KEEP && HOME_KEEP.lang === LANG){ B.plant = null; view.replaceChildren(...HOME_KEEP.nodes); HOME_KEEP = null; document.title = "Hoya Collection";
+      const layer = view.querySelector(".hero-mesh"); if(layer && meshCache && layer.classList.contains("on")){ meshDrift(layer, meshCache.out, meshCache.m, meshCache.P); frostPaint(meshCache.out); } }
     else { B.plant = null; CARDS.clear(); view.innerHTML = renderHome(); bindHome(); document.title = "Hoya Collection"; }
     document.body.dataset.page = (id === "build" || id.startsWith("build-")) ? "build" : p ? "plant" : "home";
     { const hl = document.getElementById("home-link"), home = document.body.dataset.page === "home"; hl.tabIndex = home ? -1 : 0; hl.toggleAttribute("aria-hidden", home); }
@@ -9473,22 +9590,28 @@ function route(instant){
    show regardless */
 /* poster cards: fit the names (see the poster cards styles). Sizes come from the font's own measurements, so they
    are the same for every card, whatever the grid shows */
+/* the display face is waited for, so nothing set in it shows at a size worked out from another font; if it hasn't come in
+   after 3 seconds the titles are set anyway */
+let PT_GIVEUP = false; setTimeout(() => { if(!ptFontIn()){ PT_GIVEUP = true; fitType(); } }, 3000);
+function ptFontIn(){ return PT_GIVEUP || !document.fonts || document.fonts.check('700 40px "Panchang"'); }
 function posterFit(){
   if(document.documentElement.dataset.cards !== "poster") return;
-  const cards = [...document.querySelectorAll("#grid > .tile-link")]; if(!cards.length) return;
+  /* the home cards and the Previous and Next cards at the foot of a hoya's page: their names set the same way */
+  const cards = [...document.querySelectorAll("#grid > .tile-link, .pager > .tile-link")].filter(a => a.querySelector(".pn-bot")); if(!cards.length) return;
+  if(!ptFontIn()) return;   /* measured once the face is in (the font-load hook runs this again), so the names never resize */
   const ctx = (posterFit.c ||= document.createElement("canvas").getContext("2d"));
   const wd = (t, w) => { ctx.font = `${w} 40px Panchang`; return ctx.measureText(t.toUpperCase()).width; };
   const lastOf = p => nameTitle(p).trim().split(/\s+/).pop();
-  const avail = cards[0].querySelector(".pn-bot").clientWidth; if(!avail) return;
-  /* the bottom size: the median of the sizes at which the 9-letter last words fill the line */
-  const nine = DATA.map(lastOf).filter(w => w.replace(/[^A-Za-z]/g, "").length === 9).map(w => 40 * avail / wd(w, 700)).sort((a, b) => a - b);
-  const S = nine.length ? nine[nine.length >> 1] : 40 * avail / wd("AUSTRALIS", 700);
+  /* sizes per pixel of width, so each card's names keep the same proportions whatever its width.
+     The bottom size: the median of the sizes at which the 9-letter last words fill the line */
+  const nine = DATA.map(lastOf).filter(w => w.replace(/[^A-Za-z]/g, "").length === 9).map(w => 40 / wd(w, 700)).sort((a, b) => a - b);
+  const kS = nine.length ? nine[nine.length >> 1] : 40 / wd("AUSTRALIS", 700);
   /* the color forms: one size, the one at which the longest fills the line */
-  const vars = DATA.map(nameVar).filter(Boolean), V = vars.length ? Math.min(...vars.map(v => 40 * avail / wd(v, 500))) : S;
+  const vars = DATA.map(nameVar).filter(Boolean), kV = vars.length ? Math.min(...vars.map(v => 40 / wd(v, 500))) : kS;
   /* a word too wide breaks at its hyphen, or into the fewest lines that fit, as even as they can be */
-  const lines = w => {
+  const lines = (w, S, avail) => {
     if(wd(w, 700) * S / 40 <= avail) return [w];
-    if(w.includes("-")){ const [a, ...b] = w.split("-"); return [...lines(a + "-"), ...lines(b.join("-"))]; }
+    if(w.includes("-")){ const [a, ...b] = w.split("-"); return [...lines(a + "-", S, avail), ...lines(b.join("-"), S, avail)]; }
     for(let k = 2; k <= w.length; k++){
       let best = null;
       const go = (rest, n, acc) => { if(n === 1){ const all = [...acc, rest]; if(all.every(x => wd(x, 700) * S / 40 <= avail)){ const ws = all.map(x => wd(x, 700)), d = Math.max(...ws) - Math.min(...ws); if(!best || d < best.d) best = {all, d}; } return; }
@@ -9501,10 +9624,13 @@ function posterFit(){
   cards.forEach(a => {
     const p = DATA.find(x => "#" + slug(x.name) === a.getAttribute("href")); if(!p) return;
     const top = a.querySelector(".pn-top"), bot = a.querySelector(".pn-bot"), pv = a.querySelector(".pn-var");
+    const avail = bot.clientWidth; if(!avail) return;
+    const S = kS*avail, V = kV*avail;
     const cv = a.querySelector(".card-var"), vt = cv ? cv.textContent.trim() : "";
     const key = [avail, S, V, vt].join("|"); if(a.dataset.pnKey === key) return; a.dataset.pnKey = key;
     if(top.textContent.trim()){ top.style.fontSize = ""; top.style.fontSize = (40 * avail / wd(top.textContent.trim(), 500) * .995).toFixed(2) + "px"; }
-    bot.style.fontSize = S.toFixed(2) + "px"; bot.innerHTML = lines(lastOf(p)).map(spread).join("");
+    bot.style.fontSize = S.toFixed(2) + "px"; bot.innerHTML = lines(lastOf(p), S, avail).map(spread).join("");
+    a.style.setProperty("--nl-gap", (S*.16).toFixed(2) + "px");   /* the gap between the name's lines (used on the Previous and Next cards) */
     pv.style.fontSize = (vt ? Math.min(V, 40 * avail / wd(vt, 500)) : V).toFixed(2) + "px"; pv.innerHTML = vt ? spread(vt) : "";
   });
 }
@@ -9523,7 +9649,7 @@ function posterTitles(){
   const wd = (s, w) => { ctx.font = `${w} 40px Panchang`; return [...s.toUpperCase()].reduce((a, c) => a + ctx.measureText(c).width, 0); };
   const spread = s => `<span class="pn-line">${[...s.toUpperCase()].map(c => `<span>${c === " " ? "&nbsp;" : esc(c)}</span>`).join("")}</span>`;
   const vr = Math.min(...DATA.map(nameVar).filter(Boolean).map(v => 40 / wd(v, 500)), Infinity);   /* the color forms' size per pixel of width */
-  document.querySelectorAll(PT_FILL + ", " + PT_KEEP + ", " + PT_VAR).forEach(el => {
+  document.querySelectorAll(PT_FILL + ", " + PT_KEEP + ", " + PT_VAR).forEach(function fit(el){
     let box = el.querySelector(":scope > .pt-box");
     if(!on){ if(box){ box.replaceWith(document.createTextNode(box.dataset.src)); el.classList.remove("pt-on"); el.style.fontSize = ""; } return; }
     if(!box){   /* the title's own words (beside any icon) go in a box that takes the rest of the line */
@@ -9533,12 +9659,24 @@ function posterTitles(){
       tn[0].replaceWith(box); tn.slice(1).forEach(n => n.remove()); el.classList.add("pt-on");
     }
     const src = box.dataset.src, avail = box.clientWidth; if(!avail) return;
-    if(!document.fonts.check('700 40px "Panchang"')) return;   /* measured once the face is in; the font-load hook runs this again */
+    if(!ptFontIn()) return;   /* measured once the face is in; the font-load hook runs this again */
     const key = src + "|" + avail; if(box.dataset.key === key) return; box.dataset.key = key;
     const w = parseFloat(getComputedStyle(el).fontWeight) >= 600 ? 700 : 500, words = src.split(" ");
     if(el.matches(PT_VAR)){
       el.style.fontSize = Math.min(vr * avail, 40*avail/wd(src, 500)*.99).toFixed(2) + "px";
-      box.innerHTML = `<span class="vh">${esc(src)}</span><span class="pt-lines" aria-hidden="true">${spread(src)}</span>`; return;
+      box.innerHTML = `<span class="vh">${esc(src)}</span><span class="pt-lines" aria-hidden="true">${spread(src)}</span>`; el.classList.add("pt-fit"); return;
+    }
+    /* a hoya's name box with more than one word is set like its card (posterFit): every word but the last on one line
+       in medium weight, filling the width; the last word large and bold below, filling the width too, but never larger
+       than a 9-letter name would be (a short last word is spread across the width instead) */
+    if(el.matches(".name-tile h1") && words.length > 1){
+      const last = words[words.length - 1], top = words.slice(0, -1).join(" ");
+      const nine = DATA.map(p => nameTitle(p).trim().split(/\s+/).pop()).filter(x => x.replace(/[^A-Za-z]/g, "").length === 9).map(x => 40/wd(x, 700)).sort((a, b) => a - b);
+      const cap = (nine.length ? nine[nine.length >> 1] : 40/wd("AUSTRALIS", 700))*avail;
+      el.style.fontSize = Math.min(40*avail/wd(last, 700)*.99, cap).toFixed(2) + "px";
+      const ts = 40*avail/wd(top, 500)*.99;
+      box.innerHTML = `<span class="vh">${esc(src)}</span><span class="pt-lines" aria-hidden="true">${spread(top).replace('class="pn-line"', `class="pn-line pt-top" style="font-size:${ts.toFixed(2)}px"`)}${spread(last)}</span>`;
+      el.classList.add("pt-fit"); return;
     }
     const longest = Math.max(...words.map(x => wd(x, w)));
     let size = el.matches(PT_FILL) ? 40*avail/longest*.99 : Math.min(parseFloat(getComputedStyle(el).fontSize), 40*avail/longest*.99);
@@ -9547,7 +9685,7 @@ function posterTitles(){
     /* words go on a line together while they fit; each line is then spread across the width */
     const sp = wd(" ", w), lines = [];
     words.forEach(x => { const last = lines[lines.length - 1]; if(last && (wd(last, w) + sp + wd(x, w))*size/40 <= avail) lines[lines.length - 1] = last + " " + x; else lines.push(x); });
-    box.innerHTML = `<span class="vh">${esc(src)}</span><span class="pt-lines" aria-hidden="true">${lines.map(spread).join("")}</span>`;
+    box.innerHTML = `<span class="vh">${esc(src)}</span><span class="pt-lines" aria-hidden="true">${lines.map(spread).join("")}</span>`; el.classList.add("pt-fit");
     if(el.matches(".hero h1")){   /* the frosted fill lines up with the box behind it */
       const L = box.querySelector(".pt-lines"), h = el.closest(".hero").getBoundingClientRect(), r = L.getBoundingClientRect();
       L.style.setProperty("--bgw", h.width + "px"); L.style.setProperty("--bgh", h.height + "px");
@@ -9558,8 +9696,14 @@ function posterTitles(){
       const gl = Math.min(...lines.map(l => -m(l[0]).actualBoundingBoxLeft)), gr = Math.min(...lines.map(l => { const x = m(l[l.length - 1]); return x.width - x.actualBoundingBoxRight; }));
       const f = m("H"), gb = (.8*40 - f.fontBoundingBoxAscent + f.fontBoundingBoxDescent)/2;   /* to the baseline: round letters dip just past it, as they should */
       el.style.setProperty("--pt-l", (20 - gl*k).toFixed(2) + "px"); el.style.setProperty("--pt-r", (20 - gr*k).toFixed(2) + "px"); el.style.setProperty("--pt-b", (20 - gb*k).toFixed(2) + "px");
+      /* that padding changes the width the title has, so it's fitted again at once, until it settles, rather than a frame later */
+      if(box.clientWidth !== avail && (el._ptN = (el._ptN || 0) + 1) < 5) return fit(el);
+      el._ptN = 0;
     }
   });
+  /* the gap between the lines of a hoya's name in its name box, from the size of its (last) word */
+  document.querySelectorAll(".name-tile h1.pt-fit").forEach(h => { const head = h.closest(".name-head"), f = parseFloat(h.style.fontSize);
+    if(head && f) head.style.setProperty("--nl-gap", (f*.16).toFixed(2) + "px"); });
 }
 /* poster cards: the umbel and the single flower trade places, the umbel going into the Bloom card (at its own size, in
    front of the title) and the flower into the tile beside it. The pictures themselves are moved, so nothing loads again */
@@ -9623,11 +9767,24 @@ function heroGlow(){
    it changes (frostPaint), so the frost drifts with the colors; the letters' shape is a mask drawn from the title.
    (The browser's own background blur can't be held to the letters' shapes, so the blur is made here.) Poster cards only */
 let frostSrc = null;
+/* the frost is blurred anyway, so it is drawn at a quarter of the size (the browser scales it up), only while the
+   title's frost is showing, and at most about 12 times a second: the moving gradient stays smooth and the page isn't
+   kept busy copying a full-size picture every frame */
+let frostLast = 0, frostBg = null;
+const FROST_K = .25, FROST_E = 16;
 function frostPaint(src){
-  if(src) frostSrc = src; const hero = document.querySelector(".hero"), f = hero && hero.querySelector(":scope > .hero-frost"); if(!f || !frostSrc) return;
+  if(src) frostSrc = src; const hero = document.querySelector(".hero"), f = hero && hero.querySelector(":scope > .hero-frost"); if(!f || !frostSrc || !f.classList.contains("on")) return;
+  const fg = frostSrc.frost;
+  if(fg){   /* the GPU's own small copy: cheap, so it follows every frame of the drift */
+    const c = f.querySelector("canvas"); if(c !== fg){ fg.removeAttribute("style"); c ? c.replaceWith(fg) : f.prepend(fg); }
+    if(!src || !frostBg){ const t = document.createElement("canvas").getContext("2d"); t.fillStyle = getComputedStyle(hero).backgroundColor; t.fillRect(0, 0, 1, 1);
+      const d = t.getImageData(0, 0, 1, 1).data; frostBg = [d[0]/255, d[1]/255, d[2]/255, d[3]/255]; }
+    const W = (fg.width/FROST_K - 2*FROST_E), H = (fg.height/FROST_K - 2*FROST_E), k = FROST_K, E = FROST_E;
+    fg.paint(frostBg, [[0, 0, fg.width, fg.height], [Math.round(E*k), Math.round(E*k), Math.round(W*k), Math.round(H*k)]]); return; }
+  const now = performance.now(); if(src && now - frostLast < 80) return; frostLast = now;   /* a frame of the moving gradient: at most every 80ms; any other call paints at once */
   const c = f.querySelector("canvas"), W = hero.clientWidth, H = hero.clientHeight; if(!W || !H) return;
-  const E = 16; if(c.width !== W + 2*E || c.height !== H + 2*E){ c.width = W + 2*E; c.height = H + 2*E; }
-  const g = c.getContext("2d"); g.fillStyle = getComputedStyle(hero).backgroundColor; g.fillRect(0, 0, W + 2*E, H + 2*E);   /* the card under the gradient, as it is seen */
+  const k = FROST_K, E = FROST_E, cw = Math.round((W + 2*E)*k), ch = Math.round((H + 2*E)*k); if(c.width !== cw || c.height !== ch){ c.width = cw; c.height = ch; }
+  const g = c.getContext("2d"); g.setTransform(k, 0, 0, k, 0, 0); g.fillStyle = getComputedStyle(hero).backgroundColor; g.fillRect(0, 0, W + 2*E, H + 2*E);   /* the card under the gradient, as it is seen */
   g.drawImage(frostSrc, 0, 0, W + 2*E, H + 2*E); g.drawImage(frostSrc, E, E, W, H);   /* stretched a little behind, so the edge is filled */
 }
 function heroFrost(){

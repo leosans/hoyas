@@ -121,6 +121,11 @@ if HAS_DOCS:
     sub('id === "docs" ? "docs" : ', '')
 else:
     cut("/* ---------- design system (#design)", "function route(instant){")
+# the corona study (#corona) is a design study for the artifact only: its route goes, so #corona opens the home page
+if 'id === "corona"' in h and "renderCorona" in h:
+    sub('    if(id === "corona"){ B.plant = null; view.innerHTML = renderCorona(); bindCorona(); document.title = "Corona Study · Hoya Collection"; }\n    else if(',
+        '    if(')
+    sub('id === "corona" ? "corona" : ', '')
 for gone in ("renderDesign", "bindDesign", "dsValues", 'href="#design"', "design-link", "renderDocs", "bindDocs", "docs-link", 'href="#docs"'):
     assert gone not in h, f"design system or documentation still referenced: {gone}"
 
@@ -138,10 +143,10 @@ if not KEEP_BUILDER:
 # 4b. the header's Tools menu: only the pages still published stay in it, and it goes when none is left
 if 'id="tools"' in h:
     left = [n for n, on in (("flower builder", KEEP_BUILDER), ("documentation", 'id="docs-link"' in h)) if on]
-    if not left and 'data-cards="poster"' in h:
+    if not left and 'data-cards="classic"' in h:
         # only the card layouts are left: no line above them
         sub('`<div class="pop-sep" role="separator"></div>\n      <button', '`<button')
-    if 'data-cards="poster"' in h: left.append("card layout")   # Classic Cards / Poster Cards stay in the menu
+    if 'data-cards="classic"' in h: left.append("card layout")   # Classic Cards / Poster Cards stay in the menu
     if left:
         label = " and ".join(left); label = label[0].upper() + label[1:]
         h, n = re.subn(r'aria-label="[^"]*" title="[^"]*"(?=><svg class="sf" data-icon="tools")', lambda _: f'aria-label="{label}" title="{label}"', h)
