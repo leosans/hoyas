@@ -57,6 +57,12 @@ V = fp.hexdigest()[:8]
 if not KEEP_BUILDER:
     cut("const F3D = (() => {", "\n})();\n", "\n", keep_end=False)   # to the first IIFE close at column 0
     cut("/* Even spacing over the dome", "/* umbels are shown as 3D stills.")
+    # a design saved before the new corona and stem models is converted on its way into the 3D renderer; the site
+    # only reads its colors, so without the renderer the conversion is skipped
+    if "Object.assign(out, F3D.cvFromOld(out))" in h:
+        sub("Object.assign(out, F3D.cvFromOld(out))", '(typeof F3D !== "undefined" && Object.assign(out, F3D.cvFromOld(out)))')
+    if "  else { const O = F3D.leafOutline(out)," in h:
+        sub("  else { const O = F3D.leafOutline(out),", '  else if(typeof F3D !== "undefined"){ const O = F3D.leafOutline(out),')
     # the builder's own code stays: the rest of the page now shares much of it (the toast, the hoya menu, steppers, the
     # segmented-control thumb...). It just can't be reached: its route and links go (step 4)
     drop_line("const PHOTOS = ")
@@ -115,7 +121,9 @@ sub('    if(id === "design"){ B.plant = null; view.innerHTML = renderDesign(); b
 sub('id === "design" ? "design" : ', '')
 if HAS_DOCS:
     drop_line('id="docs-link"')
-    cut("/* ---------- design system (#design)", "/* hoyas whose names were corrected" if "/* hoyas whose names were corrected" in h else "function route(instant){")
+    # to the Overview page (#notes), which stays; the studies between (corona, stem) go with the docs
+    END = next(e for e in ("/* the collection's notes (#notes)", "/* hoyas whose names were corrected", "function route(instant){") if e in h)
+    cut("/* ---------- design system (#design)", END)
     sub('    if(id === "docs"){ B.plant = null; view.innerHTML = renderDocs(); bindDocs(); document.title = "Documentation · Hoya Collection"; }\n    else if(',
         '    if(')
     sub('id === "docs" ? "docs" : ', '')
@@ -126,6 +134,11 @@ if 'id === "corona"' in h and "renderCorona" in h:
     sub('    if(id === "corona"){ B.plant = null; view.innerHTML = renderCorona(); bindCorona(); document.title = "Corona Study · Hoya Collection"; }\n    else if(',
         '    if(')
     sub('id === "corona" ? "corona" : ', '')
+# the stem study (#stem) likewise stays in the artifact
+if 'id === "stem"' in h and "renderStem" in h:
+    sub('    if(id === "stem"){ B.plant = null; view.innerHTML = renderStem(); bindStem(); document.title = "Stem Study · Hoya Collection"; }\n    else if(',
+        '    if(')
+    sub('id === "stem" ? "stem" : ', '')
 for gone in ("renderDesign", "bindDesign", "dsValues", 'href="#design"', "design-link", "renderDocs", "bindDocs", "docs-link", 'href="#docs"'):
     assert gone not in h, f"design system or documentation still referenced: {gone}"
 

@@ -1,7 +1,7 @@
 {
  "alagensis": {
   "base": "Alagensis",
-  "bloom": "Slow to bud, and the buds can hide near the soil line. Once they appear they open in about 4 days.",
+  "bloom": "Slow to bud, and the buds can hide near the soil line. Once they appear they open in about 4 days, into flowers about 15 mm across.",
   "bloomMonths": [
    2,
    3,
@@ -38,7 +38,7 @@
  },
  "bella": {
   "base": "Bella",
-  "bloom": "White porcelain stars with a rose-pink corona, about 9 per umbel. Flowers last about 8 days, make no nectar, and the plant drops its peduncles after flowering.",
+  "bloom": "White porcelain stars, about 12 mm across, with a rose-pink corona, 9 or so per umbel. Flowers last about 8 days, make no nectar, and the plant drops its peduncles after flowering.",
   "bloomMonths": [
    1,
    2,
@@ -77,7 +77,7 @@
  },
  "campanulata": {
   "base": "Campanulata",
-  "bloom": "Shiny, cup-shaped ivory flowers, 2-3 cm across, with a plum-centered corona and 10-20 per umbel. They last about a week.",
+  "bloom": "Shiny, cup-shaped ivory flowers, about 25 mm across, with a plum-centered corona and 10-20 per umbel. They last about a week.",
   "bloomMonths": [
    1,
    11,
@@ -114,7 +114,7 @@
  },
  "carnosa": {
   "base": "Carnosa",
-  "bloom": "Clusters of 20-30 pinkish-white flowers with a red-ringed corona, rich in nectar and lasting about a week. It blooms heavily when trellised or in a basket.",
+  "bloom": "Clusters of 20-30 pinkish-white flowers, about 16 mm across, with a red-ringed corona, rich in nectar and lasting about a week. It blooms heavily when trellised or in a basket.",
   "bloomMonths": [
    1,
    2,
@@ -155,7 +155,7 @@
  },
  "caudata": {
   "base": "",
-  "bloom": "Hanging, flat umbels of 8-10 hairy flowers about 2 cm across, white to beige or pale yellow with a red corona and long white hairs. They close up for most of the day and last about 3-5 days, and it reblooms from the same peduncle.",
+  "bloom": "Hanging, flat umbels of 8-10 hairy flowers, about 20 mm across, white to beige or pale yellow with a red corona and long white hairs. They close up for most of the day and last about 3-5 days, and it reblooms from the same peduncle.",
   "bloomMonths": [
    9,
    10,
@@ -189,11 +189,12 @@
    29
   ],
   "updatedAt": "2026-11-30T19:30:00.000Z",
-  "water": "Keep it lightly moist most of the time, but don't overwater."
+  "water": "Keep it lightly moist most of the time, but don't overwater.",
+  "flowerMm": 20
  },
  "cv-ruthie": {
   "base": "Cv Ruthie",
-  "bloom": "Very large waxy flowers, about 5 cm across, in yellow and pinkish-orange tones, up to 8 per umbel, lasting up to 10 days. Easy to bloom for its group.",
+  "bloom": "Very large waxy flowers, about 50 mm across, in yellow and pinkish-orange tones, up to 8 per umbel, lasting up to 10 days. Easy to bloom for its group.",
   "bloomMonths": [],
   "bloomMonthsNH": [],
   "bloomNote": "",
@@ -237,7 +238,7 @@
  },
  "decipulae": {
   "base": "Decipulae",
-  "bloom": "White flowers that start as a closed, cage-like ball (the name means 'to trap'), up to 10 per umbel, on peduncles at every leaf node. Open flowers last about 8 days; the caged form lasts up to 20.",
+  "bloom": "White flowers, about 15 mm across, that start as a closed, cage-like ball (the name means 'to trap'), up to 10 per umbel, on peduncles at every leaf node. Open flowers last about 8 days; the caged form lasts up to 20.",
   "bloomMonths": [
    1,
    2,
@@ -292,7 +293,7 @@
  },
  "dolichosparte": {
   "base": "",
-  "bloom": "Convex umbels of 15-40 flowers about 1.3-1.8 cm across, white to pale lemon or greenish yellow (sometimes pinkish), often dotted with violet, with a white corona and a bright red center.",
+  "bloom": "Convex umbels of 15-40 flowers, about 16 mm across, white to pale lemon or greenish yellow (sometimes pinkish), often dotted with violet, with a white corona and a bright red center.",
   "bloomMonths": [
    12,
    1,
@@ -326,11 +327,12 @@
    30
   ],
   "updatedAt": "2026-11-30T19:10:01.000Z",
-  "water": "Let it dry a little between waterings. It rots easily in a regular hoya mix; the Vermont grower only flowered it in semi-hydro."
+  "water": "Let it dry a little between waterings. It rots easily in a regular hoya mix; the Vermont grower only flowered it in semi-hydro.",
+  "flowerMm": 16
  },
  "elliptica": {
   "base": "Elliptica",
-  "bloom": "White flowers with a large, glossy red-centered corona, 5-30 in ball-shaped umbels that often point up. They last 5-7 days, with plenty of clear nectar.",
+  "bloom": "White flowers, about 12 mm across, with a large, glossy red-centered corona, 5-30 in ball-shaped umbels that often point up. They last 5-7 days, with plenty of clear nectar.",
   "bloomMonths": [
    1,
    2,
@@ -364,7 +366,7 @@
  },
  "erythrina": {
   "base": "Erythrina",
-  "bloom": "Small fuzzy butter-yellow flowers, up to 3 peduncles at once, dripping lots of nectar. Almost always in flower once mature; each flower lasts about 4 days.",
+  "bloom": "Small fuzzy butter-yellow flowers, about 8 mm across, on up to 3 peduncles at once, dripping lots of nectar. Almost always in flower once mature; each flower lasts about 4 days.",
   "bloomMonths": [
    1,
    2,
@@ -401,7 +403,7 @@
  },
  "fitchii": {
   "base": "Fitchii",
-  "bloom": "Flowers last only 1-2 days, and their color varies with conditions from yellow and orange to pearly pink. They attract butterflies.",
+  "bloom": "Flowers about 12 mm across, lasting only 1-2 days, and their color varies with conditions from yellow and orange to pearly pink. They attract butterflies.",
   "bloomMonths": [
    1,
    2,
@@ -442,7 +444,7 @@
  },
  "ischnopus": {
   "base": "Ischnopus",
-  "bloom": "Fuzzy yellow flowers, up to 30 per umbel.",
+  "bloom": "Fuzzy yellow flowers, about 10 mm across, up to 30 per umbel.",
   "bloomMonths": [
    1,
    2,
@@ -483,7 +485,7 @@
  },
  "kanyakumariana": {
   "base": "Kanyakumariana",
-  "bloom": "White flowers, profuse under grow lights. They last 5-6 days and the nectar doesn't drip.",
+  "bloom": "White flowers, about 10 mm across, profuse under grow lights. They last 5-6 days and the nectar doesn't drip.",
   "bloomMonths": [
    9,
    10,
@@ -520,7 +522,7 @@
  },
  "memoria": {
   "base": "Memoria",
-  "bloom": "Very free-flowering, 15-25 per umbel, each flower lasting up to a week.",
+  "bloom": "Very free-flowering, 15-25 per umbel, each flower about 8 mm across and lasting up to a week.",
   "bloomMonths": [
    11,
    12
@@ -555,7 +557,7 @@
  },
  "mindorensis-pink": {
   "base": "Mindorensis Pink",
-  "bloom": "Small hairy flowers, challenging to bloom. The standard form is red; pink and yellow forms exist.",
+  "bloom": "Small hairy flowers, about 10 mm across, challenging to bloom. The standard form is red; pink and yellow forms exist.",
   "bloomMonths": [
    1,
    2,
@@ -594,7 +596,7 @@
  },
  "mindorensis-purple": {
   "base": "Mindorensis Purple",
-  "bloom": "Small hairy flowers, challenging to bloom. The standard form is red; pink and yellow forms exist.",
+  "bloom": "Small hairy flowers, about 8 mm across, challenging to bloom. The standard form is red; pink and yellow forms exist.",
   "bloomMonths": [
    1,
    2,
@@ -633,7 +635,7 @@
  },
  "mindorensis-yellow": {
   "base": "Mindorensis Yellow",
-  "bloom": "Small hairy flowers, challenging to bloom. The standard form is red; pink and yellow forms exist.",
+  "bloom": "Small hairy flowers, about 8 mm across, challenging to bloom. The standard form is red; pink and yellow forms exist.",
   "bloomMonths": [
    1,
    2,
@@ -672,7 +674,7 @@
  },
  "multiflora-javanica-thai": {
   "base": "Multiflora Javanica Thai",
-  "bloom": "Profuse, up to 40 per umbel, dripping lots of nectar. Each flower lasts up to 12 days, and it usually drops the peduncle after.",
+  "bloom": "Profuse, up to 40 flowers per umbel, about 20 mm across, dripping lots of nectar. Each flower lasts up to 12 days, and it usually drops the peduncle after.",
   "bloomMonths": [
    1,
    2,
@@ -711,7 +713,7 @@
   "leaves": "Thin, dark green leaves about 8-14 cm long with visible veins and some flecks.",
   "light": "Filtered light.",
   "lightLevel": "Bright indirect",
-  "name": "Multiflora Javanica Thai",
+  "name": "Multiflora Thai",
   "origin": "Borneo, Cambodia, Jawa, Laos, Malaysia, Myanmar, New Guinea, Philippines, Sulawesi, Sumatra, Thailand and Vietnam",
   "scent": "Light lemon scent, strongest late at night and early in the morning.",
   "soil": "",
@@ -722,12 +724,13 @@
    16,
    35
   ],
-  "updatedAt": "2026-11-30T14:35:28.794Z",
-  "water": "Needs plenty, but don't keep it wet, especially when cold."
+  "updatedAt": "2026-12-07T20:55:00.000Z",
+  "water": "Needs plenty, but don't keep it wet, especially when cold.",
+  "variant": "Thai"
  },
  "odorata": {
   "base": "Odorata",
-  "bloom": "White flowers that come easily, triggered by the shorter days of fall, each lasting about 5 days.",
+  "bloom": "White flowers, about 21 mm across, that come easily, triggered by the shorter days of fall, each lasting about 5 days.",
   "bloomMonths": [
    10,
    11,
@@ -764,7 +767,7 @@
  },
  "patricia": {
   "base": "Patricia",
-  "bloom": "Forms peduncles readily with no bud drop. Flowers last a few days longer than H. darwinii's.",
+  "bloom": "Forms peduncles readily with no bud drop. The flowers, about 15 mm across, last a few days longer than H. darwinii's.",
   "bloomMonths": [
    1,
    10,
@@ -826,7 +829,7 @@
  },
  "phuwuaensis": {
   "base": "",
-  "bloom": "Hanging clusters of up to 25 flowers about 1.1 cm across, creamy to yellowish white with long hairs along the lobe edges and a purple-red corona. They open at night and close the next morning, each lasting at least two days, and it reblooms on the same peduncle.",
+  "bloom": "Hanging clusters of up to 25 flowers, about 11 mm across, creamy to yellowish white with long hairs along the lobe edges and a purple-red corona. They open at night and close the next morning, each lasting at least two days, and it reblooms on the same peduncle.",
   "bloomMonths": [
    12,
    1,
@@ -860,11 +863,12 @@
    28
   ],
   "updatedAt": "2026-11-30T19:10:02.000Z",
-  "water": "Sensitive to overwatering: soak it, then let the mix dry. Water less in fall and winter."
+  "water": "Sensitive to overwatering: soak it, then let the mix dry. Water less in fall and winter.",
+  "flowerMm": 11
  },
  "platycaulis": {
   "base": "Platycaulis",
-  "bloom": "",
+  "bloom": "Flowers about 15 mm across.",
   "bloomMonths": [
    9,
    10,
@@ -900,7 +904,7 @@
  },
  "retusa": {
   "base": "Retusa",
-  "bloom": "Flowers last 10-14 days. It needs a day/night temperature drop and rebloomed when nights reached 10-15ºC.",
+  "bloom": "Flowers about 15 mm across, lasting 10-14 days. It needs a day/night temperature drop and rebloomed when nights reached 10-15ºC.",
   "bloomMonths": [
    8,
    9,
@@ -937,7 +941,7 @@
  },
  "sarawak": {
   "base": "Sarawak",
-  "bloom": "Cream to pink flowers and a heavy nectar producer.",
+  "bloom": "Cream to pink flowers, about 18 mm across, and a heavy nectar producer.",
   "bloomMonths": [
    1,
    10,
@@ -976,7 +980,7 @@
  },
  "soligamiana": {
   "base": "Soligamiana",
-  "bloom": "Can flower even as a rooting cutting, in a color unlike the usual buff tones.",
+  "bloom": "Can flower even as a rooting cutting, with flowers about 12 mm across in a color unlike the usual buff tones.",
   "bloomMonths": [
    1,
    2,
@@ -1028,7 +1032,7 @@
  },
  "verticillata": {
   "base": "Verticillata",
-  "bloom": "Yellowish to white flowers with a red or pink center, lasting about 5 days. It can bloom early, sometimes even as a cutting.",
+  "bloom": "Yellowish to white flowers, about 10 mm across, with a red or pink center, lasting about 5 days. It can bloom early, sometimes even as a cutting.",
   "bloomMonths": [
    10,
    11,

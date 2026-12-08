@@ -86,3 +86,9 @@ Added after Version 15:
       `The hero's grain is finer and a little lighter, and the title's frost blur is 10px.`,
       `The Corona Study stays in the artifact: on the public site #corona opens the home page.`,
       `On the public site every hoya's umbel pictures (front, three-quarter and thumbnail) were drawn again for the new peduncle colors; the single flower and leaf pictures, the name shadows and the hybrid pictures were reused.`]],
+
+    (Versions 40 to 82 were written in the artifact by the other session.)
+    ["Version 83", "Dec 8", "Public site: new coronas, stems and the Overview", [
+      `The public site catches up with Versions 40 to 82: the Overview page (#notes) is on it, and the Corona Study (#corona) and Stem Study (#stem) stay in the artifact, so on the site those addresses open the home page. Multiflora Javanica Thai's old address leads to Multiflora Thai.`,
+      `The site doesn't carry the 3D renderer, so designs saved before the new corona and stem models aren't converted there; it only reads their colors, and their pictures come drawn already.`,
+      `On the public site every hoya's pictures were drawn again with the new coronas, stems and nodes (umbel front, three-quarter and thumbnail, the single flower and 86 leaves), and 81 name shadows with them; the hybrid pictures were reused.`]],
