@@ -44,4 +44,4 @@ the change, so Leo's other session can apply them to `template.html` (`patch -p1
   bake writes the old name; copy its files to multiflora-thai-* after a bake.
 - The favicon on the public site is real files at the repo root (favicon.ico, favicon.svg, favicon-32.png,
   favicon-192.png, apple-touch-icon.png, safari-pinned-tab.svg); the artifact carries the same icons as data URLs.
-  build.py doesn't touch them, so after a build put the site's icon links back (see favicon-3.patch for the set).
+  build.py swaps the artifact's data-URL icon links for links to these files.
