@@ -92,3 +92,9 @@ Added after Version 15:
       `The public site catches up with Versions 40 to 82: the Overview page (#notes) is on it, and the Corona Study (#corona) and Stem Study (#stem) stay in the artifact, so on the site those addresses open the home page. Multiflora Javanica Thai's old address leads to Multiflora Thai.`,
       `The site doesn't carry the 3D renderer, so designs saved before the new corona and stem models aren't converted there; it only reads their colors, and their pictures come drawn already.`,
       `On the public site every hoya's pictures were drawn again with the new coronas, stems and nodes (umbel front, three-quarter and thumbnail, the single flower and 86 leaves), and 81 name shadows with them; the hybrid pictures were reused.`]],
+
+    (Versions 84 to 103 were written in the artifact by the other session.)
+    ["Version 104", "Dec 8", "Favicon", [
+      `A new favicon: a hoya flower in 50% gray with a small flower cut out of its middle, so the tab color shows through it on light and dark tabs. It comes as transparent PNGs at 32, 64 and 192px, in place of the round black icon.`,
+      "All 87 hoyas' pictures were reused."
+    ]],
