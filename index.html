@@ -502,7 +502,7 @@ textarea.txt{resize:vertical; min-height:88px}
 .nu-sh{position:absolute; inset:0; width:100%; height:100%; translate:1.5% 20%; scale:.8}   /* shape, blur, strength and grain all in the SVG filter (see body); the offset is in translate, since the fade-in animates opacity and transform */
 .nu-sh{opacity:0; transition:opacity .25s var(--ease)}
 .name-umbel:has(img.art.on) .nu-sh{opacity:1}
-.nu-sh b{position:absolute; inset:-25%; opacity:.1; background:url(renders/grain.png?v=64340429) 0 0/128px 128px; -webkit-mask:var(--m) center/100% 100% no-repeat; mask:var(--m) center/100% 100% no-repeat}
+.nu-sh b{position:absolute; inset:-25%; opacity:.1; background:url(renders/grain.png?v=5bbc50bd) 0 0/128px 128px; -webkit-mask:var(--m) center/100% 100% no-repeat; mask:var(--m) center/100% 100% no-repeat}
 .nu-mul{mix-blend-mode:multiply}
 .nu-ovl{mix-blend-mode:overlay}
 .hero h1, .name-tile h1{opacity:0; transition:opacity var(--dur-fade) var(--ease-out)}   /* shown once its font has loaded and it fits (fitType) */
@@ -1435,7 +1435,7 @@ input.pk-range:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
     var saved = JSON.parse(localStorage.getItem("hoya-pic-srcs") || "{}")[id];
     var local = JSON.parse(localStorage.getItem("hoya-pics-local") || "[]");
     ["three", "front", "flower", "leaf"].forEach(function(k, i){
-      var src = (saved && saved[k]) || ("renders/" + id + "-" + k + ".webp?v=64340429");
+      var src = (saved && saved[k]) || ("renders/" + id + "-" + k + ".webp?v=5bbc50bd");
       if(local.indexOf(src) >= 0) return;
       var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = src;
       l.setAttribute("fetchpriority", i === 0 ? "high" : "auto"); document.head.appendChild(l);
@@ -5511,7 +5511,7 @@ function coronaShadeOf(sp){
 function umbel(p, view){
   const label = "Umbel of flowers in the colors of " + p.name;
   if(view === "thumb") return picImg(p, "thumb", "art art3d", label);
-  if(view === "three"){ const sh = k => `<i class="nu-sh ${k}" aria-hidden="true"><b style="--m:url(renders/${(typeof baseName === "function" && !p._base ? p._key : slug(typeof baseName === "function" ? baseName(p) : p.name))}-shade.png?v=64340429)"></b></i>`;
+  if(view === "three"){ const sh = k => `<i class="nu-sh ${k}" aria-hidden="true"><b style="--m:url(renders/${(typeof baseName === "function" && !p._base ? p._key : slug(typeof baseName === "function" ? baseName(p) : p.name))}-shade.png?v=5bbc50bd)"></b></i>`;
     return sh("nu-mul") + sh("nu-ovl") + picImg(p, "three", "art art3d", label); }
   return picImg(p, "front", "art art3d", label);
 }
@@ -5520,7 +5520,7 @@ function umbel(p, view){
    A plant with a saved design shows the pictures saved with it (uploaded to the site's assets when the design was
    saved); every other plant shows the pictures that ship with the site, drawn from its photo-based design.
    RENDER_V goes up whenever the 3D drawing itself changes, so older pictures are drawn again */
-const RENDER_V = 46, RENDERS_V = "64340429", PIC_KINDS = ["front", "three", "flower", "leaf", "thumb"];
+const RENDER_V = 46, RENDERS_V = "5bbc50bd", PIC_KINDS = ["front", "three", "flower", "leaf", "thumb"];
 function picSrc(p, kind){
   return "renders/" + (typeof baseName === "function" && !p._base ? p._key : slug(typeof baseName === "function" ? baseName(p) : p.name)) + "-" + kind + ".webp?v=" + RENDERS_V;
 }
@@ -5882,7 +5882,7 @@ function hybridPicKey(p){
 }
 function hybridPicOf(p, mode){
   const h = p && HYBRID_PICS[p._key];
-  return p && p.hybrid ? "renders/hybrid-" + p._key + "-" + mode + ".webp?v=64340429" : null;
+  return p && p.hybrid ? "renders/hybrid-" + p._key + "-" + mode + ".webp?v=5bbc50bd" : null;
 }
 function hybridVisual(p, mode){
   const src = hybridPicOf(p, mode), cls = mode === "full" ? "hyb-full" : "hyb-pin";

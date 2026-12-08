@@ -39,3 +39,6 @@ the change, so Leo's other session can apply them to `template.html` (`patch -p1
   and status. The choice is kept in localStorage `hoya-cards`. `build.py` keeps the Tools menu for it.
 - `favicon.patch` (Dec 2): the favicon in the page's head as an SVG and a transparent PNG (the hybrid pictures' flower in
   white on a round 60% black), as data URLs, with no apple-touch-icon, plus the Version 18 entry in the documentation.
+- Multiflora Javanica Thai is now Multiflora Thai, and the page asks for its pictures by both names (the plant
+  page by the new one, the hero preload and name shadow by the old), so renders/ keeps a copy under each. The
+  bake writes the old name; copy its files to multiflora-thai-* after a bake.
