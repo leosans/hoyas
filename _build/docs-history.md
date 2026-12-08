@@ -98,3 +98,9 @@ Added after Version 15:
       `A new favicon: a hoya flower in 50% gray with a small flower cut out of its middle, so the tab color shows through it on light and dark tabs. It comes as transparent PNGs at 32, 64 and 192px, in place of the round black icon.`,
       "All 87 hoyas' pictures were reused."
     ]],
+
+    (Version 105 was written in the artifact by the other session.)
+    ["Version 106", "Dec 8", "Favicon on a solid square", [
+      `The favicon is the hoya flower in near-white on a solid gray (#808080) square, no longer transparent: Safari put transparent icons on its own gray badge. It comes as an SVG, PNGs at 32 and 192px, a 180px Apple touch icon for Safari's favorites and the home screen, and a one-color mask icon for Safari's pinned tabs.`,
+      "All 87 hoyas' pictures were reused."
+    ]],
