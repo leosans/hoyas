@@ -104,3 +104,8 @@ Added after Version 15:
       `The favicon is the hoya flower in near-white, at the size it was drawn, on a solid gray (#808080) square, no longer transparent: Safari put transparent icons on its own gray badge. It comes as an SVG, PNGs at 32 and 192px, a 180px Apple touch icon for Safari's favorites and the home screen, and a one-color mask icon for Safari's pinned tabs.`,
       "All 87 hoyas' pictures were reused."
     ]],
+
+    ["Version 107", "Dec 8", "Green favicon", [
+      `The favicon is the hoya flower in a strong green (#A7CC00) on a transparent background, at the size it was drawn. Safari puts a favicon on its own badge only when it doesn't stand out against the tab bar; this green does on light and dark bars, the way YouTube's red does. It comes as an SVG, PNGs at 32 and 192px, a 180px Apple touch icon and a one-color mask icon for Safari's pinned tabs; the public site also has a favicon.ico (16 to 64px) and a web manifest with 192 and 512px icons.`,
+      "All 87 hoyas' pictures were reused."
+    ]],
