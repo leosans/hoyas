@@ -119,3 +119,8 @@ Added after Version 15:
       `Poster titles set their letters one by one and spread them across the width. Each gap now keeps Panchang's own kerning for its pair on top of the even spread, so letters sit where the face places them however far apart they are: in HOYA the gaps after O and Y are narrower than the one after H, as the face tucks Y under the O and the A under the Y. Words are measured at their kerned width for fitting. This applies to the home cards' names, the hoya pages' name boxes and color forms, and the big titles.`,
       "All 87 hoyas' pictures were reused."
     ]],
+
+    ["Version 110", "Dec 9", "Open card titles in Panchang", [
+      `The titles inside the open Scent and Origin cards (and Hybrid of, on a hybrid's origin card) are set in the display face, Panchang, in capitals at the label size, at the face's own spacing and kerning, in place of the monospace label face. They keep their tint and their entrance.`,
+      "All 87 hoyas' pictures were reused."
+    ]],
