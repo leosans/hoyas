@@ -38,6 +38,7 @@ the change, so Leo's other session can apply them to `template.html` (`patch -p1
 - `poster-cards.patch` (Dec 2): Tools > Classic Cards / Poster Cards. The poster layout puts the name in Panchang
   (inlined as a data URL, since the artifact is at its 512-file limit), a big umbel, and a tinted pill with the origin
   and status. The choice is kept in localStorage `hoya-cards`. `build.py` keeps the Tools menu for it.
+- `panchang-kerning.patch` (Dec 9): poster titles keep Panchang's kerning between each pair of spread letters (`pnKern`, `pnSpread`), and words are measured at their kerned width. Rule from Leo: whenever Panchang's letters are spaced or stretched, keep each glyph pair's default kerning.
 - `favicon.patch` (Dec 2): the favicon in the page's head as an SVG and a transparent PNG (the hybrid pictures' flower in
   white on a round 60% black), as data URLs, with no apple-touch-icon, plus the Version 18 entry in the documentation.
 - Multiflora Javanica Thai is now Multiflora Thai, and the page asks for its pictures by both names (the plant

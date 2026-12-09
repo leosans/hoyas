@@ -1,0 +1,93 @@
+--- a/index.html
++++ b/index.html
+@@ -14389,13 +14389,28 @@
+    after 3 seconds the titles are set anyway */
+ let PT_GIVEUP = false; setTimeout(() => { if(!ptFontIn()){ PT_GIVEUP = true; fitType(); } }, 3000);
+ function ptFontIn(){ return PT_GIVEUP || !document.fonts || document.fonts.check('700 40px "Panchang"'); }
++/* Panchang's own kerning between two letters, in em. However far a title's letters are spread, each gap keeps the
++   face's kerning for its pair on top of the even spread, so the letters keep the placement the face intends (an A after
++   a T tucks in as it would at normal spacing) */
++function pnKern(a, b, w){
++  const K = (pnKern.m ||= new Map()), key = w + "|" + a + b; if(K.has(key)) return K.get(key);
++  const c = (pnKern.c ||= document.createElement("canvas").getContext("2d")); c.font = `${w} 40px Panchang`; if("fontKerning" in c) c.fontKerning = "normal";
++  const m = s => c.measureText(s).width, k = (m(a + b) - m(a) - m(b))/40;
++  if(ptFontIn()) K.set(key, k); return k;
++}
++/* a line of a poster title: its letters one by one, spread across the width (.pn-line), each followed by its pair's kerning */
++function pnSpread(t, w){
++  const cs = [...t.toUpperCase()];
++  return `<span class="pn-line">${cs.map((c, i) => { const k = i < cs.length - 1 ? pnKern(c, cs[i + 1], w) : 0;
++    return `<span${k ? ` style="margin-right:${k.toFixed(4)}em"` : ""}>${c === " " ? "&nbsp;" : esc(c)}</span>`; }).join("")}</span>`;
++}
+ function posterFit(){
+   if(document.documentElement.dataset.cards !== "poster") return;
+   /* the home cards and the Previous and Next cards at the foot of a hoya's page: their names set the same way */
+   const cards = [...document.querySelectorAll("#grid > .tile-link, .pager > .tile-link")].filter(a => a.querySelector(".pn-bot")); if(!cards.length) return;
+   if(!ptFontIn()) return;   /* measured once the face is in (the font-load hook runs this again), so the names never resize */
+   const ctx = (posterFit.c ||= document.createElement("canvas").getContext("2d"));
+-  const wd = (t, w) => { ctx.font = `${w} 40px Panchang`; return ctx.measureText(t.toUpperCase()).width; };
++  const wd = (t, w) => { ctx.font = `${w} 40px Panchang`; if("fontKerning" in ctx) ctx.fontKerning = "normal"; return ctx.measureText(t.toUpperCase()).width; };   /* kerned, as the letters are set */
+   const lastOf = p => nameTitle(p).trim().split(/\s+/).pop();
+   /* sizes per pixel of width, so each card's names keep the same proportions whatever its width.
+      The bottom size: the median of the sizes at which the 9-letter last words fill the line */
+@@ -14415,7 +14430,7 @@
+     }
+     return [w];
+   };
+-  const spread = t => `<span class="pn-line">${[...t.toUpperCase()].map(c => `<span>${c === " " ? "&nbsp;" : esc(c)}</span>`).join("")}</span>`;
++  const spread = (t, w = 700) => pnSpread(t, w);
+   cards.forEach(a => {
+     const p = DATA.find(x => "#" + slug(x.name) === a.getAttribute("href")); if(!p) return;
+     const top = a.querySelector(".pn-top"), bot = a.querySelector(".pn-bot"), pv = a.querySelector(".pn-var");
+@@ -14446,9 +14461,9 @@
+       return;
+     }
+     if(top.textContent.trim()){ top.style.fontSize = ""; top.style.fontSize = (40 * avail / wd(top.textContent.trim(), 500) * .995).toFixed(2) + "px"; }
+-    bot.style.fontSize = S.toFixed(2) + "px"; bot.innerHTML = lines(lastOf(p), S, avail).map(spread).join("");
++    bot.style.fontSize = S.toFixed(2) + "px"; bot.innerHTML = lines(lastOf(p), S, avail).map(t => spread(t)).join("");
+     a.style.setProperty("--nl-gap", (S*.16).toFixed(2) + "px");   /* the gap between the name's lines (used on the Previous and Next cards) */
+-    pv.style.fontSize = (vt ? Math.min(V, 40 * avail / wd(vt, 500)) : V).toFixed(2) + "px"; pv.innerHTML = vt ? spread(vt) : "";
++    pv.style.fontSize = (vt ? Math.min(V, 40 * avail / wd(vt, 500)) : V).toFixed(2) + "px"; pv.innerHTML = vt ? spread(vt, 500) : "";
+   });
+ }
+ /* poster cards: every title in the display face (Panchang) is set like the poster names, in capitals, each line
+@@ -14462,9 +14477,9 @@
+ function posterTitles(){
+   const on = document.documentElement.dataset.cards === "poster";
+   const ctx = (posterTitles.c ||= document.createElement("canvas").getContext("2d"));
+-  /* the letters are set one by one (no kerning between them), so a word's width is the sum of its letters' */
+-  const wd = (s, w) => { ctx.font = `${w} 40px Panchang`; return [...s.toUpperCase()].reduce((a, c) => a + ctx.measureText(c).width, 0); };
+-  const spread = s => `<span class="pn-line">${[...s.toUpperCase()].map(c => `<span>${c === " " ? "&nbsp;" : esc(c)}</span>`).join("")}</span>`;
++  /* the letters are set one by one, each gap keeping its pair's kerning (pnSpread), so a word's width is its kerned width */
++  const wd = (s, w) => { ctx.font = `${w} 40px Panchang`; if("fontKerning" in ctx) ctx.fontKerning = "normal"; return ctx.measureText(s.toUpperCase()).width; };
++  const spread = (s, w) => pnSpread(s, w);
+   const vr = Math.min(...DATA.map(nameVar).filter(Boolean).map(v => 40 / wd(v, 500)), Infinity);   /* the color forms' size per pixel of width */
+   document.querySelectorAll(PT_FILL + ", " + PT_KEEP + ", " + PT_VAR).forEach(function fit(el){
+     let box = el.querySelector(":scope > .pt-box");
+@@ -14481,7 +14496,7 @@
+     const w = parseFloat(getComputedStyle(el).fontWeight) >= 600 ? 700 : 500, words = src.split(" ");
+     if(el.matches(PT_VAR)){
+       el.style.fontSize = Math.min(vr * avail, 40*avail/wd(src, 500)*.99).toFixed(2) + "px";
+-      box.innerHTML = `<span class="vh">${esc(src)}</span><span class="pt-lines" aria-hidden="true">${spread(src)}</span>`; el.classList.add("pt-fit"); return;
++      box.innerHTML = `<span class="vh">${esc(src)}</span><span class="pt-lines" aria-hidden="true">${spread(src, 500)}</span>`; el.classList.add("pt-fit"); return;
+     }
+     /* a hoya's name box with more than one word is set like its card (posterFit): every word but the last on one line
+        in medium weight, filling the width; the last word large and bold below, filling the width too, but never larger
+@@ -14492,7 +14507,7 @@
+       const cap = (nine.length ? nine[nine.length >> 1] : 40/wd("AUSTRALIS", 700))*avail;
+       el.style.fontSize = Math.min(40*avail/wd(last, 700)*.99, cap).toFixed(2) + "px";
+       const ts = 40*avail/wd(top, 500)*.99;
+-      box.innerHTML = `<span class="vh">${esc(src)}</span><span class="pt-lines" aria-hidden="true">${spread(top).replace('class="pn-line"', `class="pn-line pt-top" style="font-size:${ts.toFixed(2)}px"`)}${spread(last)}</span>`;
++      box.innerHTML = `<span class="vh">${esc(src)}</span><span class="pt-lines" aria-hidden="true">${spread(top, 500).replace('class="pn-line"', `class="pn-line pt-top" style="font-size:${ts.toFixed(2)}px"`)}${spread(last, 700)}</span>`;
+       el.classList.add("pt-fit"); return;
+     }
+     const longest = Math.max(...words.map(x => wd(x, w)));
+@@ -14502,7 +14517,7 @@
+     /* words go on a line together while they fit; each line is then spread across the width */
+     const sp = wd(" ", w), lines = [];
+     words.forEach(x => { const last = lines[lines.length - 1]; if(last && (wd(last, w) + sp + wd(x, w))*size/40 <= avail) lines[lines.length - 1] = last + " " + x; else lines.push(x); });
+-    box.innerHTML = `<span class="vh">${esc(src)}</span><span class="pt-lines" aria-hidden="true">${lines.map(spread).join("")}</span>`; el.classList.add("pt-fit");
++    box.innerHTML = `<span class="vh">${esc(src)}</span><span class="pt-lines" aria-hidden="true">${lines.map(l => spread(l, w)).join("")}</span>`; el.classList.add("pt-fit");
+     if(el.matches(".hero h1")){   /* the frosted fill lines up with the box behind it */
+       const L = box.querySelector(".pt-lines"), h = el.closest(".hero").getBoundingClientRect(), r = L.getBoundingClientRect();
+       L.style.setProperty("--bgw", h.width + "px"); L.style.setProperty("--bgh", h.height + "px");

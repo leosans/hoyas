@@ -114,3 +114,8 @@ Added after Version 15:
       `The public site catches up with Versions 84 to 107 but leaves out the Overview page (#notes): its button at the end of the home page's search row and the About the Soil button on each hoya's Care card go with it, and #notes opens the home page. The Care card still says the hoya is planted in the collection's soil mix. The Overview stays in the artifact.`,
       "Every hoya's pictures were redrawn for the new drawing (RENDER_V 47), with 14 updated designs: Affinis, Albiflora, Archboldiana, Blashernaezii and its Siariae Red and Yellow Pink, Campanulata, Cinnamomifolia and Purpureofusca, Hypolasia, Imbricata Maxima, Lauterbachii, Macgillivrayi and Multiflora Thai."
     ]],
+
+    ["Version 109", "Dec 9", "Panchang keeps its kerning", [
+      `Poster titles set their letters one by one and spread them across the width. Each gap now keeps Panchang's own kerning for its pair on top of the even spread, so letters sit where the face places them however far apart they are: in HOYA the gaps after O and Y are narrower than the one after H, as the face tucks Y under the O and the A under the Y. Words are measured at their kerned width for fitting. This applies to the home cards' names, the hoya pages' name boxes and color forms, and the big titles.`,
+      "All 87 hoyas' pictures were reused."
+    ]],
