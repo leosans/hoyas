@@ -25,7 +25,8 @@ import re, glob, hashlib, json, os, sys
 
 argv = sys.argv[1:]
 KEEP_BUILDER = "--keep-builder" in argv
-KEEP_NOTES = "--keep-notes" in argv   # the Overview page (#notes) is left out unless asked for
+KEEP_NOTES = "--keep-notes" in argv
+KEEP_RENDERER = "--keep-renderer" in argv   # the 3D renderer stays for the Overview's Flower Sizes dome (the builder still goes)   # the Overview page (#notes) is left out unless asked for
 if KEEP_BUILDER: argv.remove("--keep-builder")
 plants_json = None
 if "--plants" in argv: i = argv.index("--plants"); plants_json = argv[i + 1]; del argv[i:i + 2]
@@ -56,7 +57,7 @@ V = fp.hexdigest()[:8]
 
 # 1. the 3D renderer, the flat fallback drawing, the builder and the database
 if not KEEP_BUILDER:
-    cut("const F3D = (() => {", "\n})();\n", "\n", keep_end=False)   # to the first IIFE close at column 0
+    if not KEEP_RENDERER: cut("const F3D = (() => {", "\n})();\n", "\n", keep_end=False)   # to the first IIFE close at column 0
     cut("/* Even spacing over the dome", "/* umbels are shown as 3D stills.")
     # a design saved before the new corona and stem models is converted on its way into the 3D renderer; the site
     # only reads its colors, so without the renderer the conversion is skipped
@@ -111,7 +112,7 @@ if not KEEP_BUILDER:
 
 # 3b. no design system page and no documentation page: their header links, code, routes and styles go; #design and
 #     #docs open the home page (the documentation stays in the artifact only)
-cut("/* ===== design system page (#design) ===== */", "</style>")   # the documentation page's styles follow it
+if not KEEP_NOTES: cut("/* ===== design system page (#design) ===== */", "</style>")   # the documentation page's styles follow it; the Overview reuses the tile, list and dome styles, so they stay with it
 drop_line('id="design-link"')
 if 'body[data-page="build"] :is(#design-link, #lang, #builder-link)' in h:   # older header: buttons hidden on the builder page
     if KEEP_BUILDER: sub('body[data-page="build"] :is(#design-link, #lang, #builder-link)', 'body[data-page="build"] :is(#lang, #builder-link)')
@@ -124,7 +125,12 @@ if HAS_DOCS:
     drop_line('id="docs-link"')
     # to the Overview page (#notes), which stays; the studies between (corona, stem) go with the docs
     END = next(e for e in ("/* the collection's notes (#notes)", "/* hoyas whose names were corrected", "function route(instant){") if e in h)
+    DOME_BLOCK = ""
+    if KEEP_NOTES and "function sizeDome(" in h:   # the Overview's dome sits inside the documentation's code: carry it over
+        i0 = h.index("/* the hoyas with a known flower width"); DOME_BLOCK = h[i0:h.index("function bindDocs(){")]
     cut("/* ---------- design system (#design)", END)
+    if DOME_BLOCK:
+        assert END in h; h = h.replace(END, DOME_BLOCK + END, 1)
     sub('    if(id === "docs"){ B.plant = null; view.innerHTML = renderDocs(); bindDocs(); document.title = "Documentation · Hoya Collection"; }\n    else if(',
         '    if(')
     sub('id === "docs" ? "docs" : ', '')
@@ -155,7 +161,7 @@ if not KEEP_NOTES and "function renderNotes(" in h:
     for gone in ("renderNotes", "bindNotes", 'href="#notes'):
         assert gone not in h, f"Overview still referenced: {gone}"
 # the Loader Study (#loaders, Dec 9) is a study page like the Corona and Stem studies: left out, so #loaders opens the home page
-if not KEEP_NOTES and "view.innerHTML = renderLoaders()" in h:
+if "view.innerHTML = renderLoaders()" in h:
     sub('if(id === "loaders"){ B.plant = null; view.innerHTML = renderLoaders();', 'if(false){ B.plant = null; view.innerHTML = renderLoaders();')   # its route can't run: #loaders opens the home page
     sub('id === "loaders" ? "loaders" : ', '')
 for gone in ("renderDesign", "bindDesign", "dsValues", 'href="#design"', "design-link", "renderDocs", "bindDocs", "docs-link", 'href="#docs"'):
