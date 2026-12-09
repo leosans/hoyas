@@ -25,6 +25,7 @@ import re, glob, hashlib, json, os, sys
 
 argv = sys.argv[1:]
 KEEP_BUILDER = "--keep-builder" in argv
+KEEP_NOTES = "--keep-notes" in argv   # the Overview page (#notes) is left out unless asked for
 if KEEP_BUILDER: argv.remove("--keep-builder")
 plants_json = None
 if "--plants" in argv: i = argv.index("--plants"); plants_json = argv[i + 1]; del argv[i:i + 2]
@@ -139,6 +140,18 @@ if 'id === "stem"' in h and "renderStem" in h:
     sub('    if(id === "stem"){ B.plant = null; view.innerHTML = renderStem(); bindStem(); document.title = "Stem Study · Hoya Collection"; }\n    else if(',
         '    if(')
     sub('id === "stem" ? "stem" : ', '')
+# the Overview page (#notes) is left out (Leo, Dec 8): its route, its code, the Overview button on the home page and the
+# About the Soil button on each hoya's Care card (it opened #notes-soil) go, so #notes opens the home page
+if not KEEP_NOTES and "function renderNotes(" in h:
+    NOTES_ROUTE = 'if(id === "notes" || id.startsWith("notes-")){ B.plant = null; view.innerHTML = renderNotes(); bindNotes(id === "notes" ? null : id); document.title = "Overview · Hoya Collection"; }\n'
+    if "    else " + NOTES_ROUTE in h: sub("    else " + NOTES_ROUTE, "")
+    else: sub("    " + NOTES_ROUTE + "    else if(", "    if(")   # the first line of the route
+    sub('(id === "notes" || id.startsWith("notes-")) ? "notes" : ', '')
+    cut("/* the collection's notes (#notes)", "/* hoyas whose names were corrected" if "/* hoyas whose names were corrected" in h else "function route(instant){")
+    sub('\n        <a class="btn ctl-overview" href="#notes">${sf("journal")}<span>Overview</span></a>', '')
+    sub('<a class="btn btn-sm care-soil-btn" href="#notes-soil">${sf("soil")}<span>About the Soil</span></a>', '')
+    for gone in ("renderNotes", "bindNotes", 'href="#notes'):
+        assert gone not in h, f"Overview still referenced: {gone}"
 for gone in ("renderDesign", "bindDesign", "dsValues", 'href="#design"', "design-link", "renderDocs", "bindDocs", "docs-link", 'href="#docs"'):
     assert gone not in h, f"design system or documentation still referenced: {gone}"
 

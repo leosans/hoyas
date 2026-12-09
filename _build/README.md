@@ -23,6 +23,7 @@ The site is built from the **Hoya Collection** artifact. The artifact keeps thre
 `build.py`:
 - reads every picture from `renders/`, never from the artifact's storage and never drawn live, with a version made from the pictures themselves;
 - removes the design system page (`#design` opens the home page). The documentation page (`#docs`) stays, and with it the design system's tile styles it reuses;
+- removes the Overview page (`#notes`), with its Overview button on the home page and the About the Soil button on each hoya's Care card, so `#notes` opens the home page (Dec 8; `--keep-notes` keeps it);
 - keeps only the pages still published in the header's Tools menu, and removes the menu when none is left;
 - replaces the slow `#nu-shadow` filter with the baked shadows;
 - writes the designs, the hoya records and the soil drawing into the page, and works out each hoya's colors only once.
