@@ -1,0 +1,26 @@
+--- a/index.html
++++ b/index.html
+@@ -800,6 +800,12 @@
+ :root[data-cards="poster"] .pager a > :is(.pn-top, .pn-bot, .pn-var){align-self:stretch; text-align:left; letter-spacing:normal; text-box:trim-both cap alphabetic; line-height:1}   /* plain text at the face's own spacing (posterFit), on the card's left */
+ :root[data-cards="poster"] .pager a.next > :is(.pn-top, .pn-bot, .pn-var){text-align:right}   /* the next hoya's name sits on the right, under its label */
+ .pager .nm{font-family:var(--display); font-weight:700; font-size:clamp(28px,4vw,44px); line-height:1}
++/* the previous and next cards: a large arrow alone at the top, no Previous or Next label (the next card's is the back arrow
++   turned around); muted like the label it replaces, taking the card's text color on hover */
++.pager .pg-arrow{display:block; line-height:0; color:var(--muted); transition:color var(--dur-color) var(--ease)}
++.pager .pg-arrow .sf{display:block; font-size:32px; --icon-lh:1em}
++.pager .pg-arrow.fwd .sf{transform:scaleX(-1)}
++@media (hover:hover) and (pointer:fine){ .pager .tile-link:hover .pg-arrow{color:var(--on, var(--tile))} }
+ :root[data-cards="poster"] .pager .nm{align-self:stretch}   /* poster names spread across the whole card, so they take its width (the next card's otherwise shrinks to nothing) */
+ 
+ /* corona study */
+@@ -9898,8 +9904,8 @@
+     ${seasonTile(p).replace('class="tile s8 notes season"', 'class="tile s12 notes season"')}
+   </section>
+   <nav class="pager" aria-label="More Hoyas">
+-    <a class="tile tile-link" href="#${slug(prev.name)}" style="--c:${accentOf(prev.name)}; --on:${lum(accentOf(prev.name))>.4?"#000000":"#FFFFFF"}"><span class="label">← Previous</span>${pagerName(prev)}</a>
+-    <a class="tile tile-link next" href="#${slug(next.name)}" style="--c:${accentOf(next.name)}; --on:${lum(accentOf(next.name))>.4?"#000000":"#FFFFFF"}"><span class="label">Next →</span>${pagerName(next)}</a>
++    <a class="tile tile-link" href="#${slug(prev.name)}" style="--c:${accentOf(prev.name)}; --on:${lum(accentOf(prev.name))>.4?"#000000":"#FFFFFF"}"><span class="pg-arrow" aria-hidden="true">${sf("back")}</span><span class="vh">Previous: </span>${pagerName(prev)}</a>
++    <a class="tile tile-link next" href="#${slug(next.name)}" style="--c:${accentOf(next.name)}; --on:${lum(accentOf(next.name))>.4?"#000000":"#FFFFFF"}"><span class="pg-arrow fwd" aria-hidden="true">${sf("back")}</span><span class="vh">Next: </span>${pagerName(next)}</a>
+   </nav>`;
+ }
+ 
