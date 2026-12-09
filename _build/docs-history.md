@@ -109,3 +109,8 @@ Added after Version 15:
       `The favicon is the hoya flower in a strong green (#A7CC00) on a transparent background, at the size it was drawn. Safari puts a favicon on its own badge only when it doesn't stand out against the tab bar; this green does on light and dark bars, the way YouTube's red does. It comes as an SVG, PNGs at 32 and 192px, a 180px Apple touch icon and a one-color mask icon for Safari's pinned tabs; the public site also has a favicon.ico (16 to 64px) and a web manifest with 192 and 512px icons.`,
       "All 87 hoyas' pictures were reused."
     ]],
+
+    ["Version 108", "Dec 8", "Site without the Overview", [
+      `The public site catches up with Versions 84 to 107 but leaves out the Overview page (#notes): its button at the end of the home page's search row and the About the Soil button on each hoya's Care card go with it, and #notes opens the home page. The Care card still says the hoya is planted in the collection's soil mix. The Overview stays in the artifact.`,
+      "Every hoya's pictures were redrawn for the new drawing (RENDER_V 47), with 14 updated designs: Affinis, Albiflora, Archboldiana, Blashernaezii and its Siariae Red and Yellow Pink, Campanulata, Cinnamomifolia and Purpureofusca, Hypolasia, Imbricata Maxima, Lauterbachii, Macgillivrayi and Multiflora Thai."
+    ]],
