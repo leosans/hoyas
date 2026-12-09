@@ -121,6 +121,6 @@ Added after Version 15:
     ]],
 
     ["Version 110", "Dec 9", "Open card titles in Panchang", [
-      `The titles inside the open Scent and Origin cards (and Hybrid of, on a hybrid's origin card) are set in the display face, Panchang, in capitals at the label size, at the face's own spacing and kerning, in place of the monospace label face. They keep their tint and their entrance.`,
+      `The titles inside the open Scent and Origin cards (and Hybrid of, on a hybrid's origin card) are set in the display face, Panchang, in capitals at the label size, spaced a little wider than the face's own spacing (.06em) with each pair keeping its kerning, in place of the monospace label face. They keep their tint and their entrance.`,
       "All 87 hoyas' pictures were reused."
     ]],

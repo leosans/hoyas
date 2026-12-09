@@ -5,7 +5,7 @@
  .la-hours.none-num{font:700 clamp(18px,1.8vw,24px)/1.1 var(--display); letter-spacing:normal; color:color-mix(in oklch, var(--hue) 45%, var(--muted))}
  /* the open cards' small title, between the visual and the list */
 -.oc-back .oc-title{position:relative; z-index:1; font-weight:400; color:color-mix(in oklch, var(--hue) var(--tm), var(--tb))}   /* the hoya number's label style (.label), tinted like the closed cards' words */
-+.oc-back .oc-title{position:relative; z-index:1; font:500 var(--fs-xs)/1.2 "Panchang", var(--display); letter-spacing:normal; color:color-mix(in oklch, var(--hue) var(--tm), var(--tb))}   /* the open Scent, Origin and Hybrid of cards' titles: the display face (Panchang) at its own spacing and kerning, in capitals at the label size, tinted like the closed cards' words */
++.oc-back .oc-title{position:relative; z-index:1; font:500 var(--fs-xs)/1.2 "Panchang", var(--display); letter-spacing:.06em; font-kerning:normal; color:color-mix(in oklch, var(--hue) var(--tm), var(--tb))}   /* the open Scent, Origin and Hybrid of cards' titles: the display face (Panchang), spaced a little wider than its own spacing, each pair keeping its kerning, in capitals at the label size, tinted like the closed cards' words */
  /* origin globe: behind the front's text, the top of a big globe fading out toward the bottom (as the scent ribbon sits
     behind its word); on the back, the whole globe above the list of places */
  .globe-face{isolation:isolate; display:flex; flex-direction:column}
