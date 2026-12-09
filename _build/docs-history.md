@@ -134,3 +134,8 @@ Added after Version 15:
       `The public site now has Panchang keeping its kerning in the spread titles (Version 109), the open Scent and Origin card titles in Panchang (110), and the previous and next cards at the foot of a hoya's page with just an arrow, at 16px (111, then halved). The Overview page and its button stay off the site, and so does the new Loader Study: #notes and #loaders open the home page. The Care card's soil mix is plain text there, because its link went to the Overview.`,
       "Six hoyas' pictures were drawn again for the designs changed today: Affinis, Blashernaezii and its Siariae Red and Yellow Pink, Cinnamomifolia Purpureofusca and Lauterbachii. The other 81 were reused."
     ]],
+
+    ["Version 133", "Dec 9", "The Overview on the public site", [
+      `The Overview page (#notes) is on the public site again, with its button at the end of the home page's search row and the soil mix pill on each hoya's Care card. Its Flower Sizes dome is drawn live from each flower's 3D model, so the site now carries the 3D renderer for it; the flower builder stays off. The dome takes a moment to appear the first time. The Loader Study, the Corona Study and the Stem Study stay off the site.`,
+      "All 87 hoyas' pictures were reused."
+    ]],

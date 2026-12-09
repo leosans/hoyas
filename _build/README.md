@@ -24,6 +24,7 @@ The site is built from the **Hoya Collection** artifact. The artifact keeps thre
 - reads every picture from `renders/`, never from the artifact's storage and never drawn live, with a version made from the pictures themselves;
 - removes the design system page (`#design` opens the home page). The documentation page (`#docs`) stays, and with it the design system's tile styles it reuses;
 - removes the Overview page (`#notes`), with its Overview button on the home page and the About the Soil button on each hoya's Care card, so `#notes` opens the home page (Dec 8; `--keep-notes` keeps it);
+  Dec 9: Leo asked for the Overview on the site, so the deploy runs with `--keep-notes --keep-renderer`. `--keep-renderer` keeps the 3D renderer (`F3D`) for the Overview's Flower Sizes dome, which is drawn live; the builder still goes. `--keep-notes` also keeps the design and documentation styles the Overview reuses (`.sz-*`, `.doc-list`, tiles) and carries the dome code (`sizeDome` to `domePick`) across the documentation cut. The Loader Study (#loaders) stays off the site either way.
 - keeps only the pages still published in the header's Tools menu, and removes the menu when none is left;
 - replaces the slow `#nu-shadow` filter with the baked shadows;
 - writes the designs, the hoya records and the soil drawing into the page, and works out each hoya's colors only once.
