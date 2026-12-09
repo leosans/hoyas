@@ -129,3 +129,8 @@ Added after Version 15:
       `The previous and next cards at the foot of a hoya's page drop their Previous and Next labels. Each shows only a arrow (16px) at the top, the left arrow on the previous card and the same arrow turned around on the next one, muted like the label was and taking the card's text color on hover. Screen readers still hear Previous or Next before the name.`,
       "All 87 hoyas' pictures were reused."
     ]],
+
+    ["Version 132", "Dec 9", "Public site catches up with Versions 108 to 131", [
+      `The public site now has Panchang keeping its kerning in the spread titles (Version 109), the open Scent and Origin card titles in Panchang (110), and the previous and next cards at the foot of a hoya's page with just an arrow, at 16px (111, then halved). The Overview page and its button stay off the site, and so does the new Loader Study: #notes and #loaders open the home page. The Care card's soil mix is plain text there, because its link went to the Overview.`,
+      "Six hoyas' pictures were drawn again for the designs changed today: Affinis, Blashernaezii and its Siariae Red and Yellow Pink, Cinnamomifolia Purpureofusca and Lauterbachii. The other 81 were reused."
+    ]],
