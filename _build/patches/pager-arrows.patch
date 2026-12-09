@@ -7,7 +7,7 @@
 +/* the previous and next cards: a large arrow alone at the top, no Previous or Next label (the next card's is the back arrow
 +   turned around); muted like the label it replaces, taking the card's text color on hover */
 +.pager .pg-arrow{display:block; line-height:0; color:var(--muted); transition:color var(--dur-color) var(--ease)}
-+.pager .pg-arrow .sf{display:block; font-size:32px; --icon-lh:1em}
++.pager .pg-arrow .sf{display:block; font-size:16px; --icon-lh:1em}
 +.pager .pg-arrow.fwd .sf{transform:scaleX(-1)}
 +@media (hover:hover) and (pointer:fine){ .pager .tile-link:hover .pg-arrow{color:var(--on, var(--tile))} }
  :root[data-cards="poster"] .pager .nm{align-self:stretch}   /* poster names spread across the whole card, so they take its width (the next card's otherwise shrinks to nothing) */

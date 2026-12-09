@@ -126,6 +126,6 @@ Added after Version 15:
     ]],
 
     ["Version 111", "Dec 9", "Pager arrows without labels", [
-      `The previous and next cards at the foot of a hoya's page drop their Previous and Next labels. Each shows only a large arrow (32px) at the top, the left arrow on the previous card and the same arrow turned around on the next one, muted like the label was and taking the card's text color on hover. Screen readers still hear Previous or Next before the name.`,
+      `The previous and next cards at the foot of a hoya's page drop their Previous and Next labels. Each shows only a arrow (16px) at the top, the left arrow on the previous card and the same arrow turned around on the next one, muted like the label was and taking the card's text color on hover. Screen readers still hear Previous or Next before the name.`,
       "All 87 hoyas' pictures were reused."
     ]],
