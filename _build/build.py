@@ -149,9 +149,15 @@ if not KEEP_NOTES and "function renderNotes(" in h:
     sub('(id === "notes" || id.startsWith("notes-")) ? "notes" : ', '')
     cut("/* the collection's notes (#notes)", "/* hoyas whose names were corrected" if "/* hoyas whose names were corrected" in h else "function route(instant){")
     sub('\n        <a class="btn ctl-overview" href="#notes">${sf("journal")}<span>Overview</span></a>', '')
-    sub('<a class="btn btn-sm care-soil-btn" href="#notes-soil">${sf("soil")}<span>About the Soil</span></a>', '')
+    # the Care card's "soil mix" pill links to #notes-soil (Dec 9 artifact); without the Overview it is plain text
+    if 'class="btn btn-sm care-soil-btn"' in h: sub('<a class="btn btn-sm care-soil-btn" href="#notes-soil">${sf("soil")}<span>About the Soil</span></a>', '')
+    sub('const soilPill = t => `<a class="soil-pill" href="#notes-soil">${sf("soil")}${t}</a>`;', 'const soilPill = t => t;')
     for gone in ("renderNotes", "bindNotes", 'href="#notes'):
         assert gone not in h, f"Overview still referenced: {gone}"
+# the Loader Study (#loaders, Dec 9) is a study page like the Corona and Stem studies: left out, so #loaders opens the home page
+if not KEEP_NOTES and "view.innerHTML = renderLoaders()" in h:
+    sub('if(id === "loaders"){ B.plant = null; view.innerHTML = renderLoaders();', 'if(false){ B.plant = null; view.innerHTML = renderLoaders();')   # its route can't run: #loaders opens the home page
+    sub('id === "loaders" ? "loaders" : ', '')
 for gone in ("renderDesign", "bindDesign", "dsValues", 'href="#design"', "design-link", "renderDocs", "bindDocs", "docs-link", 'href="#docs"'):
     assert gone not in h, f"design system or documentation still referenced: {gone}"
 
