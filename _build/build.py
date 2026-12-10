@@ -25,8 +25,8 @@ import re, glob, hashlib, json, os, sys
 
 argv = sys.argv[1:]
 KEEP_BUILDER = "--keep-builder" in argv
-KEEP_NOTES = "--keep-notes" in argv
-KEEP_RENDERER = "--keep-renderer" in argv   # the 3D renderer stays for the Overview's Flower Sizes dome (the builder still goes)   # the Overview page (#notes) is left out unless asked for
+KEEP_NOTES = "--drop-notes" not in argv   # Dec 10: the Overview page (#notes) stays on the site by default; --drop-notes leaves it out
+KEEP_RENDERER = "--drop-notes" not in argv and "--drop-renderer" not in argv   # the 3D renderer stays for the Overview's Flower Sizes dome (the builder still goes)   # the Overview page (#notes) is left out unless asked for
 if KEEP_BUILDER: argv.remove("--keep-builder")
 plants_json = None
 if "--plants" in argv: i = argv.index("--plants"); plants_json = argv[i + 1]; del argv[i:i + 2]
@@ -164,6 +164,14 @@ if not KEEP_NOTES and "function renderNotes(" in h:
 if "view.innerHTML = renderLoaders()" in h:
     sub('if(id === "loaders"){ B.plant = null; view.innerHTML = renderLoaders();', 'if(false){ B.plant = null; view.innerHTML = renderLoaders();')   # its route can't run: #loaders opens the home page
     sub('id === "loaders" ? "loaders" : ', '')
+# Dec 10: the All / Alive / Lost filter on the home page is left out of the site; every hoya always shows
+# (the filter row, its counts and the saved status filter that could otherwise hide hoyas with no way to clear it)
+if 'aria-label="Filter by status"' in h:
+    i = h.index('<div class="seg seg-slide" role="group" aria-label="Filter by status">')
+    j = h.index("</div>", i) + len("</div>")
+    k = h.index("\n", j) + 1
+    h = h[:h.rfind("\n", 0, i) + 1] + h[k:]
+    sub('(state.status==="all" || p.status===state.status) &&', 'true &&')
 for gone in ("renderDesign", "bindDesign", "dsValues", 'href="#design"', "design-link", "renderDocs", "bindDocs", "docs-link", 'href="#docs"'):
     assert gone not in h, f"design system or documentation still referenced: {gone}"
 
