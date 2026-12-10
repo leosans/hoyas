@@ -139,3 +139,14 @@ Added after Version 15:
       `The Overview page (#notes) is on the public site again, with its button at the end of the home page's search row and the soil mix pill on each hoya's Care card. Its Flower Sizes dome is drawn live from each flower's 3D model, so the site now carries the 3D renderer for it; the flower builder stays off. The dome takes a moment to appear the first time. The Loader Study, the Corona Study and the Stem Study stay off the site.`,
       "All 87 hoyas' pictures were reused."
     ]],
+
+## Dec 10: Version 161
+
+Added after Version 160 ("Export Data") in the `history` section of `DOCS`:
+
+```js
+    ["Version 161", "Dec 10", "Deploy with GPU pictures", [
+      `Every hoya's pictures on the public site are the ones the artifact drew with the GPU, copied from its renders folder instead of being redrawn in a 40 minute software bake. The three hoyas the folder doesn't hold (Caudata, Dolichosparte and Phuwuaensis) use the pictures saved with their designs.`,
+      `The Overview page and its 3D size dome stay on the site. The home page's All, Alive and Lost filter is removed, so every hoya always shows; search and sorting stay.`,
+      `The designs and hoya records come from Export Data (Version 160), so the site always has the current ones.`]],
+```

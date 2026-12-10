@@ -169,6 +169,7 @@
   "bloomNote": "",
   "care": "Needs lots of warmth and humidity and can be fussy. A steady but not fast grower that makes a fine specimen; it could suit a terrarium.",
   "createdAt": "2026-11-30T19:10:00.000Z",
+  "flowerMm": 20,
   "hum": [
    60,
    80
@@ -189,8 +190,7 @@
    29
   ],
   "updatedAt": "2026-11-30T19:30:00.000Z",
-  "water": "Keep it lightly moist most of the time, but don't overwater.",
-  "flowerMm": 20
+  "water": "Keep it lightly moist most of the time, but don't overwater."
  },
  "cv-ruthie": {
   "base": "Cv Ruthie",
@@ -307,6 +307,7 @@
   "bloomNote": "",
   "care": "A warm lowland species that needs high humidity and declines quickly in cold, dry air. When happy it has vigorous growth spurts. Not a heavy feeder.",
   "createdAt": "2026-11-30T19:10:01.000Z",
+  "flowerMm": 16,
   "hum": [
    60,
    80
@@ -327,8 +328,7 @@
    30
   ],
   "updatedAt": "2026-11-30T19:10:01.000Z",
-  "water": "Let it dry a little between waterings. It rots easily in a regular hoya mix; the Vermont grower only flowered it in semi-hydro.",
-  "flowerMm": 16
+  "water": "Let it dry a little between waterings. It rots easily in a regular hoya mix; the Vermont grower only flowered it in semi-hydro."
  },
  "elliptica": {
   "base": "Elliptica",
@@ -725,8 +725,8 @@
    35
   ],
   "updatedAt": "2026-12-07T20:55:00.000Z",
-  "water": "Needs plenty, but don't keep it wet, especially when cold.",
-  "variant": "Thai"
+  "variant": "Thai",
+  "water": "Needs plenty, but don't keep it wet, especially when cold."
  },
  "odorata": {
   "base": "Odorata",
@@ -843,6 +843,7 @@
   "bloomNote": "Can flower year-round",
   "care": "Roots easily and is far easier than its close relatives H. caudata and H. flagellata, so it's a good step toward fussier species. Likes it warm and humid.",
   "createdAt": "2026-11-30T19:10:02.000Z",
+  "flowerMm": 11,
   "hum": [
    60,
    80
@@ -863,8 +864,7 @@
    28
   ],
   "updatedAt": "2026-11-30T19:10:02.000Z",
-  "water": "Sensitive to overwatering: soak it, then let the mix dry. Water less in fall and winter.",
-  "flowerMm": 11
+  "water": "Sensitive to overwatering: soak it, then let the mix dry. Water less in fall and winter."
  },
  "platycaulis": {
   "base": "Platycaulis",
