@@ -150,3 +150,12 @@ Added after Version 160 ("Export Data") in the `history` section of `DOCS`:
       `The Overview page and its 3D size dome stay on the site. The home page's All, Alive and Lost filter is removed, so every hoya always shows; search and sorting stay.`,
       `The designs and hoya records come from Export Data (Version 160), so the site always has the current ones.`]],
 ```
+
+## Dec 10: Version 163
+
+Added after Version 162 ("Export Pictures") in the `history` section of `DOCS`:
+
+```js
+    ["Version 163", "Dec 10", "Deploy from the pictures zip", [
+      `The public site's pictures for all 87 hoyas come from the zip the Export Pictures item saves (Version 162), copied straight into the site's renders folder, so a deploy no longer redraws anything or reads the artifact's storage. The name shadows are baked from the new three quarter pictures. Multiflora Thai's pictures are kept under both of its names, as before.`]],
+```
