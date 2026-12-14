@@ -159,3 +159,20 @@ Added after Version 162 ("Export Pictures") in the `history` section of `DOCS`:
     ["Version 163", "Dec 10", "Deploy from the pictures zip", [
       `The public site's pictures for all 87 hoyas come from the zip the Export Pictures item saves (Version 162), copied straight into the site's renders folder, so a deploy no longer redraws anything or reads the artifact's storage. The name shadows are baked from the new three quarter pictures. Multiflora Thai's pictures are kept under both of its names, as before.`]],
 ```
+
+## Dec 14: Version 189
+
+Added after Version 188 ("Gradient blend points") in the `history` section of `DOCS` (already in template.html, written there directly):
+
+```js
+    ["Version 189", "Dec 14", "Public site catches up with Versions 164 to 188", [
+      `The public site now has everything from Versions 164 to 188: the flower builder's changes to how flowers are drawn (gradient blend points, glass coronas, hair shadows, the longer center stalk and more), the Light card before the Care card on each hoya's page, and the grammar fixes in the care notes. The Tools menu's export items are gone from the collection site, so the deploy now uses #deploy-export.`,
+      `All 87 hoyas' pictures and the two hybrids' glass pictures were drawn again on the GPU, since the 3D drawing changed, from the current saved designs (including Celata's new corona and Coronaria White's new umbel). Their name shadows were baked again.`,
+      `The flower builder stays off the public site; the Overview and its size dome stay on.`]],
+```
+
+How this deploy got its files: the artifact opened at `#deploy-data` saves flowers.json and plants.json as one zip, and at
+`#deploy-export` draws every hoya's five pictures and the hybrids' glass pictures on the owner's GPU and saves them as
+zips of four hoyas each (resumable; `#deploy-reset` starts over). Unzip them all and copy `renders/*` in, then copy
+`multiflora-javanica-thai-*` to `multiflora-thai-*`. `build.py`'s builder route cut was updated for the route's new
+two-line form.

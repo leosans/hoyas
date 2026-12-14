@@ -13,7 +13,7 @@
    10
   ],
   "bloomNote": "",
-  "care": "An extremely fast grower, up to 10-15 cm of new vine a day, so it needs plenty of space and a restart from cuttings about every 2 years. Warm days around 27ºC with nights near 14ºC suit it.",
+  "care": "An extremely fast grower, up to 10-15 cm of new vine a day, so it needs plenty of space and a restart from cuttings about every 2 years. Warm days around 27 °C with nights near 14 °C suit it.",
   "createdAt": "2026-11-30T14:29:56.822Z",
   "hum": [
    70,
@@ -101,7 +101,7 @@
   "name": "Campanulata",
   "origin": "Indonesia and Malaysia",
   "scent": "Faint, pleasant lemon-like scent, noticeable up close; also described as lemongrass.",
-  "soil": "Like linearis, moist but well drained. Chunkier mix to keep aerated but lots of akadama to retain moisture",
+  "soil": "Like linearis: moist but well drained. A chunkier mix keeps it aerated, with plenty of akadama to retain moisture",
   "source": "https://vermonthoyas.com/hoyas-c-d/hoya-campanulata/",
   "sourceLabel": "Vermont Hoyas page",
   "status": "Alive",
@@ -571,7 +571,7 @@
    8
   ],
   "bloomNote": "",
-  "care": "Warm and humid, with a night drop of about 5-6 degrees.",
+  "care": "Warm and humid, with a night drop of about 5–6 °C.",
   "createdAt": "2026-11-30T14:34:58.405Z",
   "hum": [
    60,
@@ -610,7 +610,7 @@
    8
   ],
   "bloomNote": "",
-  "care": "Warm and humid, with a night drop of about 5-6 degrees.",
+  "care": "Warm and humid, with a night drop of about 5–6 °C.",
   "createdAt": "2026-11-30T14:35:05.242Z",
   "hum": [
    60,
@@ -649,7 +649,7 @@
    8
   ],
   "bloomNote": "",
-  "care": "Warm and humid, with a night drop of about 5-6 degrees.",
+  "care": "Warm and humid, with a night drop of about 5–6 °C.",
   "createdAt": "2026-11-30T14:35:11.511Z",
   "hum": [
    60,
@@ -902,9 +902,41 @@
   "updatedAt": "2026-11-30T14:36:17.151Z",
   "water": "Keep it moist."
  },
+ "praetorii": {
+  "base": "Praetorii",
+  "bloom": "An unusual flower shape, about 20 mm across, 10-20 per umbel, lasting up to 2 weeks, with no nectar. The author's clone rarely drops buds.",
+  "bloomMonths": [],
+  "bloomMonthsNH": [],
+  "bloomNote": "",
+  "care": "Keep it very warm, especially over winter, and humid. Best on a support.",
+  "createdAt": "2026-12-14T20:49:48.935Z",
+  "flowerMm": 20,
+  "hum": [
+   60,
+   80
+  ],
+  "hybrid": null,
+  "leaves": "Dark green leaves up to about 18 cm long with prominent sunken veins and only a few flecks.",
+  "light": "Full light.",
+  "lightLevel": "Sun",
+  "name": "Lasiantha",
+  "origin": "Indonesia (now considered a synonym of H. lasiantha)",
+  "scent": "Faint, slightly sweet scent.",
+  "soil": "Semi-hydro. Usually needs restarting every 12–16 months",
+  "source": "https://vermonthoyas.com/hoyas-n-z/hoya-praetorii/",
+  "sourceLabel": "Vermont Hoyas page",
+  "status": "Dead",
+  "temp": [
+   16,
+   35
+  ],
+  "updatedAt": "2026-12-14T20:49:48.935Z",
+  "variant": "",
+  "water": "Needs a lot, evenly. It drops a few leaves if it dries out, but recovers."
+ },
  "retusa": {
   "base": "Retusa",
-  "bloom": "Flowers about 15 mm across, lasting 10-14 days. It needs a day/night temperature drop and rebloomed when nights reached 10-15ºC.",
+  "bloom": "Flowers about 15 mm across, lasting 10-14 days. It needs a day/night temperature drop and rebloomed when nights reached 10–15 °C.",
   "bloomMonths": [
    8,
    9,
@@ -967,7 +999,7 @@
   "name": "Sarawak",
   "origin": "Sarawak, Borneo (H. latifolia group)",
   "scent": "Fragrant.",
-  "soil": "Airy, well-draining mix. Strong roots, needs repotting more often",
+  "soil": "Airy, well-draining mix. Its strong roots mean it needs repotting more often",
   "source": "https://www.ormbunker.se/en/products/hoya-sp-sarawak-cream",
   "sourceLabel": "Other source: Ormbunker / Secret Garden",
   "status": "Alive",
