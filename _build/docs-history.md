@@ -176,3 +176,22 @@ How this deploy got its files: the artifact opened at `#deploy-data` saves flowe
 zips of four hoyas each (resumable; `#deploy-reset` starts over). Unzip them all and copy `renders/*` in, then copy
 `multiflora-javanica-thai-*` to `multiflora-thai-*`. `build.py`'s builder route cut was updated for the route's new
 two-line form.
+
+## Dec 17: Version 190
+
+Added after Version 189 in the `history` section of `DOCS`:
+
+```js
+    ["Version 190", "Dec 17", "Public site catches up with today's builder work", [
+      `The public site now has the builder's work since Version 189: Spot Softness and Underside Spots, paint-splash leaf splashes (Imbricata's spreading from the stalk with no seams, and its leaf dip), Base Thickness, the column's color gradient, the peduncle's own color, separate stem, peduncle and pedicel roughness, the fixed leaf stems, and the name box umbel keeping its desktop placement at every width.`,
+      `The Overview ends on the new Created By Leonardo Sansonovicz card, with its sheen that follows the pointer or the phone's tilt.`,
+      `All 87 hoyas' pictures were drawn again, since the 3D drawing changed, from the current saved designs (including Imperialis Pink's corona and corolla taken from Imperialis Red). They were drawn on the GPU, along with the two hybrids' glass pictures, and their name shadows were baked again.`,
+      `The "pictures may be out of date" note no longer pops up on the public site: it has no database, so it showed on every visit.`,
+      `The flower builder stays off the public site; the Overview and its size dome stay on.`]],
+```
+
+How this deploy got its files: the data came from the database directly (`db_query`), since the artifact's
+download prompt held up `#deploy-data`; the pictures from `#deploy-reset` then `#deploy-export` on the owner's GPU
+(Chrome must allow claude.ai to download multiple files). `build.py` now stops the design system and documentation cut
+at the Overview's credit card (`/* the credit card at the foot of the Overview (#notes-credit)`), and drops the
+"pictures may be out of date" toast.
