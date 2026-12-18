@@ -117,6 +117,8 @@ drop_line('id="design-link"')
 if 'body[data-page="build"] :is(#design-link, #lang, #builder-link)' in h:   # older header: buttons hidden on the builder page
     if KEEP_BUILDER: sub('body[data-page="build"] :is(#design-link, #lang, #builder-link)', 'body[data-page="build"] :is(#lang, #builder-link)')
     else: drop_line('body[data-page="build"] :is(#design-link, #lang, #builder-link)')
+# the public site has no database, so the "pictures may be out of date" toast would show on every visit after 12s
+drop_line("this view can't reach the latest saved designs.\", true); }, 12000);")
 HAS_DOCS = 'id === "docs"' in h
 sub('    if(id === "design"){ B.plant = null; view.innerHTML = renderDesign(); bindDesign(); document.title = "Design system · Hoya Collection"; }\n    else if(',
     '    if(')
@@ -124,7 +126,7 @@ sub('id === "design" ? "design" : ', '')
 if HAS_DOCS:
     drop_line('id="docs-link"')
     # to the Overview page (#notes), which stays; the studies between (corona, stem) go with the docs
-    END = next(e for e in ("/* the collection's notes (#notes)", "/* hoyas whose names were corrected", "function route(instant){") if e in h)
+    END = next(e for e in ("/* the credit card at the foot of the Overview (#notes-credit)", "/* the collection's notes (#notes)", "/* hoyas whose names were corrected", "function route(instant){") if e in h)
     DOME_BLOCK = ""
     if KEEP_NOTES and "function sizeDome(" in h:   # the Overview's dome sits inside the documentation's code: carry it over
         i0 = h.index("/* the hoyas with a known flower width"); DOME_BLOCK = h[i0:h.index("function bindDocs(){")]
