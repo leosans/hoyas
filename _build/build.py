@@ -179,7 +179,7 @@ for gone in ("renderDesign", "bindDesign", "dsValues", 'href="#design"', "design
 
 # 4. routing: no builder page; old builder links open the plant (or the home page)
 if not KEEP_BUILDER:
-    BUILD_ROUTE = 'if(id === "build" || id.startsWith("build-")){ if(!(B.plant && document.getElementById("builder"))) B.section = null;   /* the builder always opens on Flower, Corolla Shape; moving between hoyas inside it keeps the tab */\n      const bp = builderPlant(id); view.innerHTML = renderBuilder(bp); bindBuilder(bp); document.title = "Flower builder · " + bp.name; }\n    else '   # Dec 14: the builder's route now keeps its tab between hoyas (two lines)
+    BUILD_ROUTE = 'if(id === "build" || id.startsWith("build-")){ if(!(B.plant && document.getElementById("builder"))) B.section = null;   /* the builder always opens on Flower, Corolla Shape; moving between hoyas inside it keeps the tab */\n      const bp = builderPlant(id); view.innerHTML = renderBuilder(bp); bindBuilder(bp); barToBuilder(); document.title = "Flower builder · " + bp.name; }\n    else '   # Dec 14: the builder's route now keeps its tab between hoyas (two lines)
     if "    else " + BUILD_ROUTE in h: sub("    else " + BUILD_ROUTE, "    else ")   # after another page's line
     else: sub("    " + BUILD_ROUTE, "    ")                                           # the first line of the route
     sub('  const id = location.hash.slice(1), p = DATA.find(x => slug(x.name) === id);',
