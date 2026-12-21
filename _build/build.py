@@ -231,6 +231,8 @@ _links = re.findall(r'<link rel="(?:icon|apple-touch-icon|mask-icon|manifest)"[^
 if _links and os.path.exists(os.path.join(os.path.dirname(os.path.abspath(dst)), "favicon.svg")):
     _i = h.find(_links[0]); _j = h.find(_links[-1]) + len(_links[-1])
     h = h[:_i] + '<link rel="icon" href="favicon.ico" sizes="any">   <!-- the favicon: the hoya flower in a strong green on a transparent background; the color stands out on light and dark tab bars, so Safari shows it as it is -->\n<link rel="icon" type="image/svg+xml" href="favicon.svg">\n<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">\n<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">\n<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">\n<link rel="mask-icon" href="safari-pinned-tab.svg" color="#A7CC00">\n<link rel="manifest" href="site.webmanifest">\n' + h[_j:]
+# translations of old changelog lines that carry Leo's full name: the credit card just says Leo, and the changelog isn't on the site
+if not KEEP_BUILDER: h = re.sub(r'\n "[^"\n]*Leonardo Sansonovicz[^"\n]*": "[^"\n]*",', "", h); assert "Sansonovicz" not in h, "full name still on the page"
 open(dst, "w", encoding="utf-8").write(h)
 
 # 6. the soil drawing: the same for every plant (a fixed seed) but slow to place grain by grain, so it is drawn once

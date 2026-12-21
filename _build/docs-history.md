@@ -231,3 +231,30 @@ How this deploy got its files: the data from the database directly (`db_query`);
 `#deploy-export` on the owner's GPU. The scent, hybrid and globe visuals are now drawn live with WebGL, so the hybrids'
 glass pictures are only a fallback for browsers without WebGL. `build.py`'s builder route cut now includes the route's
 `barToBuilder()` call (the builder borrows the header's home and theme buttons).
+
+## Dec 21: Version 192
+
+The "Version 192" entry in the `history` section of `DOCS` (its last line records this deploy):
+
+```js
+    ["Version 192", "Dec 21", "The globe turns as the card opens", [
+      `The open origin card's glass globe no longer fades in: it's there from the first frame and starts turning at full pace the moment the card opens, settling over 1.6 seconds.`,
+      `Closing a scent or origin card, it stays above the cards around it until it has finished shrinking and turning back, so none of them crop it.`,
+      `The origin globe's glass is tuned: its edges gather color more gently (edge falloff 1.15), the light splits into color less at its rim (dispersion 0.20), and on dark cards its form shadow is twice as strong.`,
+      `The hybrid visual's flowers now take the favicon's flower shape, with its rounder lobes, in place of the hybrid drawing's flower.`,
+      `The hybrid flowers' folds toward the notches between their lobes are sharp at the edge and smooth out toward the middle, so they no longer run to the center as a hard line.`,
+      `As a hybrid card opens, its two flowers move apart sideways only, at their open card height from the start, each turning about its own middle.`,
+      `The hybrid flowers are a little thicker, their domes curve evenly from edge to middle instead of flattening on top, and the front flower sits further forward.`,
+      `The hybrid flowers have the favicon's star in their middle: five small petals cut through the glass, each with a rounded rim that catches the light.`,
+      `The hybrid's front flower is solid glass: through it, the flower behind shows only bent, as through a thick lens, never its straight outline. The glass bends light more (IOR 2.50), with only a trace of color splitting.`,
+      `The hybrid flowers' lobes flow into each other through a soft valley, with no sharp line running from each notch to the middle.`,
+      `Each hybrid flower is anchored at its very middle, where the five petals of its star meet: its glass is built round that point, and it is placed, sized, turned and moved by it.`,
+      `In the flower builder, the parts' tabs and each part's own tabs have icons. Only the chosen tab shows its name; the others are round and show just their icon, with the name on hover.`,
+      `Those tab rows keep one width whichever tab is chosen, set by their longest name: the chosen tab fills the room there is, its icon and name in the middle, the gaps between tabs stay the same, and the pill slides in one eased move.`,
+      `Every segmented control has the same hover: a tab that isn't chosen shows its shape in a faint fill, and its label or icon darkens.`,
+      `In the flower builder, the list of hoyas opens centered under the hoya's name.`,
+      `The builder's list of hoyas stays still under the mouse: pointing at a row near its top or bottom no longer makes the list jump.`,
+      `The Created By card at the foot of the Overview just says Created By Leo, and it's a lot less tall, with the top of the flower dome showing at the size it was.`,
+      `On a phone, that card's colors follow the scroll instead of the phone's tilt: the light crosses the flowers as the card comes into view. The Enable Tilt button is gone.`,
+      `Published to the public site on Dec 21 with everything above. No design had changed, so every hoya's pictures stay as they were. The site's icons now have the collection's own Medium weight; they were being traced a little lighter. The flower builder stays off the public site; the Overview and its size dome stay on.`]]
+```

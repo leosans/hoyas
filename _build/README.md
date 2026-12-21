@@ -49,3 +49,10 @@ the change, so Leo's other session can apply them to `template.html` (`patch -p1
 - The favicon on the public site is real files at the repo root (favicon.ico, favicon.svg, favicon-32.png,
   favicon-192.png, favicon-512.png, apple-touch-icon.png, safari-pinned-tab.svg, site.webmanifest); the artifact carries the same icons as data URLs.
   build.py swaps the artifact's data-URL icon links for links to these files.
+
+## Icons (Dec 21)
+
+The artifact's page now carries every icon's outline itself (`ICON_DATA`, SF Pro Medium, wght 510) and its static icons
+are already SVG, so a deploy uses the page as it is: don't run `trace_icons.py` on it. That script traces the font's
+default Regular weight, which is why the site showed lighter icons than the artifact up to Version 191. Run it only if
+the page has `span.sf` icons or an `ICON_SET` key missing from `ICON_DATA`, and then trace at wght 510.
