@@ -4,7 +4,7 @@
   "patricia": "[13,0.5,130,65,0.1,40,50,0.5,1,{\"a\":{\"x\":74,\"y\":62.5,\"r\":-28,\"s\":0.56},\"b\":{\"x\":126,\"y\":73.5,\"r\":28,\"s\":0.56}},{\"a\":{\"x\":66,\"y\":76,\"r\":-7,\"s\":0.53},\"b\":{\"x\":134,\"y\":74,\"r\":7,\"s\":0.53}},\"-9.04 -2.72 218.08 155.44\",4,[\"#D67282\",\"#FAF4C2\"]]"
  },
  "plants": {
-  "affinis": "deafffcee4b8f268",
+  "affinis": "669a6cf75b1032fa",
   "alagensis": "39e72a82486fb6b8",
   "albiflora": "4db4b35197963038",
   "archboldiana": "34e13a2345865c7d",
@@ -92,7 +92,7 @@
   "thomsonii": "6bb435e4ef98f1f7",
   "verticillata": "3aa3e40132069d9b"
  },
- "render_v": 51,
- "artifact_version": "1797892234-d137",
- "docs_version": 192
+ "render_v": 52,
+ "artifact_version": "1797976301-5c9d",
+ "docs_version": 193
 }

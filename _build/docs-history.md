@@ -258,3 +258,34 @@ The "Version 192" entry in the `history` section of `DOCS` (its last line record
       `On a phone, that card's colors follow the scroll instead of the phone's tilt: the light crosses the flowers as the card comes into view. The Enable Tilt button is gone.`,
       `Published to the public site on Dec 21 with everything above. No design had changed, so every hoya's pictures stay as they were. The site's icons now have the collection's own Medium weight; they were being traced a little lighter. The flower builder stays off the public site; the Overview and its size dome stay on.`]]
 ```
+
+
+## Dec 22: Version 193
+
+The "Version 193" entry in the `history` section of `DOCS` (its last line records this deploy):
+
+```js
+    ["Version 193", "Dec 22", "Smoother lobes, margin curl and new builder icons", [
+      `The flower builder's Flower, Corolla and Corona tabs have their own icons: one hoya flower, whole for Flower, its outline strong for Corolla and its star strong for Corona, the rest faint.`,
+      `The Shape, Color and Surface tabs of the corolla and the corona have their own icons too: the whole flower for the corolla and the corona's five lobes for the corona, each filled in faintly, filled in solid, and with fine lines across it. Going between Corolla and Corona, the icons that differ fade into each other.`,
+      `On the Umbel tab the Stalks group is split by part: Pedicels (length, thickness, spacing, roughness and color) and Peduncle (length, roughness and color), after the Calyx. The hairs all three share are in one group, Stalk and Calyx Hairs.`,
+      `In the flower builder the color picker opens for a color that has not been set yet, such as the peduncle's, which follows the pedicels' until it has its own. Before, it stayed in the last color's group.`,
+      `The flower builder's Leaves has one row of tabs in place of two: Outline, Form, Veins, Color, Surface, and Stem & Nodes, so nothing sits under Blade anymore.`,
+      `On phones, the rows of controls at the top of the flower builder are 8px apart, the same as the rows of tabs below the previews, and the color sliders sit clear of their names. Go to Page is a circle wherever it shows only its icon.`,
+      `The origin card opens just tall enough for its globe. As the globe settles, the card grows to its full height and the title and the list of places come in, one after another.`,
+      `On the home page's first load, the collection box's gradient fades in first, and then the title grows in with the text under it. The gradient also shows sooner, without waiting for its still picture.`,
+      `On the closed scent card the word sits on top of the scent visual again: the visual is behind the text, a little above the middle of the card, so a tall one is no longer cropped at the bottom.`,
+      `52 more hoyas have a short note on how or where they grow in the wild, under the places on their open origin card: the forest, what they climb or cling to, and the elevation, wherever a source records it.`,
+      `Memoria's origin is now the Philippines (it said Indonesia), and Burtoniae, which had none, has the Philippines too.`,
+      `More origins and wild habitat notes, with the International Plant Names Index as one of the sources: 14 more hoyas have a note, Balaensis, Ilagiorum and Soligamiana name the place where they were first collected, Blashernaezii comes from Catanduanes, Burtoniae from Luzon and Panay, and Samoensis from Samoa as well as Vanuatu.`,
+      `The scent visual has new defaults from the Scent Shape Lab: its ends taper more gently over a longer stretch and fade out further in, and the No Scent Data form is slimmer, with more variation along its sides.`,
+      `On the open scent card the visual is the same see-through glass as on the closed card, only zoomed in: it no longer shows at full opacity.`,
+      `The origin globe has new defaults from the Scent Shape Lab: the land is a little more solid, the light sits higher on the right, the highlights are brighter, the shadow is softer on light cards, and the glass glows less where it overlaps itself.`,
+      `Margin Curl Reach, a new control beside Margin Curl, sets how far in from each edge the curl goes, up to nearly the middle of the lobe. Lobe Margins no longer changes the curl's size. The curl runs along the whole margin, a little stronger at the middle of the lobe, and blends out to nothing at the fused part and at the tip. The roll is wide and open, so more curl folds more of the lobe over instead of winding the edge tighter. A saved flower keeps its look until Lobe Margins, Margin Curl or Margin Curl Reach is moved on it.`,
+      `Two hard lines on the corolla are gone: one down the middle of each lobe, one where two lobes meet. Margin Bend is now a smooth curve unless Bend Sharpness is set high (from about 0.7), the valley between two lobes is wider and rounder, and the shading no longer breaks along those lines. Every hoya's pictures are redrawn (RENDER_V 52).`,
+      `The flower builder's Name Box tab is now called Header. The Leaves tab and its parts, Header and Details have their own icons. On phones, the first row of tabs shows icons, and only the chosen one shows its name.`,
+      `Published to the public site on Dec 22 with everything above: every hoya's pictures are the ones redrawn on the GPU for the smoother lobes, and their name shadows were baked again. The flower builder stays off the public site; the Overview and its size dome stay on.`]]
+```
+
+How this deploy got its pictures: `#deploy-export` now hands over a hoya's stored pictures when they match its current
+design, and draws only the others, so after a `#deploy-redraw` the export takes about four minutes, in four zips.
