@@ -131,7 +131,16 @@ if HAS_DOCS:
     if KEEP_NOTES and "function sizeDome(" in h:   # the Overview's dome sits inside the documentation's code: carry it over
         i0 = h.index("/* the hoyas with a known flower width"); DOME_BLOCK = h[i0:h.index("function bindDocs(){")]
     cut("/* ---------- design system (#design)", END)
-    if DOME_BLOCK:
+    if DOME_BLOCK:   # the dome's current picture (the artifact keeps it in its own storage) in place of the old one written into the page
+        dome = os.path.join(sys.argv[4] if len(sys.argv) > 4 else "renders", "overview-dome.webp")
+        if not os.path.exists(dome): sys.exit("renders/overview-dome.webp is missing: save the asset named in the flowers collection's overview-dome document there")
+        import hashlib as _hl
+        from PIL import Image as _Im
+        w_, h_ = _Im.open(dome).size; v_ = _hl.sha256(open(dome, "rb").read()).hexdigest()[:8]
+        DOME_BLOCK, n_ = re.subn(r'const DOME_PIC = "data:image/webp;base64,[^"]*"', f'const DOME_PIC = "renders/overview-dome.webp?v={v_}"', DOME_BLOCK)
+        if n_ != 1: sys.exit("DOME_PIC marker not found")
+        DOME_BLOCK, n_ = re.subn(r'DOME_WH = \[\d+, ?\d+\]', f'DOME_WH = [{w_}, {h_}]', DOME_BLOCK)
+        if n_ != 1: sys.exit("DOME_WH marker not found")
         assert END in h; h = h.replace(END, DOME_BLOCK + END, 1)
     sub('    if(id === "docs"){ B.plant = null; view.innerHTML = renderDocs(); bindDocs(); document.title = "Documentation · Hoya Collection"; }\n    else if(',
         '    if(')

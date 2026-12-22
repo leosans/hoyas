@@ -56,3 +56,12 @@ The artifact's page now carries every icon's outline itself (`ICON_DATA`, SF Pro
 are already SVG, so a deploy uses the page as it is: don't run `trace_icons.py` on it. That script traces the font's
 default Regular weight, which is why the site showed lighter icons than the artifact up to Version 191. Run it only if
 the page has `span.sf` icons or an `ICON_SET` key missing from `ICON_DATA`, and then trace at wght 510.
+
+## The Overview's flower dome (Dec 22)
+
+The Overview's dome is a still picture that Leo's browser redraws in the artifact after each save. Its current one is the
+asset named by `id` in the `flowers` collection's `overview-dome` document. On every deploy, read that document; if its
+`id` differs from the last one below, save the asset (`read_asset`) as `renders/overview-dome.webp`. `build.py` points the
+page at it and stops if it's missing; the copy written into the artifact's page (`DOME_PIC`) is an old fallback.
+
+Last deployed: `a4d1e05ea51920bee24f192fe9a386d5` (Version 193).
