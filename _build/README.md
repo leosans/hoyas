@@ -64,4 +64,4 @@ asset named by `id` in the `flowers` collection's `overview-dome` document. On e
 `id` differs from the last one below, save the asset (`read_asset`) as `renders/overview-dome.webp`. `build.py` points the
 page at it and stops if it's missing; the copy written into the artifact's page (`DOME_PIC`) is an old fallback.
 
-Last deployed: `a4d1e05ea51920bee24f192fe9a386d5` (Version 193).
+Last deployed: `a4d1e05ea51920bee24f192fe9a386d5` (still current in Version 194).
