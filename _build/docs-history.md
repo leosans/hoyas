@@ -289,3 +289,21 @@ The "Version 193" entry in the `history` section of `DOCS` (its last line record
 
 How this deploy got its pictures: `#deploy-export` now hands over a hoya's stored pictures when they match its current
 design, and draws only the others, so after a `#deploy-redraw` the export takes about four minutes, in four zips.
+
+
+## Dec 23: Version 194
+
+```js
+    ["Version 194", "Dec 23", "Visuals drawn in the background, icon tabs in the first row", [
+      `In the flower builder, the first row of tabs (Flower, Leaves, Header and Details) works like the rows below it on every screen: each tab is a round icon, and only the chosen one shows its name.`,
+      `On phones, the scent visual on the closed scent card is about a third wider, running almost from one side of the card to the other.`,
+      `The Stem & Nodes icon no longer has tiny white notches where the inner veins cross the stem.`,
+      `The scent, globe and hybrid visuals are drawn in the background, apart from the rest of the page, so opening a hoya, turning a card and scrolling no longer wait for them. In browsers that can't do this (Safari before 17), they're drawn as before.`,
+      `In the flower builder, the pictures made when a flower is saved or redrawn, the leaf previews and the Header preview are also made in the background, so the page stays free while they're drawn. The pictures are the same as before.`,
+      `Opening or leaving Stem & Nodes in the flower builder, the Single Leaf and Nodes previews stay in place and ease to their new widths while the first card folds away or opens. Before, they jumped.`,
+      `Published to the public site on Dec 23 with everything above. No pictures needed redrawing. The flower builder stays off the public site, so visitors get the visuals drawn in the background and the wider scent on phones.`]]
+```
+
+No design, record or picture had changed since Version 193, so only the page was built again. The published page draws the
+scent and globe visuals in a worker (`VIS`), which copies the code it needs from the page's own script: `build.py` must keep
+`BG`, `VIS`, `SCENT3D`, `HYB3D`, `GLOBE3D` and the inline d3 and topojson scripts, comments at their start included.
