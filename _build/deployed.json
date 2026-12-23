@@ -92,5 +92,7 @@
   "thomsonii": "6bb435e4ef98f1f7",
   "verticillata": "3aa3e40132069d9b"
  },
- "render_v": 52
+ "render_v": 52,
+ "artifact_version": "1798054056-c3ee",
+ "docs_version": 194
 }
