@@ -523,7 +523,7 @@
 },
 "memoria": {
 "base": "Memoria",
-"bloom": "Very free-flowering, 15-25 per umbel, each flower about 8 mm across and lasting up to a week.",
+"bloom": "Very free-flowering, 15-25 per umbel, each flower about 8 mm across and lasting up to a week.",
 "bloomMonths": [
 11,
 12
@@ -535,16 +535,19 @@
 "bloomNote": "",
 "care": "A strong, very easy hanging plant that does fine in average humidity. Sold for years as H. gracilis.",
 "createdAt": "2026-11-30T14:34:40.744Z",
+"flowerMm": 8,
 "hum": [
 40,
 60
 ],
-"leaves": "Narrow elliptical leaves about 5 cm long, thick and semi-succulent with silver speckles. New growth is red.",
+"hybrid": null,
+"leaves": "Narrow elliptical leaves about 5 cm long, thick and semi-succulent with silver speckles. New growth is red.",
 "light": "Blooms almost nonstop under grow lights.",
 "lightLevel": "Bright indirect",
 "name": "Memoria",
 "origin": "Philippines, first described from a plant in a Manila garden",
-"scent": "Caramel scent.",
+"scent": "Honey, Sugary, Sweet scent.",
+"scentProfile": "sweet",
 "soil": "",
 "source": "https://vermonthoyas.com/hoya-l-m/hoya-memoria/",
 "sourceLabel": "Vermont Hoyas page",
@@ -553,7 +556,8 @@
 16,
 35
 ],
-"updatedAt": "2026-11-30T14:34:40.744Z",
+"updatedAt": "2026-12-29T19:22:52.912Z",
+"variant": "",
 "water": ""
 },
 "mindorensis-pink": {
